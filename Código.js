@@ -278,3 +278,96 @@ function sanitizarHtmlEditora_(html) {
 
   return seguro.trim();
 }
+
+
+/* =========================================================
+ * EDITORA — PLANO DE VENDAS (conteúdo separado)
+ * ========================================================= */
+
+const PLANO_VENDAS_INICIAL = "<h1>Plano de Vendas</h1>\n<p><em>Estudo de mercado para orientar a formação do catálogo da Editora do Mosteiro.</em></p>\n<p><strong>Base desta análise:</strong> pesquisa reunida em 8 de dezembro de 2026, intitulada “Pequenos livros católicos mais vendidos no Brasil em 2025”. Os dados e interpretações abaixo foram organizados a partir do documento de pesquisa anexado. As cifras e classificações são reproduzidas como constavam naquele levantamento, sem nova auditoria independente nesta publicação.</p>\n<hr>\n<h2>1. Oportunidade de mercado</h2>\n<p>O levantamento nacional atribuído à Câmara Brasileira do Livro (CBL), ao Sindicato Nacional dos Editores de Livros (SNEL) e à NielsenIQ BookData apresenta um mercado religioso expressivo no Brasil:</p>\n<ul>\n<li><strong>55 milhões</strong> de exemplares vendidos no mercado religioso;</li>\n<li><strong>R$ 781,7 milhões</strong> de faturamento;</li>\n<li><strong>crescimento de 3,2%</strong> nas vendas em exemplares;</li>\n<li><strong>5.621 títulos</strong> produzidos pelas editoras religiosas.</li>\n</ul>\n<p>Um dado especialmente relevante para o Mosteiro é a participação de <strong>18,1% de igrejas e templos</strong> na distribuição dos exemplares vendidos. Isso indica que a Editora não precisa depender exclusivamente de livrarias e comércio eletrônico: paróquias, mosteiros, comunidades religiosas e lojas de artigos católicos também podem constituir canais de distribuição.</p>\n<h2>2. Exemplos de livros com desempenho ou visibilidade comercial</h2>\n<p>O levantamento destacou os seguintes títulos de até 200 páginas:</p>\n<ul>\n<li><strong>Pílulas de fé e sabedoria</strong> — Padre Marcelo Rossi, Planeta. 7.612 exemplares; 128 páginas; formato 11 × 18 cm; lançamento em 2025. Reúne versículos bíblicos e mensagens de inspiração e meditação.</li>\n<li><strong>Batismo no Espírito (Saúde Mental)</strong> — Padre Marcelo Rossi, Planeta. 3.020 exemplares; 160 páginas. Relaciona fé e espiritualidade com sofrimento emocional e dificuldades concretas da vida.</li>\n<li><strong>Tratado da verdadeira devoção à Santíssima Virgem</strong> — São Luís Maria Grignion de Montfort, Vozes de Bolso. 2.340 exemplares; 200 páginas. Exemplo de obra clássica de espiritualidade mariana em edição compacta.</li>\n<li><strong>Maria, Mais Forte que o Mal</strong> — Padre Reginaldo Manzotti, Petra. 176 páginas; lançamento em 2025; reúne 30 orações marianas. Alcançou a 9ª posição na lista de 20 lançamentos mais vendidos de 2025 publicada pela Folha de S.Paulo.</li>\n<li><strong>A Esperança Não Decepciona</strong> — Centro Bíblico Paulus, Paulus. 32 páginas; quatro encontros de leitura, reflexão e oração sobre a Carta aos Romanos. Ficou na 15ª posição do ranking de lançamentos mais vendidos de 2025 da Folha.</li>\n</ul>\n<blockquote><p><strong>Nota metodológica:</strong> os números de exemplares dos três primeiros títulos foram atribuídos às páginas anuais do PublishNews/Nielsen para editoras ou selos específicos. As posições de “Maria, Mais Forte que o Mal” e “A Esperança Não Decepciona” vêm do ranking de lançamentos da Folha. São métricas diferentes e não devem ser tratadas como uma única classificação nacional.</p></blockquote>\n<h2>3. Linhas editoriais promissoras</h2>\n<ul>\n<li><strong>Meditações breves:</strong> pensamentos, versículos e pequenas reflexões para a vida cotidiana.</li>\n<li><strong>Espiritualidade mariana:</strong> tratados, consagração, orações e meditações marianas.</li>\n<li><strong>Orações e devoções:</strong> devocionários, orações por necessidades concretas e preparação para a Santa Missa.</li>\n<li><strong>Espiritualidade aplicada:</strong> obras que relacionem a vida espiritual às dificuldades e deveres cotidianos.</li>\n<li><strong>Subsídios bíblicos:</strong> pequenos roteiros de leitura, reflexão e oração.</li>\n</ul>\n<p>A combinação que parece especialmente promissora é a de <strong>conteúdo espiritual tradicional, apresentado em formato pequeno, com linguagem acessível e preço popular</strong>.</p>\n<h2>4. Catálogo que merece ser estudado</h2>\n<h3>Pequena biblioteca de espiritualidade beneditina</h3>\n<ul>\n<li>A Regra de São Bento explicada ao fiel;</li>\n<li>Os instrumentos das boas obras;</li>\n<li>A humildade segundo São Bento;</li>\n<li>O silêncio e a vida interior;</li>\n<li>A oração na tradição beneditina.</li>\n</ul>\n<p><strong>Extensão sugerida:</strong> 64 a 128 páginas.</p>\n<h3>Pequenos devocionários</h3>\n<ul>\n<li>Orações para cada dia da semana;</li>\n<li>O Rosário meditado;</li>\n<li>Orações pelos falecidos;</li>\n<li>Devoção a São José;</li>\n<li>Preparação para a Santa Missa.</li>\n</ul>\n<p><strong>Extensão sugerida:</strong> 32 a 96 páginas.</p>\n<h3>Clássicos católicos em edições populares</h3>\n<ul>\n<li>Imitação de Cristo;</li>\n<li>A Prática da Presença de Deus;</li>\n<li>Filoteia;</li>\n<li>Introdução à Vida Devota;</li>\n<li>Tratados de espiritualidade dos Padres da Igreja.</li>\n</ul>\n<p><strong>Extensão sugerida:</strong> 96 a 200 páginas, quando possível, mediante seleção ou adaptação editorial legítima. É necessário verificar separadamente a situação jurídica do texto, da tradução e da edição utilizada.</p>\n<h3>Meditações para o cotidiano</h3>\n<ul>\n<li>Um pensamento de São Bento por dia;</li>\n<li>30 dias de preparação espiritual;</li>\n<li>Pequenas meditações sobre as virtudes;</li>\n<li>Como viver o domingo;</li>\n<li>A santificação das pequenas tarefas.</li>\n</ul>\n<p><strong>Extensão sugerida:</strong> 96 a 160 páginas.</p>\n<h2>5. Proposta comercial inicial</h2>\n<h3>Biblioteca Espiritual do Mosteiro</h3>\n<p>A recomendação é começar com uma coleção de livros pequenos, visualmente padronizados e capaz de crescer progressivamente.</p>\n<ul>\n<li><strong>Formato:</strong> 11 × 18 cm;</li>\n<li><strong>Extensão:</strong> 64 a 160 páginas como faixa principal;</li>\n<li><strong>Capa:</strong> colorida, com acabamento simples e elegante;</li>\n<li><strong>Miolo:</strong> impressão em preto e branco;</li>\n<li><strong>Preço:</strong> popular e compatível com os custos reais de produção;</li>\n<li><strong>Identidade:</strong> coleção numerada, com projeto gráfico uniforme.</li>\n</ul>\n<p>O formato de 11 × 18 cm merece atenção por ter sido utilizado em “Pílulas de fé e sabedoria”, um dos casos de maior desempenho identificados na pesquisa.</p>\n<h2>6. Estratégia de distribuição</h2>\n<p>A Editora pode explorar canais complementares, sem depender de um único intermediário:</p>\n<ul>\n<li>venda direta na comunidade e nas dependências do Mosteiro;</li>\n<li>oferta em paróquias, igrejas, mosteiros e comunidades religiosas;</li>\n<li>parcerias com livrarias e lojas de artigos católicos;</li>\n<li>venda por meio de livrarias virtuais e distribuidores;</li>\n<li>divulgação e venda direta pelo site ou pelos canais digitais institucionais.</li>\n</ul>\n<p>A participação de igrejas e templos indicada no levantamento reforça a conveniência de desenvolver uma rede de distribuição ligada às comunidades católicas.</p>\n<h2>7. Próxima etapa: selecionar títulos concretos</h2>\n<p>O passo seguinte é transformar as tendências em uma lista de obras que possam efetivamente integrar o catálogo, dividida em três grupos:</p>\n<ol>\n<li><strong>Obras clássicas em domínio público:</strong> livros de santos, monges e autores espirituais, verificando também os direitos da tradução e da edição de referência.</li>\n<li><strong>Pequenas obras contemporâneas:</strong> livros de autores católicos cuja publicação dependa de autorização ou contrato.</li>\n<li><strong>Obras curtas pouco conhecidas:</strong> cartas, sermões, pequenos tratados e textos antigos que possam ser preparados como livros acessíveis.</li>\n</ol>\n<p>A prioridade recomendada é o primeiro grupo, que permite formar um catálogo próprio, de conteúdo perene e menor dependência de contratos com autores contemporâneos.</p>\n<hr>\n<h2>Conclusão</h2>\n<blockquote><p>Uma boa editora monástica não precisa competir com as grandes editoras em quantidade de lançamentos. Pode conquistar seu espaço oferecendo pequenas obras de grande valor espiritual, cuidadosamente selecionadas e muito bem editadas.</p></blockquote>\n<p><em>Este plano é um ponto de partida estratégico. Antes de definir tiragens, preços e metas de venda, será necessário levantar custos de impressão, acabamento, armazenamento, taxas dos canais de venda e capacidade de distribuição.</em></p>";
+
+/**
+ * Garante colunas próprias para o Plano de Vendas na mesma aba,
+ * sem misturá-lo ao conteúdo editorial livre.
+ */
+function obterAbaPlanoVendas_() {
+  const aba = obterAbaEditora_();
+  const cabecalhos = [
+    "Plano de Vendas HTML",
+    "Plano atualizado em",
+    "Plano atualizado por",
+    "Versão do plano"
+  ];
+  const atuais = aba.getRange(1, 5, 1, 4).getValues()[0];
+  if (atuais.every((v, i) => String(v || "") !== cabecalhos[i])) {
+    aba.getRange(1, 5, 1, 4).setValues([cabecalhos]);
+  }
+
+  const linha = aba.getRange(2, 5, 1, 4).getValues()[0];
+  if (!String(linha[0] || "").trim()) {
+    aba.getRange(2, 5, 1, 4).setValues([[
+      PLANO_VENDAS_INICIAL,
+      new Date(),
+      "Sistema",
+      1
+    ]]);
+  }
+  return aba;
+}
+
+/** Retorna o Plano de Vendas publicado. A leitura é compartilhada. */
+function obterDadosPlanoVendas() {
+  const aba = obterAbaPlanoVendas_();
+  const linha = aba.getRange(2, 5, 1, 4).getValues()[0];
+  const email = String(Session.getActiveUser().getEmail() || "")
+    .trim()
+    .toLowerCase();
+
+  return {
+    html: sanitizarHtmlEditora_(String(linha[0] || PLANO_VENDAS_INICIAL)),
+    atualizadoEm: linha[1] instanceof Date
+      ? Utilities.formatDate(linha[1], Session.getScriptTimeZone(), "dd/MM/yyyy 'às' HH:mm")
+      : "",
+    atualizadoPor: String(linha[2] || "Sistema"),
+    versao: Number(linha[3] || 1),
+    podeEditar: email === EDITORA_CONFIG.EMAIL_EDITOR
+  };
+}
+
+/** Salva o Plano de Vendas com a mesma autorização administrativa da Editora. */
+function salvarPlanoVendas(htmlInformado) {
+  const email = exigirPermissaoEditora_();
+  const html = sanitizarHtmlEditora_(String(htmlInformado || ""));
+
+  if (!html.trim()) {
+    throw new Error("O Plano de Vendas não pode ficar vazio.");
+  }
+  if (html.length > 50000) {
+    throw new Error("O Plano de Vendas ultrapassa o limite de 50 mil caracteres.");
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const aba = obterAbaPlanoVendas_();
+    const atual = Number(aba.getRange(2, 8).getValue() || 0);
+    const versao = atual + 1;
+    aba.getRange(2, 5, 1, 4).setValues([[
+      html,
+      new Date(),
+      email,
+      versao
+    ]]);
+    SpreadsheetApp.flush();
+
+    return {
+      ok: true,
+      html: html,
+      atualizadoEm: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy 'às' HH:mm"),
+      atualizadoPor: "Hospedaria",
+      versao: versao
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
