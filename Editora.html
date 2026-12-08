@@ -386,6 +386,11 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "Abrir PDF ↗";
+      const dominioPublico = document.createElement("span");
+      dominioPublico.className = "livro-autor";
+      dominioPublico.style.display = "block";
+      dominioPublico.style.margin = "10px 0 5px";
+      dominioPublico.textContent = "PDF de domínio público";
       card.append(titulo, autor);
 
       if (livro.informacoes) {
@@ -394,6 +399,7 @@
         info.textContent = livro.informacoes;
         card.appendChild(info);
       }
+      card.append(dominioPublico);
       card.appendChild(link);
 
       if (catalogoLivrosPodeEditar) {
