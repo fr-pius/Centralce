@@ -8,9 +8,9 @@ const SPREADSHEET_ID = "1MULLLzuk9pyLwjyBoRZ6iFje46SzjBpqbaJATw_Arzk";
 const ABA_FEEDBACK = "Feedback_Central";
 
 /*
- * A proteção principal deste painel será feita
- * pela configuração de acesso da implantação:
- * "Somente eu".
+ * A implantação é restrita ao domínio institucional.
+ * As operações administrativas sensíveis aplicam verificações
+ * adicionais no servidor, conforme o módulo.
  */
 
 function doGet(e) {
@@ -188,7 +188,7 @@ function obterDadosEditora() {
     .toLowerCase();
 
   return {
-    html: String(linha[0] || EDITORA_CONFIG.CONTEUDO_INICIAL),
+    html: sanitizarHtmlEditora_(String(linha[0] || EDITORA_CONFIG.CONTEUDO_INICIAL)),
     atualizadoEm: linha[1] instanceof Date
       ? Utilities.formatDate(linha[1], Session.getScriptTimeZone(), "dd/MM/yyyy 'às' HH:mm")
       : "",
