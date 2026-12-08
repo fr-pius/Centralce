@@ -238,6 +238,9 @@
       <button class="nav-button" data-view="lumen" onclick="abrirModulo('lumen')">
         <span class="nav-icon">✥</span><span class="nav-text">Lumen</span>
       </button>
+      <button class="nav-button" data-view="editora" onclick="abrirModulo('editora')">
+        <span class="nav-icon">✎</span><span class="nav-text">Editora</span>
+      </button>
       <button class="nav-button" data-view="administracao" onclick="abrirModulo('administracao')">
         <span class="nav-icon">⚙</span><span class="nav-text">Administração</span>
       </button>
@@ -307,6 +310,11 @@
             <strong>Lumen</strong>
             <small>Portal da Paróquia e serviços destinados à comunidade paroquial.</small>
           </button>
+          <button class="module-card" onclick="abrirModulo('editora')">
+            <span class="module-top"><span class="module-icon">✎</span><span class="module-state">Disponível</span></span>
+            <strong>Editora</strong>
+            <small>Publicar e atualizar conteúdos institucionais compartilhados.</small>
+          </button>
           <button class="module-card" disabled>
             <span class="module-top"><span class="module-icon">⚙</span><span class="module-state">Em preparação</span></span>
             <strong>Administração</strong>
@@ -375,6 +383,7 @@
           <span class="placeholder-label">Ainda não conectado</span>
         </div>
       </section>
+      <?!= include('Editora'); ?>
     </main>
   </div>
 </div>
@@ -431,6 +440,7 @@
     document.getElementById("feedbackView").classList.remove("visible");
     document.getElementById("alcesView").classList.remove("visible");
     document.getElementById("lumenView").classList.remove("visible");
+    document.getElementById("editoraView").classList.remove("visible");
     document.getElementById("placeholderView").classList.remove("visible");
   }
 
@@ -465,6 +475,12 @@
 
     if (nome === "lumen") {
       document.getElementById("lumenView").classList.add("visible");
+      return;
+    }
+
+    if (nome === "editora") {
+      document.getElementById("editoraView").classList.add("visible");
+      carregarEditora();
       return;
     }
 
