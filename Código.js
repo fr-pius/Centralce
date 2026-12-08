@@ -299,7 +299,7 @@ function obterAbaPlanoVendas_() {
     "Versão do plano"
   ];
   const atuais = aba.getRange(1, 5, 1, 4).getValues()[0];
-  if (atuais.every((v, i) => String(v || "") !== cabecalhos[i])) {
+  if (atuais.some((v, i) => String(v || "") !== cabecalhos[i])) {
     aba.getRange(1, 5, 1, 4).setValues([cabecalhos]);
   }
 
