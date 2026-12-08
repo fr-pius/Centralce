@@ -338,7 +338,7 @@
             id="alcesFrame"
             class="alces-frame"
             title="Portalce — Assistentes do Mosteiro"
-            src="https://fr-pius.github.io/Alce/"
+            src="https://fr-pius.github.io/Alce/?v=20261208-2"
             loading="eager"
             allow="clipboard-read; clipboard-write"
           ></iframe>
@@ -405,24 +405,6 @@
 
   let feedbackCarregado = false;
 
-  // Identifica a Centralce perante o Portalce incorporado.
-  const portalceFrame = document.getElementById("alcesFrame");
-
-  function identificarCentralceAoPortalce() {
-    if (!portalceFrame || !portalceFrame.contentWindow) return;
-    portalceFrame.contentWindow.postMessage({
-      type: "CENTRALCE_EMBED_AUTH",
-      application: "Centralce",
-      version: 1
-    }, "https://fr-pius.github.io");
-  }
-
-  if (portalceFrame) {
-    portalceFrame.addEventListener("load", identificarCentralceAoPortalce);
-    // Reenvios cobrem o caso em que o iframe termina de carregar antes deste script.
-    window.setTimeout(identificarCentralceAoPortalce, 400);
-    window.setTimeout(identificarCentralceAoPortalce, 1200);
-  }
 
 
   function alternarMenuLateral() {
