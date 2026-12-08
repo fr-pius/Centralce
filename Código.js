@@ -250,23 +250,23 @@ function salvarConteudoEditora(htmlInformado) {
 function sanitizarHtmlEditora_(html) {
   let seguro = String(html || "");
 
-  seguro = seguro.replace(/<!--[\\s\\S]*?-->/g, "");
-  seguro = seguro.replace(/<(script|style|iframe|object|embed|svg|math|template)[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, "");
-  seguro = seguro.replace(/<(script|style|iframe|object|embed|svg|math|template)\\b[^>]*\\/?\\s*>/gi, "");
+  seguro = seguro.replace(/<!--[\s\S]*?-->/g, "");
+  seguro = seguro.replace(/<(script|style|iframe|object|embed|svg|math|template)[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+  seguro = seguro.replace(/<(script|style|iframe|object|embed|svg|math|template)\b[^>]*\/?\s*>/gi, "");
 
   const permitidas = ["p", "br", "strong", "b", "em", "i", "u", "h1", "h2", "h3", "ul", "ol", "li", "blockquote", "hr", "a"];
 
-  seguro = seguro.replace(/<\\/?([a-z0-9-]+)\\b([^>]*)>/gi, function(tagCompleta, nome, atributos) {
+  seguro = seguro.replace(/<\/?([a-z0-9-]+)\b([^>]*)>/gi, function(tagCompleta, nome, atributos) {
     const tag = String(nome).toLowerCase();
-    const fechamento = /^<\\s*\\//.test(tagCompleta);
+    const fechamento = /^<\s*\//.test(tagCompleta);
 
     if (!permitidas.includes(tag)) return "";
     if (tag === "br" || tag === "hr") return fechamento ? "" : "<" + tag + ">";
 
     if (tag === "a" && !fechamento) {
-      const hrefMatch = String(atributos || "").match(/href\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/i);
+      const hrefMatch = String(atributos || "").match(/href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
       const href = hrefMatch ? String(hrefMatch[1] || hrefMatch[2] || hrefMatch[3] || "").trim() : "";
-      if (/^(https?:\\/\\/|mailto:)/i.test(href)) {
+      if (/^(https?:\/\/|mailto:)/i.test(href)) {
         const hrefSeguro = href.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
         return '<a href="' + hrefSeguro + '" rel="noopener noreferrer" target="_blank">';
       }
