@@ -22,6 +22,27 @@
   #editoraView .editora-writing:focus{border-color:#718b7c;box-shadow:0 0 0 2px rgba(49,91,72,.1)}
   #editoraView .editora-status{font-size:13px;color:#64748b;min-height:20px}
   #editoraView .editora-empty{padding:30px;text-align:center;color:#64748b}
+  #editoraView .catalogo-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  #editoraView .catalogo-search{width:min(320px,100%);padding:10px 12px;border:1px solid #d7dce3;border-radius:9px;font:inherit;font-size:13px;background:#fff}
+  #editoraView .catalogo-lista{display:grid;gap:12px}
+  #editoraView .livro-card{padding:20px 22px;border:1px solid var(--line,#e5e7eb);border-radius:13px;background:#fff}
+  #editoraView .livro-card h3{margin:0 0 5px;color:#293a30;font-family:Georgia,serif;font-size:20px;font-weight:400}
+  #editoraView .livro-autor{margin:0 0 12px;color:#68766c;font-size:13px}
+  #editoraView .livro-info{margin:0 0 13px;color:#3f4b43;font-size:13px;line-height:1.65;white-space:pre-wrap}
+  #editoraView .livro-link{color:#315b48;font-size:13px;font-weight:650;text-decoration:none}
+  #editoraView .livro-link:hover{text-decoration:underline}
+  #editoraView .livro-acoes{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+  #editoraView .catalogo-form{margin:16px 0 22px;padding:20px;border:1px solid #dce4dc;border-radius:13px;background:#f8faf8}
+  #editoraView .catalogo-form h3{margin:0 0 15px;color:#293a30;font-family:Georgia,serif;font-size:19px;font-weight:400}
+  #editoraView .catalogo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #editoraView .catalogo-field{display:grid;gap:5px}
+  #editoraView .catalogo-field.full{grid-column:1/-1}
+  #editoraView .catalogo-field label{color:#536258;font-size:12px;font-weight:650}
+  #editoraView .catalogo-field input,#editoraView .catalogo-field textarea{width:100%;padding:10px 11px;border:1px solid #d7dce3;border-radius:8px;background:#fff;font:inherit;font-size:13px}
+  #editoraView .catalogo-field textarea{min-height:82px;resize:vertical}
+  #editoraView .catalogo-status{min-height:20px;margin-top:8px;color:#64748b;font-size:12px}
+  @media(max-width:650px){#editoraView .catalogo-grid{grid-template-columns:1fr}#editoraView .catalogo-field.full{grid-column:auto}#editoraView .livro-card{padding:17px}}
+
   @media(max-width:650px){#editoraView .editora-paper{padding:20px}#editoraView .editora-writing{padding:16px}}
 </style>
 
@@ -35,6 +56,48 @@
       </div>
       <button class="back-button" onclick="abrirInicio()">← Visão geral</button>
     </div>
+
+    <section id="catalogoLivros" aria-label="Catálogo de Livros" style="margin:0 0 38px">
+      <div class="page-heading" style="margin:0 0 14px">
+        <div>
+          <div class="eyebrow">Acervo editorial</div>
+          <h2 style="margin:0;color:#1e3027;font-family:Georgia,serif;font-size:25px;font-weight:400">Catálogo de Livros</h2>
+          <p class="lead">Obras disponíveis, com informações bibliográficas e acesso às versões digitais.</p>
+        </div>
+        <button id="catalogoNovoBtn" class="editora-btn primary" type="button" onclick="novoLivroCatalogo()" hidden>＋ Adicionar livro</button>
+      </div>
+      <div class="catalogo-topo">
+        <input id="catalogoBusca" class="catalogo-search" type="search" placeholder="Buscar por título ou autor…" oninput="renderizarCatalogoLivros()">
+        <span id="catalogoContagem" class="editora-meta"></span>
+      </div>
+      <div id="catalogoFormulario" class="catalogo-form" hidden>
+        <h3 id="catalogoFormularioTitulo">Adicionar livro</h3>
+        <div class="catalogo-grid">
+          <div class="catalogo-field">
+            <label for="livroTitulo">Título</label>
+            <input id="livroTitulo" maxlength="250" placeholder="Título da obra">
+          </div>
+          <div class="catalogo-field">
+            <label for="livroAutor">Autor</label>
+            <input id="livroAutor" maxlength="200" placeholder="Nome do autor">
+          </div>
+          <div class="catalogo-field full">
+            <label for="livroPdf">Link para o PDF</label>
+            <input id="livroPdf" type="url" maxlength="2000" placeholder="https://…">
+          </div>
+          <div class="catalogo-field full">
+            <label for="livroInformacoes">Informações adicionais</label>
+            <textarea id="livroInformacoes" maxlength="5000" placeholder="Edição, idioma, número de páginas, observações sobre a obra…"></textarea>
+          </div>
+        </div>
+        <div class="editora-actions">
+          <button id="catalogoSalvarBtn" class="editora-btn primary" type="button" onclick="salvarLivroCatalogoUI()">Salvar livro</button>
+          <button class="editora-btn" type="button" onclick="cancelarLivroCatalogo()">Cancelar</button>
+        </div>
+        <div id="catalogoFormularioStatus" class="catalogo-status" role="status"></div>
+      </div>
+      <div id="catalogoLista" class="catalogo-lista"><div class="editora-empty">Carregando catálogo…</div></div>
+    </section>
 
     <section id="planoVendas" aria-label="Plano de Vendas" style="margin:0 0 34px">
       <div class="page-heading" style="margin:0 0 14px">
@@ -124,6 +187,8 @@
         document.getElementById("editoraAtualizacao").textContent = dados.atualizadoEm
           ? "Atualizado em " + dados.atualizadoEm + " · " + (dados.atualizadoPor || "Sistema")
           : "Conteúdo institucional";
+        carregarCatalogoLivros();
+        carregarCatalogoLivros();
         carregarPlanoVendas();
       })
       .withFailureHandler(function(erro) {
@@ -266,5 +331,160 @@
       })
       .salvarPlanoVendas(texto);
   }
+
+
+  // Catálogo de livros: cadastro independente em planilha própria.
+  let catalogoLivrosDados = [];
+  let catalogoLivrosPodeEditar = false;
+  let catalogoLivroEditandoId = "";
+
+  function carregarCatalogoLivros() {
+    const lista = document.getElementById("catalogoLista");
+    lista.innerHTML = '<div class="editora-empty">Carregando catálogo…</div>';
+    google.script.run
+      .withSuccessHandler(function(resultado) {
+        catalogoLivrosDados = resultado.livros || [];
+        catalogoLivrosPodeEditar = Boolean(resultado.podeEditar);
+        document.getElementById("catalogoNovoBtn").hidden = !catalogoLivrosPodeEditar;
+        renderizarCatalogoLivros();
+      })
+      .withFailureHandler(function(erro) {
+        lista.textContent = erro && erro.message ? erro.message : "Não foi possível carregar o catálogo.";
+      })
+      .obterCatalogoLivros();
+  }
+
+  function renderizarCatalogoLivros() {
+    const lista = document.getElementById("catalogoLista");
+    const busca = String(document.getElementById("catalogoBusca").value || "").trim().toLocaleLowerCase("pt-BR");
+    const livros = catalogoLivrosDados.filter(function(livro) {
+      return (livro.titulo + " " + livro.autor).toLocaleLowerCase("pt-BR").includes(busca);
+    });
+    document.getElementById("catalogoContagem").textContent =
+      livros.length + (livros.length === 1 ? " livro" : " livros");
+
+    lista.replaceChildren();
+    if (!livros.length) {
+      const vazio = document.createElement("div");
+      vazio.className = "editora-empty";
+      vazio.textContent = busca ? "Nenhum livro corresponde à busca." : "O catálogo ainda não possui livros cadastrados.";
+      lista.appendChild(vazio);
+      return;
+    }
+
+    livros.forEach(function(livro) {
+      const card = document.createElement("article");
+      card.className = "livro-card";
+      const titulo = document.createElement("h3");
+      titulo.textContent = livro.titulo;
+      const autor = document.createElement("p");
+      autor.className = "livro-autor";
+      autor.textContent = "Por " + livro.autor;
+      const link = document.createElement("a");
+      link.className = "livro-link";
+      link.href = livro.pdf;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Abrir PDF ↗";
+      card.append(titulo, autor);
+
+      if (livro.informacoes) {
+        const info = document.createElement("p");
+        info.className = "livro-info";
+        info.textContent = livro.informacoes;
+        card.appendChild(info);
+      }
+      card.appendChild(link);
+
+      if (catalogoLivrosPodeEditar) {
+        const acoes = document.createElement("div");
+        acoes.className = "livro-acoes";
+        const editar = document.createElement("button");
+        editar.className = "editora-btn";
+        editar.type = "button";
+        editar.textContent = "Editar";
+        editar.addEventListener("click", function() { editarLivroCatalogo(livro.id); });
+        const excluir = document.createElement("button");
+        excluir.className = "editora-btn";
+        excluir.type = "button";
+        excluir.textContent = "Excluir";
+        excluir.addEventListener("click", function() { excluirLivroCatalogoUI(livro.id); });
+        acoes.append(editar, excluir);
+        card.appendChild(acoes);
+      }
+      lista.appendChild(card);
+    });
+  }
+
+  function novoLivroCatalogo() {
+    catalogoLivroEditandoId = "";
+    document.getElementById("catalogoFormularioTitulo").textContent = "Adicionar livro";
+    document.getElementById("livroTitulo").value = "";
+    document.getElementById("livroAutor").value = "";
+    document.getElementById("livroPdf").value = "";
+    document.getElementById("livroInformacoes").value = "";
+    document.getElementById("catalogoFormularioStatus").textContent = "";
+    document.getElementById("catalogoFormulario").hidden = false;
+    document.getElementById("livroTitulo").focus();
+  }
+
+  function editarLivroCatalogo(id) {
+    const livro = catalogoLivrosDados.find(function(item) { return item.id === id; });
+    if (!livro || !catalogoLivrosPodeEditar) return;
+    catalogoLivroEditandoId = livro.id;
+    document.getElementById("catalogoFormularioTitulo").textContent = "Editar livro";
+    document.getElementById("livroTitulo").value = livro.titulo;
+    document.getElementById("livroAutor").value = livro.autor;
+    document.getElementById("livroPdf").value = livro.pdf;
+    document.getElementById("livroInformacoes").value = livro.informacoes;
+    document.getElementById("catalogoFormularioStatus").textContent = "";
+    document.getElementById("catalogoFormulario").hidden = false;
+    document.getElementById("livroTitulo").focus();
+    document.getElementById("catalogoFormulario").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  function cancelarLivroCatalogo() {
+    document.getElementById("catalogoFormulario").hidden = true;
+    catalogoLivroEditandoId = "";
+  }
+
+  function salvarLivroCatalogoUI() {
+    if (!catalogoLivrosPodeEditar) return;
+    const botao = document.getElementById("catalogoSalvarBtn");
+    const status = document.getElementById("catalogoFormularioStatus");
+    const livro = {
+      id: catalogoLivroEditandoId,
+      titulo: document.getElementById("livroTitulo").value,
+      autor: document.getElementById("livroAutor").value,
+      pdf: document.getElementById("livroPdf").value,
+      informacoes: document.getElementById("livroInformacoes").value
+    };
+    botao.disabled = true;
+    status.textContent = "Salvando…";
+    google.script.run
+      .withSuccessHandler(function() {
+        botao.disabled = false;
+        cancelarLivroCatalogo();
+        carregarCatalogoLivros();
+      })
+      .withFailureHandler(function(erro) {
+        botao.disabled = false;
+        status.textContent = erro && erro.message ? erro.message : "Não foi possível salvar o livro.";
+      })
+      .salvarLivroCatalogo(livro);
+  }
+
+  function excluirLivroCatalogoUI(id) {
+    if (!catalogoLivrosPodeEditar) return;
+    const livro = catalogoLivrosDados.find(function(item) { return item.id === id; });
+    if (!livro || !confirm('Excluir "' + livro.titulo + '" do catálogo?')) return;
+    google.script.run
+      .withSuccessHandler(function() { carregarCatalogoLivros(); })
+      .withFailureHandler(function(erro) {
+        alert(erro && erro.message ? erro.message : "Não foi possível excluir o livro.");
+      })
+      .excluirLivroCatalogo(id);
+  }
+
 
 </script>
