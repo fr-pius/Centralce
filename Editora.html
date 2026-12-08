@@ -188,13 +188,13 @@
           ? "Atualizado em " + dados.atualizadoEm + " · " + (dados.atualizadoPor || "Sistema")
           : "Conteúdo institucional";
         carregarCatalogoLivros();
-        carregarCatalogoLivros();
         carregarPlanoVendas();
       })
       .withFailureHandler(function(erro) {
         editoraCarregando = false;
         document.getElementById("editoraAtualizacao").textContent = "Não foi possível carregar o conteúdo.";
         document.getElementById("editoraConteudo").textContent = erro && erro.message ? erro.message : String(erro);
+        carregarCatalogoLivros();
         carregarPlanoVendas();
       })
       .obterDadosEditora();
