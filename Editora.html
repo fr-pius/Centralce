@@ -1,0 +1,157 @@
+<!-- Módulo Editora: conteúdo compartilhado e editor visual -->
+<style>
+  #editoraView .editora-shell{max-width:1100px;margin:0 auto}
+  #editoraView .editora-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  #editoraView .editora-paper{background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:18px;padding:clamp(20px,4vw,42px);min-height:340px;box-shadow:0 8px 30px rgba(15,23,42,.04)}
+  #editoraView .editora-content{color:var(--text,#1f2937);font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+  #editoraView .editora-content h1,#editoraView .editora-content h2,#editoraView .editora-content h3{line-height:1.25;margin:1.2em 0 .55em}
+  #editoraView .editora-content h1{font-size:2em}#editoraView .editora-content h2{font-size:1.55em}#editoraView .editora-content h3{font-size:1.2em}
+  #editoraView .editora-content p{margin:.65em 0}
+  #editoraView .editora-content blockquote{border-left:3px solid #a58b55;margin:1em 0;padding:.25em 1em;color:#64748b}
+  #editoraView .editora-content a{color:#2563a6;text-decoration:underline}
+  #editoraView .editora-content ul,#editoraView .editora-content ol{padding-left:1.6em}
+  #editoraView .editora-meta{font-size:12px;color:#788292;margin-top:22px}
+  #editoraView .editora-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 0}
+  #editoraView .editora-btn{border:1px solid #d7dce3;border-radius:9px;padding:9px 14px;background:#fff;color:#263244;font:inherit;font-size:13px;cursor:pointer}
+  #editoraView .editora-btn.primary{background:#315b48;border-color:#315b48;color:#fff}
+  #editoraView .editora-btn:disabled{opacity:.55;cursor:wait}
+  #editoraView .editora-toolbar{display:flex;gap:5px;flex-wrap:wrap;padding:9px;border:1px solid #d7dce3;border-bottom:0;border-radius:12px 12px 0 0;background:#f7f8fa}
+  #editoraView .editora-tool{min-width:34px;height:34px;border:1px solid #d7dce3;border-radius:7px;background:#fff;cursor:pointer;font:inherit}
+  #editoraView .editora-tool:hover,#editoraView .editora-btn:hover{background:#eef2f5}
+  #editoraView .editora-writing{min-height:340px;border:1px solid #d7dce3;border-radius:0 0 12px 12px;padding:22px;outline:none;background:#fff;color:#1f2937;font-size:16px;line-height:1.75}
+  #editoraView .editora-writing:focus{border-color:#718b7c;box-shadow:0 0 0 2px rgba(49,91,72,.1)}
+  #editoraView .editora-status{font-size:13px;color:#64748b;min-height:20px}
+  #editoraView .editora-empty{padding:30px;text-align:center;color:#64748b}
+  @media(max-width:650px){#editoraView .editora-paper{padding:20px}#editoraView .editora-writing{padding:16px}}
+</style>
+
+<section id="editoraView" class="module-view" aria-label="Módulo Editora">
+  <div class="editora-shell">
+    <div class="page-heading editora-heading">
+      <div>
+        <div class="eyebrow">Publicações institucionais</div>
+        <h1>Editora</h1>
+        <p class="lead">Conteúdo compartilhado, atualizado diretamente pela Centralce.</p>
+      </div>
+      <button class="back-button" onclick="abrirInicio()">← Visão geral</button>
+    </div>
+
+    <div class="editora-actions">
+      <button id="editoraEditarBtn" class="editora-btn primary" type="button" onclick="iniciarEdicaoEditora()" hidden>Editar conteúdo</button>
+      <span id="editoraAtualizacao" class="editora-meta">Carregando conteúdo…</span>
+    </div>
+
+    <div id="editoraLeitura" class="editora-paper">
+      <article id="editoraConteudo" class="editora-content"></article>
+    </div>
+
+    <div id="editoraEditor" hidden>
+      <div class="editora-toolbar" role="toolbar" aria-label="Formatação do texto">
+        <button class="editora-tool" type="button" title="Título" onclick="formatarEditora('formatBlock','h2')"><b>H</b></button>
+        <button class="editora-tool" type="button" title="Parágrafo" onclick="formatarEditora('formatBlock','p')">¶</button>
+        <button class="editora-tool" type="button" title="Negrito" onclick="formatarEditora('bold')"><b>B</b></button>
+        <button class="editora-tool" type="button" title="Itálico" onclick="formatarEditora('italic')"><i>I</i></button>
+        <button class="editora-tool" type="button" title="Sublinhado" onclick="formatarEditora('underline')"><u>U</u></button>
+        <button class="editora-tool" type="button" title="Lista" onclick="formatarEditora('insertUnorderedList')">☷</button>
+        <button class="editora-tool" type="button" title="Lista numerada" onclick="formatarEditora('insertOrderedList')">1.</button>
+        <button class="editora-tool" type="button" title="Citação" onclick="formatarEditora('formatBlock','blockquote')">❝</button>
+        <button class="editora-tool" type="button" title="Inserir link" onclick="inserirLinkEditora()">↗</button>
+        <button class="editora-tool" type="button" title="Linha horizontal" onclick="formatarEditora('insertHorizontalRule')">―</button>
+      </div>
+      <div id="editoraCampo" class="editora-writing editora-content" contenteditable="true" role="textbox" aria-label="Conteúdo da publicação" aria-multiline="true"></div>
+      <div class="editora-actions">
+        <button id="editoraPublicarBtn" class="editora-btn primary" type="button" onclick="publicarEditora()">Salvar e publicar</button>
+        <button class="editora-btn" type="button" onclick="cancelarEdicaoEditora()">Cancelar</button>
+        <span id="editoraStatus" class="editora-status" role="status"></span>
+      </div>
+      <p class="editora-meta">As alterações serão publicadas imediatamente para todos os usuários da Centralce. Somente a conta da Hospedaria pode publicar.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  let editoraHtmlAtual = "";
+  let editoraPodeEditar = false;
+  let editoraCarregando = false;
+
+  function carregarEditora() {
+    if (editoraCarregando) return;
+    editoraCarregando = true;
+    document.getElementById("editoraAtualizacao").textContent = "Carregando conteúdo…";
+
+    google.script.run
+      .withSuccessHandler(function(dados) {
+        editoraCarregando = false;
+        editoraHtmlAtual = dados.html || "";
+        editoraPodeEditar = Boolean(dados.podeEditar);
+        document.getElementById("editoraConteudo").innerHTML = editoraHtmlAtual;
+        document.getElementById("editoraEditarBtn").hidden = !editoraPodeEditar;
+        document.getElementById("editoraAtualizacao").textContent = dados.atualizadoEm
+          ? "Atualizado em " + dados.atualizadoEm + " · " + (dados.atualizadoPor || "Sistema")
+          : "Conteúdo institucional";
+      })
+      .withFailureHandler(function(erro) {
+        editoraCarregando = false;
+        document.getElementById("editoraAtualizacao").textContent = "Não foi possível carregar o conteúdo.";
+        document.getElementById("editoraConteudo").textContent = erro && erro.message ? erro.message : String(erro);
+      })
+      .obterDadosEditora();
+  }
+
+  function iniciarEdicaoEditora() {
+    if (!editoraPodeEditar) return;
+    document.getElementById("editoraCampo").innerHTML = editoraHtmlAtual;
+    document.getElementById("editoraLeitura").hidden = true;
+    document.getElementById("editoraEditor").hidden = false;
+    document.getElementById("editoraStatus").textContent = "";
+    document.getElementById("editoraCampo").focus();
+  }
+
+  function cancelarEdicaoEditora() {
+    document.getElementById("editoraEditor").hidden = true;
+    document.getElementById("editoraLeitura").hidden = false;
+    document.getElementById("editoraStatus").textContent = "";
+  }
+
+  function formatarEditora(comando, valor) {
+    document.getElementById("editoraCampo").focus();
+    document.execCommand(comando, false, valor || null);
+  }
+
+  function inserirLinkEditora() {
+    const url = prompt("Endereço do link (https:// ou mailto:):");
+    if (!url) return;
+    if (!/^(https?:\/\/|mailto:)/i.test(url.trim())) {
+      alert("Use um endereço iniciado por https://, http:// ou mailto:.");
+      return;
+    }
+    document.getElementById("editoraCampo").focus();
+    document.execCommand("createLink", false, url.trim());
+  }
+
+  function publicarEditora() {
+    if (!editoraPodeEditar) return;
+    const botao = document.getElementById("editoraPublicarBtn");
+    const status = document.getElementById("editoraStatus");
+    const html = document.getElementById("editoraCampo").innerHTML;
+    botao.disabled = true;
+    status.textContent = "Publicando…";
+
+    google.script.run
+      .withSuccessHandler(function(resultado) {
+        botao.disabled = false;
+        editoraHtmlAtual = resultado.html;
+        document.getElementById("editoraConteudo").innerHTML = resultado.html;
+        document.getElementById("editoraAtualizacao").textContent =
+          "Atualizado em " + resultado.atualizadoEm + " · " + resultado.atualizadoPor;
+        document.getElementById("editoraLeitura").hidden = false;
+        document.getElementById("editoraEditor").hidden = true;
+        status.textContent = "";
+      })
+      .withFailureHandler(function(erro) {
+        botao.disabled = false;
+        status.textContent = erro && erro.message ? erro.message : "Falha ao publicar.";
+      })
+      .salvarConteudoEditora(html);
+  }
+</script>
