@@ -82,7 +82,8 @@
       width: 100%; max-width: none; min-height: 0; height: 100%;
       margin: 0; padding: 0; overflow: hidden;
     }
-    .workspace.alces-mode #alcesView {
+    .workspace.alces-mode #alcesView,
+    .workspace.alces-mode #lumenView {
       display: block; height: 100%; min-height: 0; margin: 0; padding: 0;
     }
     .topbar {
@@ -234,6 +235,9 @@
       <button class="nav-button" data-view="alces" onclick="abrirModulo('alces')">
         <span class="nav-icon">♧</span><span class="nav-text">ALCEs</span>
       </button>
+      <button class="nav-button" data-view="lumen" onclick="abrirModulo('lumen')">
+        <span class="nav-icon">✥</span><span class="nav-text">Lumen</span>
+      </button>
       <button class="nav-button" data-view="administracao" onclick="abrirModulo('administracao')">
         <span class="nav-icon">⚙</span><span class="nav-text">Administração</span>
       </button>
@@ -298,6 +302,11 @@
             <strong>ALCEs</strong>
             <small>Entrada para os assistentes e serviços especializados.</small>
           </button>
+          <button class="module-card" onclick="abrirModulo('lumen')">
+            <span class="module-top"><span class="module-icon">✥</span><span class="module-state">Disponível</span></span>
+            <strong>Lumen</strong>
+            <small>Portal da Paróquia e serviços destinados à comunidade paroquial.</small>
+          </button>
           <button class="module-card" disabled>
             <span class="module-top"><span class="module-icon">⚙</span><span class="module-state">Em preparação</span></span>
             <strong>Administração</strong>
@@ -332,6 +341,20 @@
             src="https://fr-pius.github.io/Alce/"
             loading="eager"
             allow="clipboard-read; clipboard-write"
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="lumenView" class="module-view" aria-label="Portal Lumen">
+        <div class="alces-frame-wrap">
+          <iframe
+            id="lumenFrame"
+            class="alces-frame"
+            title="Lumen — Portal da Paróquia"
+            src="https://script.google.com/macros/s/AKfycbwDbDhDbMqtwCGZZGJGdVqnPjFJRnvIh6TGaLx2-swbXa4O65plRk5ZyZX9UJ_HBgU9/exec"
+            loading="eager"
+            allow="clipboard-read; clipboard-write"
+            referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
         </div>
       </section>
@@ -405,6 +428,7 @@
     document.getElementById("inicioView").style.display = "none";
     document.getElementById("feedbackView").classList.remove("visible");
     document.getElementById("alcesView").classList.remove("visible");
+    document.getElementById("lumenView").classList.remove("visible");
     document.getElementById("placeholderView").classList.remove("visible");
   }
 
@@ -417,7 +441,7 @@
   }
 
   function abrirModulo(nome) {
-    document.querySelector(".workspace").classList.toggle("alces-mode", nome === "alces");
+    document.querySelector(".workspace").classList.toggle("alces-mode", nome === "alces" || nome === "lumen");
     ocultarViews();
     document.getElementById("breadcrumb").textContent =
       nome === "feedback" ? "Feedback" : (modulos[nome]?.titulo || "Módulo");
@@ -434,6 +458,11 @@
 
     if (nome === "alces") {
       document.getElementById("alcesView").classList.add("visible");
+      return;
+    }
+
+    if (nome === "lumen") {
+      document.getElementById("lumenView").classList.add("visible");
       return;
     }
 
