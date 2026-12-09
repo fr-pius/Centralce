@@ -186,6 +186,30 @@
   #editoraView .mercado-dashboard .mercado-index-btn.active span{color:#a8d5b4}
   @media(max-width:560px){#editoraView .mercado-dashboard{padding:15px}}
 
+  /* Ajustes de hierarquia, aproveitamento vertical e contraste do ranking */
+  #editoraView #secaoMercado .mercado-dashboard{height:calc(100svh - 105px);padding:16px 20px}
+  #editoraView #secaoMercado .mercado-dashboard>.page-heading{display:none}
+  #editoraView #secaoMercado .mercado-intro{align-items:center;margin:0 0 5px}
+  #editoraView #secaoMercado .mercado-intro-actions{display:flex;align-items:center;gap:10px}
+  #editoraView #secaoMercado .mercado-switch{margin:6px 0 8px}
+  #editoraView #secaoMercado .mercado-ranking-caption{border-bottom-color:#64766a;color:#aebfb2}
+  #editoraView #secaoMercado .mercado-ranking-row{border-bottom-color:#405247}
+  #editoraView #secaoMercado .mercado-ranking-row>b{background:#34483b;color:#eaf2ec}
+  #editoraView #secaoMercado .mercado-ranking-row strong{font-size:12px;line-height:1.25;color:#edf4ef!important;font-weight:600}
+  #editoraView #secaoMercado .mercado-ranking-row small{font-size:10px;line-height:1.25;color:#b5c4ba!important}
+  #editoraView #secaoMercado .mercado-ranking-row em{font-size:11px;color:#dce9df!important}
+  #editoraView #secaoMercado .mercado-ranking-row.religious{background:#304b39}
+  #editoraView #secaoMercado .mercado-ranking-row.religious>b{background:#8db99a;color:#132019}
+  #editoraView #secaoMercado .mercado-ranking-foot{background:#293d30;color:#e0ebe3;border-left-color:#8db99a}
+  #editoraView #secaoMercado .mercado-ranking-card .mercado-sources a{color:#a8d5b4}
+  #editoraView #secaoMercado .mercado-slide-heading{margin-bottom:10px}
+  #editoraView #secaoMercado .mercado-slide-heading p{color:#bdcabe}
+  #editoraView #secaoMercado .mercado-dashboard:fullscreen{padding:16px 22px}
+  @media(max-height:680px) and (min-width:761px){
+    #editoraView #secaoMercado .mercado-dashboard{height:calc(100svh - 85px);padding:10px 16px}
+  }
+
+
 </style>
 
 <section id="editoraView" class="module-view" aria-label="Módulo Editora">
@@ -281,21 +305,13 @@
 
     <section id="secaoMercado" class="editora-secao" hidden aria-label="Painel de Mercado">
       <div class="mercado-dashboard">
-      <div class="page-heading" style="margin:0 0 14px">
-        <div>
-          <div class="eyebrow">Estatísticas e tendências</div>
-          <h2 style="margin:0;color:#1e3027;font-family:Georgia,serif;font-size:25px;font-weight:400">Painel de Mercado</h2>
-          <p class="lead">Panorama do mercado editorial brasileiro, com destaque para livros religiosos.</p>
-        </div>
-        <button type="button" id="mercadoFullscreenBtn" class="mercado-fullscreen-btn" onclick="alternarTelaCheiaMercado()" aria-label="Abrir infográfico em tela cheia">⛶ Tela cheia</button>
-      </div>
       <div class="mercado-intro">
         <div>
           <div class="eyebrow">Ano-base mais recente disponível</div>
           <h3 id="mercadoTituloAtivo" style="margin:0;color:#293a30;font:400 24px Georgia,serif">Mercado de Livros</h3>
           <p id="mercadoDescricaoAtiva" class="editora-content" style="font-size:13px;margin:5px 0 0">Panorama das vendas de livros impressos ao mercado brasileiro.</p>
         </div>
-        <span class="mercado-year">Impresso · 2025</span>
+        <div class="mercado-intro-actions"><span class="mercado-year">Impresso · 2025</span><button type="button" id="mercadoFullscreenBtn" class="mercado-fullscreen-btn" onclick="alternarTelaCheiaMercado()" aria-label="Abrir infográfico em tela cheia">⛶ Tela cheia</button></div>
       </div>
       <div class="mercado-switch" role="group" aria-label="Alternar visão do mercado">
         <button type="button" id="mercadoBtnGeral" aria-pressed="true" onclick="alternarPainelMercado('geral')">Mercado de Livros</button>
