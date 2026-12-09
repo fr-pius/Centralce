@@ -109,6 +109,21 @@
   #editoraView #secaoMercado .mercado-slide .mercado-kpi{padding:10px}
   #editoraView #secaoMercado .mercado-slide .mercado-note{margin-top:8px;padding:8px 10px}
   #editoraView #secaoMercado .mercado-controls{margin-top:8px;padding-top:8px}
+  #editoraView #secaoMercado .mercado-ranking-card{padding:10px 14px!important}
+  #editoraView #secaoMercado .mercado-ranking-caption{display:flex;justify-content:space-between;padding:0 4px 5px;border-bottom:1px solid #dce4dd;color:#718176;font-size:8px;font-weight:800;letter-spacing:.09em}
+  #editoraView #secaoMercado .mercado-ranking-list{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:22px}
+  #editoraView #secaoMercado .mercado-ranking-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:39px;padding:4px 2px;border-bottom:1px solid #e8ede8}
+  #editoraView #secaoMercado .mercado-ranking-row>b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e8eee9;color:#315b48;font-size:9px}
+  #editoraView #secaoMercado .mercado-ranking-row span{min-width:0;display:grid;gap:2px}
+  #editoraView #secaoMercado .mercado-ranking-row strong{font-size:10px;line-height:1.2;color:#293a30}
+  #editoraView #secaoMercado .mercado-ranking-row small{font-size:8px;line-height:1.2;color:#78847b}
+  #editoraView #secaoMercado .mercado-ranking-row em{font-style:normal;font-size:10px;font-weight:750;color:#344c3c;font-variant-numeric:tabular-nums}
+  #editoraView #secaoMercado .mercado-ranking-row.religious{background:#f0f5f0;border-radius:5px}
+  #editoraView #secaoMercado .mercado-ranking-row.religious>b{background:#315b48;color:#fff}
+  #editoraView #secaoMercado .mercado-ranking-foot{margin-top:7px;padding:7px 9px;border-left:3px solid #76977f;background:#f0f4f0;color:#536258;font-size:9px;line-height:1.4}
+  #editoraView #secaoMercado .mercado-ranking-card .mercado-sources{margin-top:5px}
+  @media(max-width:760px){#editoraView #secaoMercado .mercado-ranking-list{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}#editoraView #secaoMercado .mercado-ranking-row{min-height:42px}}
+
   #editoraView #secaoMercado .mercado-index{overflow:auto}
   #editoraView .mercado-fullscreen-btn{border:1px solid #526b5a;border-radius:9px;padding:9px 13px;background:#26382d;color:#e7eee9;font:600 12px inherit;cursor:pointer;white-space:nowrap}
   #editoraView .mercado-fullscreen-btn:hover{background:#35513f}
@@ -339,11 +354,11 @@
         </article>
 
 </section>
-<section class="mercado-slide" data-slide-title="Digital e ranking" aria-hidden="true" hidden>
-<div class="mercado-slide-heading"><span>03 / FORMATOS E TÍTULOS</span><h3>Digital e ranking</h3><p>Formatos digitais e acesso ao ranking anual de títulos.</p></div>
+<section class="mercado-slide" data-slide-title="Conteúdo digital" aria-hidden="true" hidden>
+<div class="mercado-slide-heading"><span>03 / FORMATOS</span><h3>Conteúdo digital</h3><p>Receita e unidades comercializadas em formatos digitais.</p></div>
         <div class="mercado-grid">
           <article class="mercado-card">
-            <h3>Conteúdo digital</h3>
+            <h3>Mercado digital</h3>
             <p class="mercado-sub">Último levantamento disponível consultado · ano-base 2024</p>
             <div class="mercado-kpis" style="grid-template-columns:1fr 1fr;margin:0">
               <div class="mercado-kpi"><strong>R$ 412,5 mi</strong><span>Faturamento digital total</span></div>
@@ -351,16 +366,30 @@
             </div>
             <div class="mercado-note">O faturamento digital inclui unidades à la carte e outras categorias, como assinaturas e bibliotecas virtuais. Ano-base diferente do painel impresso.</div>
           </article>
-          <article class="mercado-card">
-            <h3>Ranking de mais vendidos</h3>
-            <p class="mercado-sub">Lista Nielsen-PublishNews · ano de 2025</p>
-            <p style="font-size:13px;line-height:1.65;color:#536258">A lista anual geral está disponível na fonte, mas os dez primeiros títulos ainda precisam ser transcritos e validados com seus dados bibliográficos antes de integrar este infográfico. Não exibiremos uma seleção incompleta como ranking definitivo.</p>
-            <div class="mercado-sources"><a href="https://www.publishnews.com.br/ranking/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Abrir ranking anual de 2025 ↗</a></div>
-          </article>
         </div>
 </section>
+<section class="mercado-slide" data-slide-title="Ranking anual 2025" aria-hidden="true" hidden>
+<div class="mercado-slide-heading"><span>04 / TÍTULOS MAIS VENDIDOS</span><h3>Ranking anual de 2025</h3><p>Os dez títulos mais vendidos na lista geral Nielsen-PublishNews.</p></div>
+<article class="mercado-card mercado-ranking-card">
+  <div class="mercado-ranking-caption"><span>LISTA GERAL · LIVROS IMPRESSOS</span><span>EXEMPLARES NO ANO</span></div>
+  <div class="mercado-ranking-list">
+    <div class="mercado-ranking-row"><b>1</b><span><strong>Do dia para a noite (Day to night)</strong><small>Bobbie Goods · HarperCollins</small></span><em>268.180</em></div>
+    <div class="mercado-ranking-row"><b>2</b><span><strong>Dias quentes (Spring Summer)</strong><small>Bobbie Goods · HarperCollins</small></span><em>187.127</em></div>
+    <div class="mercado-ranking-row religious"><b>3</b><span><strong>Café com Deus Pai 2025</strong><small>Junior Rostirola · Vélos · Religioso</small></span><em>141.018</em></div>
+    <div class="mercado-ranking-row"><b>4</b><span><strong>Isso e aquilo (This &amp; That)</strong><small>Bobbie Goods · HarperCollins</small></span><em>131.597</em></div>
+    <div class="mercado-ranking-row"><b>5</b><span><strong>Dias frios (Fall Winter)</strong><small>Bobbie Goods · HarperCollins</small></span><em>120.561</em></div>
+    <div class="mercado-ranking-row"><b>6</b><span><strong>Elo Monsters Books: Flow Pack</strong><small>Enaldinho · Pixel</small></span><em>111.943</em></div>
+    <div class="mercado-ranking-row"><b>7</b><span><strong>Mais esperto que o diabo</strong><small>Napoleon Hill · Citadel</small></span><em>45.998</em></div>
+    <div class="mercado-ranking-row"><b>8</b><span><strong>O poder da autorresponsabilidade</strong><small>Paulo Vieira · Gente</small></span><em>44.388</em></div>
+    <div class="mercado-ranking-row religious"><b>9</b><span><strong>Café com Jesus</strong><small>Vinícius Iracet · Citadel · Religioso</small></span><em>38.918</em></div>
+    <div class="mercado-ranking-row"><b>10</b><span><strong>Nunca jogue uma ideia fora</strong><small>Sauana Alves · Gente</small></span><em>38.019</em></div>
+  </div>
+  <div class="mercado-ranking-foot">No recorte dos dez primeiros, dois títulos têm conteúdo explicitamente devocional: posições 3 e 9. “Religioso” é uma classificação editorial nossa, não uma categoria própria do ranking Nielsen-PublishNews.</div>
+  <div class="mercado-sources"><a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Consultar lista anual arquivada de 2025 ↗</a></div>
+</article>
+</section>
 </div><div class="mercado-controls"><button type="button" class="mercado-arrow" aria-label="Slide anterior" onclick="navegarSlideMercado('mercadoVisaoGeral',-1)">← Anterior</button><span class="mercado-counter" id="mercadoVisaoGeralContador">1 / 3</span><button type="button" class="mercado-arrow primary" aria-label="Próximo slide" onclick="navegarSlideMercado('mercadoVisaoGeral',1)">Próximo →</button></div></div>
-<aside class="mercado-index" aria-label="Índice dos slides"><div class="mercado-index-label">NESTA APRESENTAÇÃO</div><nav><button type="button" class="mercado-index-btn active" aria-current="step" onclick="irParaSlideMercado('mercadoVisaoGeral',0)"><span>01</span>Panorama do mercado</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoGeral',1)"><span>02</span>Evolução das vendas</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoGeral',2)"><span>03</span>Digital e ranking</button></nav></aside></div>
+<aside class="mercado-index" aria-label="Índice dos slides"><div class="mercado-index-label">NESTA APRESENTAÇÃO</div><nav><button type="button" class="mercado-index-btn active" aria-current="step" onclick="irParaSlideMercado('mercadoVisaoGeral',0)"><span>01</span>Panorama do mercado</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoGeral',1)"><span>02</span>Evolução das vendas</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoGeral',2)"><span>03</span>Conteúdo digital</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoGeral',3)"><span>04</span>Ranking anual 2025</button></nav></aside></div>
       </div>
 
       <div id="mercadoVisaoReligiosa" class="mercado-hidden"><div class="mercado-presentation" id="mercadoVisaoReligiosa">
