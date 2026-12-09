@@ -27,6 +27,7 @@
   #editoraView .editora-nav-btn:hover{background:#f2f5f2;color:#315b48}
   #editoraView .editora-nav-btn.active{border-bottom-color:#315b48;color:#315b48;background:#f5f8f5;font-weight:700}
   #editoraView .editora-secao[hidden]{display:none!important}
+  #editoraView #secaoMercado[hidden]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important}
   #editoraView .catalogo-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
   #editoraView .catalogo-search{width:min(320px,100%);padding:10px 12px;border:1px solid #d7dce3;border-radius:9px;font:inherit;font-size:13px;background:#fff}
   #editoraView .catalogo-lista{display:grid;gap:12px}
@@ -1129,7 +1130,10 @@
       conteudo: "secaoConteudo"
     };
     Object.keys(secoes).forEach(function(chave) {
-      document.getElementById(secoes[chave]).hidden = chave !== secao;
+      const painel = document.getElementById(secoes[chave]);
+      const ocultar = chave !== secao;
+      painel.hidden = ocultar;
+      painel.style.display = ocultar ? "none" : "";
     });
     document.querySelectorAll("#editoraView .editora-nav-btn").forEach(function(botao) {
       const ativo = botao.dataset.secao === secao;
