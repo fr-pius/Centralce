@@ -146,6 +146,29 @@
     #editoraView #secaoMercado .mercado-slide{height:auto}
   }
 
+
+  #editoraView #secaoMercado .mercado-ranking-list-religiosa{
+    grid-template-rows:repeat(6,minmax(44px,1fr));
+    grid-auto-flow:column;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:22px;
+  }
+  #editoraView #secaoMercado .mercado-ranking-list-religiosa .mercado-ranking-row{
+    min-height:44px;
+    padding:5px 4px;
+  }
+  #editoraView #secaoMercado .mercado-ranking-list-religiosa .mercado-ranking-row strong{font-size:12px}
+  #editoraView #secaoMercado .mercado-ranking-list-religiosa .mercado-ranking-row small{font-size:10px}
+  #editoraView #secaoMercado .mercado-ranking-list-religiosa .mercado-ranking-row em{font-size:11px}
+  #editoraView #secaoMercado .mercado-ranking-list-religiosa .mercado-ranking-row.religious{background:#304b39;border-radius:5px}
+  #editoraView #secaoMercado .mercado-ranking-list-religiosa .mercado-ranking-row.religious>b{background:#8db99a;color:#132019}
+  #editoraView #secaoMercado .mercado-ranking-card .mercado-sources{display:flex;flex-wrap:wrap;gap:6px 16px}
+  #editoraView #secaoMercado .mercado-ranking-card .mercado-sources a{font-size:10px}
+  @media(max-width:760px){
+    #editoraView #secaoMercado .mercado-ranking-list-religiosa{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+    #editoraView #secaoMercado .mercado-ranking-list-religiosa .mercado-ranking-row{min-height:48px}
+  }
+
   /* Tema escuro exclusivo do Painel de Mercado */
   #editoraView .mercado-dashboard{background:#111a17;color:#e7eee9;border:1px solid #26372e;border-radius:18px;padding:22px}
   #editoraView .mercado-dashboard h2,
@@ -555,13 +578,30 @@
 
 </section>
 <section class="mercado-slide" data-slide-title="Ranking religioso" aria-hidden="true" hidden>
-<div class="mercado-slide-heading"><span>03 / TÍTULOS</span><h3>Ranking religioso</h3><p>Espaço reservado ao ranking validado de títulos e fichas bibliográficas.</p></div>
-        <article class="mercado-card">
-          <h3>Ranking de livros religiosos</h3>
-          <p class="mercado-sub">Lista de títulos mais vendidos · 2025</p>
-          <p style="font-size:13px;line-height:1.65;color:#536258">A categoria oficial permite medir o desempenho agregado do gênero, mas não fornece neste relatório um ranking nacional de títulos. O ranking será acrescentado depois de cruzarmos as listas Nielsen-PublishNews e validarmos cada título classificado como religioso. Até lá, o painel não apresentará números de vendas por título sem comprovação.</p>
-          <div class="mercado-sources"><a href="https://www.publishnews.com.br/ranking/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Consultar lista anual Nielsen-PublishNews ↗</a></div>
-        </article>
+<div class="mercado-slide-heading"><span>03 / TÍTULOS MAIS VENDIDOS</span><h3>Ranking de livros religiosos · 2025</h3><p>Seleção de títulos de conteúdo religioso identificados nas listas anuais Nielsen-PublishNews.</p></div>
+<article class="mercado-card mercado-ranking-card">
+  <div class="mercado-ranking-caption"><span>RECORTE EDITORIAL · LIVROS IMPRESSOS</span><span>EXEMPLARES NO ANO</span></div>
+  <div class="mercado-ranking-list mercado-ranking-list-religiosa">
+    <div class="mercado-ranking-row religious"><b>1</b><span><strong>Café com Deus Pai 2025</strong><small>Junior Rostirola · Vélos · Lista geral, 3º lugar</small></span><em>141.018</em></div>
+    <div class="mercado-ranking-row religious"><b>2</b><span><strong>Café com Jesus</strong><small>Vinícius Iracet · Citadel · Lista geral, 9º lugar</small></span><em>38.918</em></div>
+    <div class="mercado-ranking-row"><b>3</b><span><strong>Cartas de um diabo a seu aprendiz</strong><small>C. S. Lewis · Thomas Nelson · Lista da editora, 1º</small></span><em>25.357</em></div>
+    <div class="mercado-ranking-row"><b>4</b><span><strong>O Deus que destrói sonhos</strong><small>Rodrigo Bibo · Thomas Nelson · Lista da editora, 2º</small></span><em>24.291</em></div>
+    <div class="mercado-ranking-row"><b>5</b><span><strong>Forte</strong><small>Lisa Bevere · Thomas Nelson · Lista da editora, 3º</small></span><em>13.466</em></div>
+    <div class="mercado-ranking-row"><b>6</b><span><strong>Como se tornar um cristão inútil</strong><small>Rodrigo Bibo · Thomas Nelson · Lista da editora, 5º</small></span><em>4.744</em></div>
+    <div class="mercado-ranking-row"><b>7</b><span><strong>História de uma alma</strong><small>Santa Teresinha do Menino Jesus · Vozes · Lista da editora, 3º</small></span><em>4.143</em></div>
+    <div class="mercado-ranking-row"><b>8</b><span><strong>Tratado da verdadeira devoção à Santíssima Virgem</strong><small>São Luís Maria Grignion de Montfort · Vozes de Bolso · Lista da editora, 4º</small></span><em>2.340</em></div>
+    <div class="mercado-ranking-row"><b>9</b><span><strong>É para o meu bem</strong><small>Fernanda Witwytzky · Thomas Nelson · Infantojuvenil, lista da editora 7º</small></span><em>1.529</em></div>
+    <div class="mercado-ranking-row"><b>10</b><span><strong>Cristianismo puro e simples</strong><small>C. S. Lewis · Thomas Nelson · Lista da editora, 8º</small></span><em>913</em></div>
+    <div class="mercado-ranking-row"><b>11</b><span><strong>Bom dia, meu Deus!</strong><small>Pe. Alex Nogueira · Loyola · Lista da editora, 1º</small></span><em>855</em></div>
+  </div>
+  <div class="mercado-ranking-foot">A ordem numerada é o ranking deste recorte, ordenado por exemplares. As posições de origem indicadas ao lado dos títulos pertencem à lista geral ou à lista filtrada por editora — não são posições nacionais equivalentes. A seleção considera conteúdo explicitamente cristão, devocional ou espiritual; “É para o meu bem” foi incluído como literatura infantojuvenil de alegoria cristã.</div>
+  <div class="mercado-sources">
+    <a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Lista geral arquivada · 2025 ↗</a>
+    <a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/0/106" target="_blank" rel="noopener noreferrer">Thomas Nelson ↗</a>
+    <a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/74/0" target="_blank" rel="noopener noreferrer">Vozes ↗</a>
+    <a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/242/0" target="_blank" rel="noopener noreferrer">Loyola ↗</a>
+  </div>
+</article>
 </section>
 </div><div class="mercado-controls"><button type="button" class="mercado-arrow" aria-label="Slide anterior" onclick="navegarSlideMercado('mercadoVisaoReligiosa',-1)">← Anterior</button><span class="mercado-counter" id="mercadoVisaoReligiosaContador">1 / 3</span><button type="button" class="mercado-arrow primary" aria-label="Próximo slide" onclick="navegarSlideMercado('mercadoVisaoReligiosa',1)">Próximo →</button></div></div>
 <aside class="mercado-index" aria-label="Índice dos slides"><div class="mercado-index-label">NESTA APRESENTAÇÃO</div><nav><button type="button" class="mercado-index-btn active" aria-current="step" onclick="irParaSlideMercado('mercadoVisaoReligiosa',0)"><span>01</span>Panorama religioso</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoReligiosa',1)"><span>02</span>Desempenho e editoras</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoReligiosa',2)"><span>03</span>Ranking religioso</button></nav></aside></div>
