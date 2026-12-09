@@ -138,6 +138,7 @@
 
     .module-view { display: none !important; min-height: calc(100vh - 145px); }
     .module-view.visible { display: block !important; }
+    #editoraHost[hidden] { display: none !important; }
     .module-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 15px; }
     .back-button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; color: #4e6255; background: white; font-size: 11px; cursor: pointer; }
     .module-frame-wrap { height: calc(100vh - 180px); min-height: 570px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: var(--shadow); }
@@ -408,7 +409,9 @@
           <span class="placeholder-label">Ainda não conectado</span>
         </div>
       </section>
-      <?!= include('Editora'); ?>
+      <div id="editoraHost" hidden aria-hidden="true">
+        <?!= include('Editora'); ?>
+      </div>
     </main>
   </div>
 </div>
@@ -466,6 +469,8 @@
     document.getElementById("alcesView").classList.remove("visible");
     document.getElementById("lumenView").classList.remove("visible");
     document.getElementById("bmmView").classList.remove("visible");
+    document.getElementById("editoraHost").hidden = true;
+    document.getElementById("editoraHost").setAttribute("aria-hidden", "true");
     document.getElementById("editoraView").classList.remove("visible");
     document.getElementById("editoraView").style.display = "none";
     document.getElementById("placeholderView").classList.remove("visible");
@@ -511,6 +516,8 @@
     }
 
     if (nome === "editora") {
+      document.getElementById("editoraHost").hidden = false;
+      document.getElementById("editoraHost").setAttribute("aria-hidden", "false");
       document.getElementById("editoraView").style.display = "block";
       document.getElementById("editoraView").classList.add("visible");
       carregarEditora();
