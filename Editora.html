@@ -209,6 +209,26 @@
   #editoraView .mercado-dashboard .mercado-index-btn.active span{color:#a8d5b4}
   @media(max-width:560px){#editoraView .mercado-dashboard{padding:15px}}
 
+
+  /* Índice lateral único e seleção compartilhada entre as duas visões */
+  #editoraView #secaoMercado .mercado-dashboard{position:relative;padding-right:238px}
+  #editoraView #secaoMercado .mercado-presentation{grid-template-columns:minmax(0,1fr);padding:0}
+  #editoraView #secaoMercado .mercado-index-global{
+    position:absolute;right:0;top:155px;width:218px;
+    border-left:1px solid #405247;padding:9px 0 9px 14px;
+  }
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-label{color:#9eafa3}
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-btn{color:#bdc9c0}
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-btn span{color:#87998d}
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-btn.active{background:#304b39;color:#edf5ef}
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-btn.active span{color:#a8d5b4}
+  @media(max-width:760px){
+    #editoraView #secaoMercado .mercado-dashboard{padding-right:20px}
+    #editoraView #secaoMercado .mercado-index-global{position:static;width:auto;border-left:0;border-top:1px solid #405247;padding:12px 0 0;margin-top:12px}
+    #editoraView #secaoMercado .mercado-index-global nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:5px}
+    #editoraView #secaoMercado .mercado-index-global .mercado-index-btn{min-width:135px;width:auto}
+  }
+
   /* Distribui a apresentação pela altura útil, em vez de deixar os slides no topo */
   #editoraView #secaoMercado .mercado-dashboard{
     height:calc(100svh - 105px);
@@ -436,9 +456,9 @@
         <button type="button" id="mercadoBtnReligioso" aria-pressed="false" onclick="alternarPainelMercado('religioso')">Livros Religiosos</button>
       </div>
 
-      <div id="mercadoVisaoGeral"><div class="mercado-presentation" id="mercadoVisaoGeral">
+      <div id="mercadoVisaoGeralPainel"><div class="mercado-presentation" id="mercadoVisaoGeral">
 <div class="mercado-stage"><div class="mercado-slides">
-<section class="mercado-slide is-active" data-slide-title="Panorama do mercado" aria-hidden="false">
+<section class="mercado-slide is-active" data-nav-key="panorama" data-slide-title="Panorama do mercado" aria-hidden="false">
 <div class="mercado-slide-heading"><span>01 / MERCADO DE LIVROS</span><h3>Panorama do mercado</h3><p>Dimensão e composição das vendas de livros no Brasil.</p></div>
         <div class="mercado-kpis">
           <div class="mercado-kpi"><strong>185,1 mi</strong><span>Exemplares impressos vendidos ao mercado em 2025</span></div>
@@ -474,7 +494,7 @@
         </div>
 
 </section>
-<section class="mercado-slide" data-slide-title="Evolução das vendas" aria-hidden="true" hidden>
+<section class="mercado-slide" data-nav-key="desempenho" data-slide-title="Evolução das vendas" aria-hidden="true" hidden>
 <div class="mercado-slide-heading"><span>02 / DESEMPENHO</span><h3>Evolução das vendas</h3><p>Comparação entre os dois últimos anos disponíveis.</p></div>
         <article class="mercado-card">
           <h3>Evolução das vendas impressas</h3>
@@ -488,7 +508,7 @@
         </article>
 
 </section>
-<section class="mercado-slide" data-slide-title="Conteúdo digital" aria-hidden="true" hidden>
+<section class="mercado-slide" data-nav-key="digital" data-slide-title="Conteúdo digital" aria-hidden="true" hidden>
 <div class="mercado-slide-heading"><span>03 / FORMATOS</span><h3>Conteúdo digital</h3><p>Receita e unidades comercializadas em formatos digitais.</p></div>
         <div class="mercado-grid">
           <article class="mercado-card">
@@ -502,7 +522,7 @@
           </article>
         </div>
 </section>
-<section class="mercado-slide" data-slide-title="Ranking anual 2025" aria-hidden="true" hidden>
+<section class="mercado-slide" data-nav-key="ranking" data-slide-title="Ranking anual 2025" aria-hidden="true" hidden>
 <div class="mercado-slide-heading"><span>04 / TÍTULOS MAIS VENDIDOS</span><h3>Ranking anual de 2025</h3><p>Os dez títulos mais vendidos na lista geral Nielsen-PublishNews.</p></div>
 <article class="mercado-card mercado-ranking-card">
   <div class="mercado-ranking-caption"><span>LISTA GERAL · LIVROS IMPRESSOS</span><span>EXEMPLARES NO ANO</span></div>
@@ -523,12 +543,12 @@
 </article>
 </section>
 </div><div class="mercado-controls"><button type="button" class="mercado-arrow" aria-label="Slide anterior" onclick="navegarSlideMercado('mercadoVisaoGeral',-1)">← Anterior</button><span class="mercado-counter" id="mercadoVisaoGeralContador">1 / 3</span><button type="button" class="mercado-arrow primary" aria-label="Próximo slide" onclick="navegarSlideMercado('mercadoVisaoGeral',1)">Próximo →</button></div></div>
-<aside class="mercado-index" aria-label="Índice dos slides"><div class="mercado-index-label">NESTA APRESENTAÇÃO</div><nav><button type="button" class="mercado-index-btn active" aria-current="step" onclick="irParaSlideMercado('mercadoVisaoGeral',0)"><span>01</span>Panorama do mercado</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoGeral',1)"><span>02</span>Evolução das vendas</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoGeral',2)"><span>03</span>Conteúdo digital</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoGeral',3)"><span>04</span>Ranking anual 2025</button></nav></aside></div>
+</div>
       </div>
 
-      <div id="mercadoVisaoReligiosa" class="mercado-hidden"><div class="mercado-presentation" id="mercadoVisaoReligiosa">
+      <div id="mercadoVisaoReligiosaPainel" class="mercado-hidden"><div class="mercado-presentation" id="mercadoVisaoReligiosa">
 <div class="mercado-stage"><div class="mercado-slides">
-<section class="mercado-slide is-active" data-slide-title="Panorama religioso" aria-hidden="false">
+<section class="mercado-slide is-active" data-nav-key="panorama" data-slide-title="Panorama religioso" aria-hidden="false">
 <div class="mercado-slide-heading"><span>01 / LIVROS RELIGIOSOS</span><h3>Panorama religioso</h3><p>Volume, faturamento e participação no mercado editorial.</p></div>
         <div class="mercado-kpis">
           <div class="mercado-kpi"><strong>50,706 mi</strong><span>Exemplares religiosos vendidos ao mercado em 2025</span></div>
@@ -558,7 +578,7 @@
         </div>
 
 </section>
-<section class="mercado-slide" data-slide-title="Desempenho e editoras" aria-hidden="true" hidden>
+<section class="mercado-slide" data-nav-key="desempenho" data-slide-title="Desempenho e editoras" aria-hidden="true" hidden>
 <div class="mercado-slide-heading"><span>02 / DESEMPENHO</span><h3>Desempenho e editoras</h3><p>O que mudou no segmento e como interpretar as classificações.</p></div>
         <div class="mercado-grid">
           <article class="mercado-card">
@@ -577,7 +597,15 @@
         </div>
 
 </section>
-<section class="mercado-slide" data-slide-title="Ranking religioso" aria-hidden="true" hidden>
+<section class="mercado-slide" data-nav-key="digital" data-slide-title="Conteúdo digital" aria-hidden="true" hidden>
+<div class="mercado-slide-heading"><span>03 / FORMATOS</span><h3>Conteúdo digital</h3><p>Dados disponíveis e limites de desagregação para o segmento religioso.</p></div>
+<article class="mercado-card">
+  <h3>Dados digitais por gênero editorial</h3>
+  <p style="font-size:13px;line-height:1.7;color:#536258">O levantamento digital disponível nesta pesquisa apresenta os resultados agregados do mercado editorial, mas não oferece, nesta etapa, uma abertura específica e comparável para o gênero Religioso.</p>
+  <div class="mercado-note">Para evitar uma comparação indevida, os indicadores digitais gerais permanecem no painel “Mercado de Livros”, identificados com o ano-base 2024. Este slide será atualizado quando houver dados específicos do segmento religioso.</div>
+</article>
+</section>
+<section class="mercado-slide" data-nav-key="ranking" data-slide-title="Ranking religioso" aria-hidden="true" hidden>
 <div class="mercado-slide-heading"><span>03 / TÍTULOS MAIS VENDIDOS</span><h3>Ranking de livros religiosos · 2025</h3><p>Seleção de títulos de conteúdo religioso identificados nas listas anuais Nielsen-PublishNews.</p></div>
 <article class="mercado-card mercado-ranking-card">
   <div class="mercado-ranking-caption"><span>RECORTE EDITORIAL · LIVROS IMPRESSOS</span><span>EXEMPLARES NO ANO</span></div>
@@ -604,8 +632,14 @@
 </article>
 </section>
 </div><div class="mercado-controls"><button type="button" class="mercado-arrow" aria-label="Slide anterior" onclick="navegarSlideMercado('mercadoVisaoReligiosa',-1)">← Anterior</button><span class="mercado-counter" id="mercadoVisaoReligiosaContador">1 / 3</span><button type="button" class="mercado-arrow primary" aria-label="Próximo slide" onclick="navegarSlideMercado('mercadoVisaoReligiosa',1)">Próximo →</button></div></div>
-<aside class="mercado-index" aria-label="Índice dos slides"><div class="mercado-index-label">NESTA APRESENTAÇÃO</div><nav><button type="button" class="mercado-index-btn active" aria-current="step" onclick="irParaSlideMercado('mercadoVisaoReligiosa',0)"><span>01</span>Panorama religioso</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoReligiosa',1)"><span>02</span>Desempenho e editoras</button><button type="button" class="mercado-index-btn" aria-current="false" onclick="irParaSlideMercado('mercadoVisaoReligiosa',2)"><span>03</span>Ranking religioso</button></nav></aside></div>
+</div>
       </div>
+<aside class="mercado-index mercado-index-global" aria-label="Navegação dos slides"><div class="mercado-index-label">NESTA APRESENTAÇÃO</div><nav>
+<button type="button" class="mercado-index-btn active" data-nav-key="panorama" aria-current="step" onclick="irParaCategoriaMercado('panorama')"><span>01</span>Panorama</button>
+<button type="button" class="mercado-index-btn" data-nav-key="desempenho" aria-current="false" onclick="irParaCategoriaMercado('desempenho')"><span>02</span>Desempenho e editoras</button>
+<button type="button" class="mercado-index-btn" data-nav-key="digital" aria-current="false" onclick="irParaCategoriaMercado('digital')"><span>03</span>Conteúdo digital</button>
+<button type="button" class="mercado-index-btn" data-nav-key="ranking" aria-current="false" onclick="irParaCategoriaMercado('ranking')"><span>04</span>Ranking anual</button>
+</nav></aside>
       <div class="mercado-note"><strong>Leitura metodológica:</strong> os indicadores impressos referem-se às vendas das editoras ao mercado, não às compras governamentais. A categoria editorial “Religioso” é diferente do conjunto de editoras classificadas como religiosas. Os dados digitais disponíveis nesta etapa são do ano-base 2024 e aparecem identificados separadamente.</div>
       </div>
 
@@ -743,8 +777,26 @@
     botao.textContent=ativo?"⤢ Sair da tela cheia":"⛶ Tela cheia";
     botao.setAttribute("aria-label",ativo?"Sair da tela cheia":"Abrir infográfico em tela cheia");
   });
-  function atualizarNavegacaoSlideMercado(viewId,index){const root=document.getElementById(viewId);if(!root)return;const slides=Array.from(root.querySelectorAll(".mercado-slide")),botoes=Array.from(root.querySelectorAll(".mercado-index-btn"));slides.forEach((s,i)=>{const a=i===index;s.hidden=!a;s.classList.toggle("is-active",a);s.setAttribute("aria-hidden",a?"false":"true")});botoes.forEach((b,i)=>{const a=i===index;b.classList.toggle("active",a);b.setAttribute("aria-current",a?"step":"false")});const n=document.getElementById(viewId+"Contador");if(n)n.textContent=(index+1)+" / "+slides.length;const cs=root.querySelectorAll(".mercado-arrow");if(cs[0])cs[0].disabled=index===0;if(cs[1])cs[1].disabled=index===slides.length-1}
+  let mercadoVisaoAtiva="geral";
+  let mercadoCategoriaAtiva="panorama";
+  function atualizarNavegacaoSlideMercado(viewId,index){
+    const root=document.getElementById(viewId);if(!root)return;
+    const slides=Array.from(root.querySelectorAll(".mercado-slide"));
+    const slideAtivo=slides[index];if(!slideAtivo)return;
+    slides.forEach((s,i)=>{const a=i===index;s.hidden=!a;s.classList.toggle("is-active",a);s.setAttribute("aria-hidden",a?"false":"true")});
+    mercadoCategoriaAtiva=slideAtivo.dataset.navKey||"panorama";
+    document.querySelectorAll("#editoraView .mercado-index-global .mercado-index-btn").forEach(b=>{const a=b.dataset.navKey===mercadoCategoriaAtiva;b.classList.toggle("active",a);b.setAttribute("aria-current",a?"step":"false")});
+    const n=document.getElementById(viewId+"Contador");if(n)n.textContent=(index+1)+" / "+slides.length;
+    const cs=root.querySelectorAll(".mercado-arrow");if(cs[0])cs[0].disabled=index===0;if(cs[1])cs[1].disabled=index===slides.length-1;
+  }
   function irParaSlideMercado(viewId,index){const root=document.getElementById(viewId);if(!root)return;const total=root.querySelectorAll(".mercado-slide").length;atualizarNavegacaoSlideMercado(viewId,Math.max(0,Math.min(total-1,index)))}
+  function irParaCategoriaMercado(key){
+    const viewId=mercadoVisaoAtiva==="geral"?"mercadoVisaoGeral":"mercadoVisaoReligiosa";
+    const root=document.getElementById(viewId);if(!root)return;
+    const slides=Array.from(root.querySelectorAll(".mercado-slide"));
+    const index=slides.findIndex(s=>s.dataset.navKey===key);
+    if(index>=0)irParaSlideMercado(viewId,index);
+  }
   function navegarSlideMercado(viewId,delta){const root=document.getElementById(viewId);if(!root)return;const atual=Array.from(root.querySelectorAll(".mercado-slide")).findIndex(s=>s.classList.contains("is-active"));irParaSlideMercado(viewId,Math.max(0,atual+delta))}
   function selecionarSecaoEditora(secao) {
     const secoes = {
@@ -764,7 +816,17 @@
     });
   }
 
-  function alternarPainelMercado(visao){const geral=visao==="geral";document.getElementById("mercadoVisaoGeral").classList.toggle("mercado-hidden",!geral);document.getElementById("mercadoVisaoReligiosa").classList.toggle("mercado-hidden",geral);irParaSlideMercado(geral?"mercadoVisaoGeral":"mercadoVisaoReligiosa",0);document.getElementById("mercadoBtnGeral").setAttribute("aria-pressed",geral?"true":"false");document.getElementById("mercadoBtnReligioso").setAttribute("aria-pressed",geral?"false":"true");document.getElementById("mercadoTituloAtivo").textContent=geral?"Mercado de Livros":"Livros Religiosos";document.getElementById("mercadoDescricaoAtiva").textContent=geral?"Panorama das vendas de livros impressos ao mercado brasileiro.":"Recorte do gênero editorial Religioso, conforme a classificação oficial da pesquisa."}
+  function alternarPainelMercado(visao){
+    const geral=visao==="geral";
+    mercadoVisaoAtiva=geral?"geral":"religioso";
+    document.getElementById("mercadoVisaoGeralPainel").classList.toggle("mercado-hidden",!geral);
+    document.getElementById("mercadoVisaoReligiosaPainel").classList.toggle("mercado-hidden",geral);
+    document.getElementById("mercadoBtnGeral").setAttribute("aria-pressed",geral?"true":"false");
+    document.getElementById("mercadoBtnReligioso").setAttribute("aria-pressed",geral?"false":"true");
+    document.getElementById("mercadoTituloAtivo").textContent=geral?"Mercado de Livros":"Livros Religiosos";
+    document.getElementById("mercadoDescricaoAtiva").textContent=geral?"Panorama das vendas de livros impressos ao mercado brasileiro.":"Recorte do gênero editorial Religioso, conforme a classificação oficial da pesquisa.";
+    irParaCategoriaMercado(mercadoCategoriaAtiva);
+  }
 
   let editoraHtmlAtual = "";
   let editoraPodeEditar = false;
