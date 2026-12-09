@@ -467,6 +467,7 @@
     document.getElementById("lumenView").classList.remove("visible");
     document.getElementById("bmmView").classList.remove("visible");
     document.getElementById("editoraView").classList.remove("visible");
+    document.getElementById("editoraView").style.display = "none";
     document.getElementById("placeholderView").classList.remove("visible");
   }
 
@@ -510,6 +511,7 @@
     }
 
     if (nome === "editora") {
+      document.getElementById("editoraView").style.display = "block";
       document.getElementById("editoraView").classList.add("visible");
       carregarEditora();
       return;
