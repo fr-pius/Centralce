@@ -348,6 +348,26 @@
   }
 
 
+
+  /* Ajustes finais: o índice global prevalece sobre os layouts individuais antigos */
+  #editoraView #secaoMercado .mercado-dashboard{position:relative;padding-right:238px!important}
+  #editoraView #secaoMercado .mercado-presentation{grid-template-columns:minmax(0,1fr)!important;padding:0!important}
+  #editoraView #secaoMercado .mercado-index-global{
+    position:absolute;right:0;top:155px;width:218px;
+    border-left:1px solid #405247;padding:9px 0 9px 14px;
+  }
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-label{color:#9eafa3}
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-btn{color:#bdc9c0}
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-btn span{color:#87998d}
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-btn.active{background:#304b39;color:#edf5ef}
+  #editoraView #secaoMercado .mercado-index-global .mercado-index-btn.active span{color:#a8d5b4}
+  @media(max-width:760px){
+    #editoraView #secaoMercado .mercado-dashboard{padding-right:20px!important}
+    #editoraView #secaoMercado .mercado-index-global{position:static;width:auto;border-left:0;border-top:1px solid #405247;padding:12px 0 0;margin-top:12px}
+    #editoraView #secaoMercado .mercado-index-global nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:5px}
+    #editoraView #secaoMercado .mercado-index-global .mercado-index-btn{min-width:135px;width:auto}
+  }
+
 </style>
 
 <section id="editoraView" class="module-view" aria-label="Módulo Editora">
