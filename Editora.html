@@ -490,6 +490,17 @@
     #editoraView #secaoMercado .mercado-dashboard .mercado-grid[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr}
   }
 
+
+#editoraView #secaoMercado .mercado-trend-grid .mercado-card{min-width:0}
+#editoraView #secaoMercado .mercado-trend-grid .mercado-trend-insight{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+#editoraView #secaoMercado .mercado-trend-grid .mercado-trend-insight h4{margin:8px 0 3px;color:#e4eee7;font-size:14px}
+#editoraView #secaoMercado .mercado-trend-grid .mercado-trend-insight p{margin:0;color:#c5d2c9;font-size:13px;line-height:1.65}
+#editoraView #secaoMercado .mercado-trend-grid .mercado-bar-list{gap:10px}
+#editoraView #secaoMercado .mercado-trend-grid .mercado-bar-head{display:flex;justify-content:space-between;gap:12px}
+#editoraView #secaoMercado .mercado-trend-grid .mercado-bar-head b{white-space:nowrap}
+#editoraView #secaoMercado .mercado-trend-grid .mercado-note{color:#d0ddd4!important}
+@media(max-width:760px){#editoraView #secaoMercado .mercado-trend-grid .mercado-trend-insight{grid-template-columns:1fr}}
+
 </style>
 
 <section id="editoraView" class="module-view" aria-label="Módulo Editora">
@@ -683,7 +694,36 @@
   <div class="mercado-ranking-foot">No recorte dos dez primeiros, dois títulos têm conteúdo explicitamente devocional: posições 3 e 9. “Religioso” é uma classificação editorial nossa, não uma categoria própria do ranking Nielsen-PublishNews.</div>
   <div class="mercado-sources"><a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Consultar lista anual arquivada de 2025 ↗</a></div>
 </article>
+</section><section class="mercado-slide" data-nav-key="tendencias" data-slide-title="Tendências" aria-hidden="true" hidden>
+<div class="mercado-slide-heading"><span>05 / LEITURA DO RANKING</span><h3>Tendências do mercado</h3><p>O que os dez títulos mais vendidos de 2025 sugerem sobre formatos, temas e hábitos de leitura.</p></div>
+<div class="mercado-grid mercado-trend-grid">
+<article class="mercado-card"><h3>O tamanho dos livros</h3><p class="mercado-sub">Páginas nas edições identificadas no ranking geral</p>
+<div class="mercado-kpis" style="grid-template-columns:1fr 1fr">
+<div class="mercado-kpi"><strong>157</strong><span>Média de páginas · 10 títulos</span></div><div class="mercado-kpi"><strong>104</strong><span>Mediana de páginas</span></div>
+<div class="mercado-kpi"><strong>12–424</strong><span>Menor e maior extensão</span></div><div class="mercado-kpi"><strong>5 de 10</strong><span>Obras com até 48 páginas</span></div></div>
+<div class="mercado-note">O ranking reúne extremos: livros de colorir e atividades muito curtos, ao lado de devocionais extensos. A média é puxada para cima pelos livros de leitura diária. O número de palavras não é divulgado de forma padronizada nas fontes do ranking; por isso, não foi estimado a partir das páginas.</div></article>
+<article class="mercado-card"><h3>Que tipos de livro aparecem?</h3><p class="mercado-sub">Classificação temática própria, feita a partir das descrições editoriais</p>
+<div class="mercado-bar-list">
+<div><div class="mercado-bar-head"><span>Colorir e atividades criativas</span><b>4 · 40%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:40%"></div></div></div>
+<div><div class="mercado-bar-head"><span>Devocional e espiritualidade</span><b>2 · 20%</b></div><div class="mercado-track"><div class="mercado-fill alt" style="width:20%"></div></div></div>
+<div><div class="mercado-bar-head"><span>Autoajuda e desenvolvimento pessoal</span><b>2 · 20%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:20%"></div></div></div>
+<div><div class="mercado-bar-head"><span>Infantojuvenil / atividades</span><b>1 · 10%</b></div><div class="mercado-track"><div class="mercado-fill alt" style="width:10%"></div></div></div>
+<div><div class="mercado-bar-head"><span>Empreendedorismo</span><b>1 · 10%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:10%"></div></div></div></div>
+<div class="mercado-note">A classificação agrupa cada título por seu uso ou assunto predominante. “Religioso” não é uma categoria oficial aplicada a todos os livros deste gráfico.</div></article>
+<article class="mercado-card" style="grid-column:1/-1"><h3>O que o ranking revela sobre a procura?</h3>
+<div class="mercado-kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="mercado-kpi"><strong>52,9%</strong><span>Participação dos três primeiros títulos nas vendas somadas do top 10</span></div>
+<div class="mercado-kpi"><strong>75,2%</strong><span>Participação dos cinco primeiros nas vendas somadas do top 10</span></div>
+<div class="mercado-kpi"><strong>2 títulos</strong><span>Com conteúdo devocional explícito entre os dez primeiros</span></div></div>
+<div class="mercado-trend-insight">
+<div><h4>1. Livros que oferecem uma atividade, não apenas leitura</h4><p>Quatro dos dez títulos são livros de colorir da Bobbie Goods. O sucesso aponta para a força de produtos visuais, recreativos e participativos, associados ao relaxamento e ao compartilhamento social.</p></div>
+<div><h4>2. Espiritualidade em formato de rotina</h4><p>Os dois títulos religiosos do top 10 são devocionais organizados para acompanhar o leitor no cotidiano. A proposta de uma reflexão diária parece ser um formato comercial relevante dentro do segmento.</p></div>
+<div><h4>3. Desenvolvimento pessoal continua presente</h4><p>Autorresponsabilidade, superação e realização pessoal aparecem em títulos de autoajuda e negócios. São temas de aplicação prática, com promessa de mudança na vida do leitor.</p></div>
+<div><h4>4. O ranking é concentrado</h4><p>Os cinco primeiros títulos respondem por cerca de três quartos das vendas somadas dos dez selecionados. Isso descreve a concentração dentro deste recorte, não de todo o mercado editorial.</p></div>
+</div></article></div>
+<div class="mercado-sources"><a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Ranking geral arquivado · 2025 ↗</a><a href="https://www.publishnews.com.br/ranking-arquivo/anual/13/2025/0/0" target="_blank" rel="noopener noreferrer">Lista de Não Ficção · 2025 ↗</a></div>
 </section>
+
 </div><div class="mercado-controls"><button type="button" class="mercado-arrow" aria-label="Slide anterior" onclick="navegarSlideMercado('mercadoVisaoGeral',-1)">← Anterior</button><span class="mercado-counter" id="mercadoVisaoGeralContador">1 / 4</span><button type="button" class="mercado-arrow primary" aria-label="Próximo slide" onclick="navegarSlideMercado('mercadoVisaoGeral',1)">Próximo →</button></div></div>
 </div>
       </div>
@@ -825,7 +865,33 @@
     <a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/242/0" target="_blank" rel="noopener noreferrer">Loyola ↗</a>
   </div>
 </article>
+</section><section class="mercado-slide" data-nav-key="tendencias" data-slide-title="Tendências" aria-hidden="true" hidden>
+<div class="mercado-slide-heading"><span>05 / LEITURA DO RANKING RELIGIOSO</span><h3>Tendências dos livros religiosos</h3><p>Temas, formatos e extensão dos títulos identificados no recorte de 2025.</p></div>
+<div class="mercado-grid mercado-trend-grid">
+<article class="mercado-card"><h3>Extensão das obras</h3><p class="mercado-sub">Páginas nas edições com ficha bibliográfica confirmada</p>
+<div class="mercado-kpis" style="grid-template-columns:1fr 1fr">
+<div class="mercado-kpi"><strong>285</strong><span>Média · 8 edições confirmadas</span></div><div class="mercado-kpi"><strong>248</strong><span>Mediana · 8 edições confirmadas</span></div>
+<div class="mercado-kpi"><strong>160–432</strong><span>Intervalo confirmado</span></div><div class="mercado-kpi"><strong>8 de 11</strong><span>Com paginação confirmada</span></div></div>
+<div class="mercado-note">Dois títulos ainda precisam de confirmação da edição exata para fechar a paginação; um terceiro aparece com contagens diferentes conforme a ficha comercial consultada. Número de palavras não é informado de modo uniforme. Não se deve converter páginas em palavras por estimativa.</div></article>
+<article class="mercado-card"><h3>Principais famílias temáticas</h3><p class="mercado-sub">Classificação editorial própria dos onze títulos selecionados</p>
+<div class="mercado-bar-list">
+<div><div class="mercado-bar-head"><span>Devocional e oração diária</span><b>4 títulos</b></div><div class="mercado-track"><div class="mercado-fill" style="width:36.4%"></div></div></div>
+<div><div class="mercado-bar-head"><span>Formação cristã e discipulado</span><b>2 títulos</b></div><div class="mercado-track"><div class="mercado-fill alt" style="width:18.2%"></div></div></div>
+<div><div class="mercado-bar-head"><span>Literatura cristã e apologética</span><b>2 títulos</b></div><div class="mercado-track"><div class="mercado-fill" style="width:18.2%"></div></div></div>
+<div><div class="mercado-bar-head"><span>Espiritualidade clássica e autobiográfica</span><b>2 títulos</b></div><div class="mercado-track"><div class="mercado-fill alt" style="width:18.2%"></div></div></div>
+<div><div class="mercado-bar-head"><span>Ficção cristã infantil</span><b>1 título</b></div><div class="mercado-track"><div class="mercado-fill" style="width:9.1%"></div></div></div></div>
+<div class="mercado-note">As famílias são categorias de análise, não gêneros oficiais do ranking. Cada título recebeu uma categoria predominante para permitir a leitura do conjunto.</div></article>
+<article class="mercado-card" style="grid-column:1/-1"><h3>O que parece despertar interesse no segmento?</h3>
+<div class="mercado-trend-insight">
+<div><h4>1. A espiritualidade diária tem presença forte</h4><p>Quatro títulos propõem uma prática devocional recorrente, com meditações, orações ou reflexões para acompanhar o leitor. Os formatos anuais e de leitura cotidiana aparecem com destaque.</p></div>
+<div><h4>2. Formação para a vida cristã contemporânea</h4><p>Discipulado, humildade, serviço, vocação e revisão dos próprios projetos aparecem em obras de Rodrigo Bibo. O foco é orientar escolhas e condutas.</p></div>
+<div><h4>3. Clássicos continuam presentes ao lado de lançamentos</h4><p>História espiritual, consagração mariana, apologética e literatura cristã mostram que o recorte não se limita a novidades. Há espaço para obras de formação e tradição.</p></div>
+<div><h4>4. Extensão relativamente elevada nos livros de formação</h4><p>Entre as oito edições com paginação confirmada, a mediana é de 248 páginas. Devocionais anuais também podem ser extensos porque reúnem leituras para muitos dias; páginas, sozinhas, não medem densidade ou complexidade.</p></div>
+</div></article></div>
+<div class="mercado-note"><strong>Limite importante da amostra:</strong> os dois primeiros títulos vieram da lista geral nacional; os demais foram identificados em listas anuais filtradas por editoras. Esta seleção é um mapa exploratório, não um ranking nacional homogêneo. Vendas de listas de editoras diferentes não devem ser somadas ou comparadas diretamente.</div>
+<div class="mercado-sources"><a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Lista geral arquivada · 2025 ↗</a><a href="https://www.publishnews.com.br/ranking-nielsen/anual/9/2025/0/106" target="_blank" rel="noopener noreferrer">Thomas Nelson · 2025 ↗</a><a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/74/0" target="_blank" rel="noopener noreferrer">Vozes · 2025 ↗</a><a href="https://www.publishnews.com.br/ranking-arquivo/anual/0/2025/242/0" target="_blank" rel="noopener noreferrer">Loyola · 2025 ↗</a></div>
 </section>
+
 </div><div class="mercado-controls"><button type="button" class="mercado-arrow" aria-label="Slide anterior" onclick="navegarSlideMercado('mercadoVisaoReligiosa',-1)">← Anterior</button><span class="mercado-counter" id="mercadoVisaoReligiosaContador">1 / 4</span><button type="button" class="mercado-arrow primary" aria-label="Próximo slide" onclick="navegarSlideMercado('mercadoVisaoReligiosa',1)">Próximo →</button></div></div>
 </div>
       </div>
@@ -834,6 +900,7 @@
 <button type="button" class="mercado-index-btn" data-nav-key="desempenho" aria-current="false" onclick="irParaCategoriaMercado('desempenho')"><span>02</span>Desempenho e editoras</button>
 <button type="button" class="mercado-index-btn" data-nav-key="digital" aria-current="false" onclick="irParaCategoriaMercado('digital')"><span>03</span>Conteúdo digital</button>
 <button type="button" class="mercado-index-btn" data-nav-key="ranking" aria-current="false" onclick="irParaCategoriaMercado('ranking')"><span>04</span>Ranking anual</button>
+<button type="button" class="mercado-index-btn" data-nav-key="tendencias" aria-current="false" onclick="irParaCategoriaMercado('tendencias')"><span>05</span>Tendências</button>
 </nav></aside>
       <div class="mercado-note"><strong>Leitura metodológica:</strong> os indicadores impressos referem-se às vendas das editoras ao mercado, não às compras governamentais. A categoria editorial “Religioso” é diferente do conjunto de editoras classificadas como religiosas. Os dados digitais disponíveis nesta etapa são do ano-base 2024 e aparecem identificados separadamente.</div>
       </div>
