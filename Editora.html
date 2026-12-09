@@ -93,6 +93,40 @@
 
   @media(max-width:650px){#editoraView .editora-paper{padding:20px}#editoraView .editora-writing{padding:16px}}
 
+  /* Apresentação do Painel de Mercado: ajuste à área visível */
+  #editoraView #secaoMercado .mercado-dashboard{height:calc(100svh - 155px);min-height:500px;max-height:900px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+  #editoraView #secaoMercado .mercado-dashboard>.page-heading{flex:0 0 auto}
+  #editoraView #secaoMercado .mercado-dashboard .mercado-intro{margin-bottom:8px;flex:0 0 auto}
+  #editoraView #secaoMercado .mercado-dashboard .mercado-switch{margin:8px 0 10px;flex:0 0 auto}
+  #editoraView #secaoMercado .mercado-presentation{flex:1 1 auto;min-height:0;margin-top:0;grid-template-rows:minmax(0,1fr)}
+  #editoraView #secaoMercado .mercado-stage{min-height:0;justify-content:space-between}
+  #editoraView #secaoMercado .mercado-slides{flex:1;min-height:0}
+  #editoraView #secaoMercado .mercado-slide{height:100%;box-sizing:border-box}
+  #editoraView #secaoMercado .mercado-slide-heading{margin-bottom:8px}
+  #editoraView #secaoMercado .mercado-slide .mercado-grid{gap:9px;margin-bottom:8px}
+  #editoraView #secaoMercado .mercado-slide .mercado-card{padding:12px}
+  #editoraView #secaoMercado .mercado-slide .mercado-kpis{gap:8px;margin-bottom:8px}
+  #editoraView #secaoMercado .mercado-slide .mercado-kpi{padding:10px}
+  #editoraView #secaoMercado .mercado-slide .mercado-note{margin-top:8px;padding:8px 10px}
+  #editoraView #secaoMercado .mercado-controls{margin-top:8px;padding-top:8px}
+  #editoraView #secaoMercado .mercado-index{overflow:auto}
+  #editoraView .mercado-fullscreen-btn{border:1px solid #526b5a;border-radius:9px;padding:9px 13px;background:#26382d;color:#e7eee9;font:600 12px inherit;cursor:pointer;white-space:nowrap}
+  #editoraView .mercado-fullscreen-btn:hover{background:#35513f}
+  #editoraView #secaoMercado .mercado-dashboard:fullscreen{width:100vw;height:100vh;max-height:none;min-height:0;margin:0;border:0;border-radius:0;padding:clamp(14px,2vw,28px);background:#111a17;overflow:hidden}
+  #editoraView #secaoMercado .mercado-dashboard:fullscreen .mercado-presentation{grid-template-columns:minmax(0,1fr) 210px}
+  #editoraView #secaoMercado .mercado-dashboard:fullscreen .mercado-slide-heading h3{font-size:clamp(22px,2vw,30px)}
+  @media(max-height:680px) and (min-width:761px){
+    #editoraView #secaoMercado .mercado-dashboard{height:calc(100svh - 125px);min-height:430px;padding:14px}
+    #editoraView #secaoMercado .mercado-slide-heading h3{font-size:19px}
+    #editoraView #secaoMercado .mercado-slide .mercado-card{padding:9px}
+    #editoraView #secaoMercado .mercado-slide .mercado-note{font-size:9px;line-height:1.4}
+  }
+  @media(max-width:760px){
+    #editoraView #secaoMercado .mercado-dashboard{height:auto;min-height:0;max-height:none;overflow:visible}
+    #editoraView #secaoMercado .mercado-presentation{flex:none}
+    #editoraView #secaoMercado .mercado-slide{height:auto}
+  }
+
   /* Tema escuro exclusivo do Painel de Mercado */
   #editoraView .mercado-dashboard{background:#111a17;color:#e7eee9;border:1px solid #26372e;border-radius:18px;padding:22px}
   #editoraView .mercado-dashboard h2,
@@ -234,6 +268,7 @@
           <h2 style="margin:0;color:#1e3027;font-family:Georgia,serif;font-size:25px;font-weight:400">Painel de Mercado</h2>
           <p class="lead">Panorama do mercado editorial brasileiro, com destaque para livros religiosos.</p>
         </div>
+        <button type="button" id="mercadoFullscreenBtn" class="mercado-fullscreen-btn" onclick="alternarTelaCheiaMercado()" aria-label="Abrir infográfico em tela cheia">⛶ Tela cheia</button>
       </div>
       <div class="mercado-intro">
         <div>
@@ -491,6 +526,23 @@
 </section>
 
 <script>
+  function alternarTelaCheiaMercado(){
+    const painel=document.querySelector("#editoraView #secaoMercado .mercado-dashboard");
+    if(!painel)return;
+    if(document.fullscreenElement){
+      document.exitFullscreen().catch(function(){});
+    }else if(painel.requestFullscreen){
+      painel.requestFullscreen().catch(function(){});
+    }
+  }
+  document.addEventListener("fullscreenchange",function(){
+    const painel=document.querySelector("#editoraView #secaoMercado .mercado-dashboard");
+    const botao=document.getElementById("mercadoFullscreenBtn");
+    if(!painel||!botao)return;
+    const ativo=document.fullscreenElement===painel;
+    botao.textContent=ativo?"⤢ Sair da tela cheia":"⛶ Tela cheia";
+    botao.setAttribute("aria-label",ativo?"Sair da tela cheia":"Abrir infográfico em tela cheia");
+  });
   function atualizarNavegacaoSlideMercado(viewId,index){const root=document.getElementById(viewId);if(!root)return;const slides=Array.from(root.querySelectorAll(".mercado-slide")),botoes=Array.from(root.querySelectorAll(".mercado-index-btn"));slides.forEach((s,i)=>{const a=i===index;s.hidden=!a;s.classList.toggle("is-active",a);s.setAttribute("aria-hidden",a?"false":"true")});botoes.forEach((b,i)=>{const a=i===index;b.classList.toggle("active",a);b.setAttribute("aria-current",a?"step":"false")});const n=document.getElementById(viewId+"Contador");if(n)n.textContent=(index+1)+" / "+slides.length;const cs=root.querySelectorAll(".mercado-arrow");if(cs[0])cs[0].disabled=index===0;if(cs[1])cs[1].disabled=index===slides.length-1}
   function irParaSlideMercado(viewId,index){const root=document.getElementById(viewId);if(!root)return;const total=root.querySelectorAll(".mercado-slide").length;atualizarNavegacaoSlideMercado(viewId,Math.max(0,Math.min(total-1,index)))}
   function navegarSlideMercado(viewId,delta){const root=document.getElementById(viewId);if(!root)return;const atual=Array.from(root.querySelectorAll(".mercado-slide")).findIndex(s=>s.classList.contains("is-active"));irParaSlideMercado(viewId,Math.max(0,atual+delta))}
