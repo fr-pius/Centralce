@@ -83,7 +83,8 @@
       margin: 0; padding: 0; overflow: hidden;
     }
     .workspace.alces-mode #alcesView.visible,
-    .workspace.alces-mode #lumenView.visible {
+    .workspace.alces-mode #lumenView.visible,
+    .workspace.alces-mode #bmmView.visible {
       display: block; height: 100%; min-height: 0; margin: 0; padding: 0;
     }
     .topbar {
@@ -188,7 +189,9 @@
       .workspace.alces-mode { height: calc(100vh - 104px); }
       .app.sidebar-collapsed .workspace.alces-mode { height: 100vh; }
       .workspace.alces-mode .content { height: 100%; }
-      .workspace.alces-mode #alcesView { height: 100%; }
+      .workspace.alces-mode #alcesView,
+      .workspace.alces-mode #lumenView,
+      .workspace.alces-mode #bmmView { height: 100%; }
       .system-status { display: none; }
     }
     @media (max-width: 390px) {
