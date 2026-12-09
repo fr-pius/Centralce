@@ -1,5 +1,8 @@
 <!-- Módulo Editora: conteúdo compartilhado e editor visual -->
 <style>
+  /* Protege seções inativas mesmo quando o HTML é incorporado sem o wrapper #editoraView. */
+  [hidden] { display: none !important; }
+
   #editoraView .editora-shell{max-width:1100px;margin:0 auto}
   #editoraView .editora-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
   #editoraView .editora-paper{background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:18px;padding:clamp(20px,4vw,42px);min-height:340px;box-shadow:0 8px 30px rgba(15,23,42,.04)}
