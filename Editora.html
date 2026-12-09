@@ -22,6 +22,11 @@
   #editoraView .editora-writing:focus{border-color:#718b7c;box-shadow:0 0 0 2px rgba(49,91,72,.1)}
   #editoraView .editora-status{font-size:13px;color:#64748b;min-height:20px}
   #editoraView .editora-empty{padding:30px;text-align:center;color:#64748b}
+  #editoraView .editora-nav{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;padding:5px;margin:8px 0 24px;border-bottom:1px solid var(--line,#e5e7eb);scrollbar-width:thin}
+  #editoraView .editora-nav-btn{flex:0 0 auto;border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;padding:12px 16px;background:transparent;color:#59665e;font:inherit;font-size:13px;cursor:pointer}
+  #editoraView .editora-nav-btn:hover{background:#f2f5f2;color:#315b48}
+  #editoraView .editora-nav-btn.active{border-bottom-color:#315b48;color:#315b48;background:#f5f8f5;font-weight:700}
+  #editoraView .editora-secao[hidden]{display:none!important}
   #editoraView .catalogo-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
   #editoraView .catalogo-search{width:min(320px,100%);padding:10px 12px;border:1px solid #d7dce3;border-radius:9px;font:inherit;font-size:13px;background:#fff}
   #editoraView .catalogo-lista{display:grid;gap:12px}
@@ -57,6 +62,14 @@
       <button class="back-button" onclick="abrirInicio()">← Visão geral</button>
     </div>
 
+    <nav class="editora-nav" aria-label="Seções da Editora">
+      <button type="button" class="editora-nav-btn active" data-secao="catalogo" aria-current="page" onclick="selecionarSecaoEditora('catalogo')">Catálogo</button>
+      <button type="button" class="editora-nav-btn" data-secao="vendas" onclick="selecionarSecaoEditora('vendas')">Plano de Vendas</button>
+      <button type="button" class="editora-nav-btn" data-secao="mercado" onclick="selecionarSecaoEditora('mercado')">Painel de Mercado</button>
+      <button type="button" class="editora-nav-btn" data-secao="conteudo" onclick="selecionarSecaoEditora('conteudo')">Conteúdo Editorial</button>
+    </nav>
+
+    <section id="secaoCatalogo" class="editora-secao">
     <section id="catalogoLivros" aria-label="Catálogo de Livros" style="margin:0 0 38px">
       <div class="page-heading" style="margin:0 0 14px">
         <div>
@@ -99,6 +112,8 @@
       <div id="catalogoLista" class="catalogo-lista"><div class="editora-empty">Carregando catálogo…</div></div>
     </section>
 
+    </section>
+    <section id="secaoVendas" class="editora-secao" hidden>
     <section id="planoVendas" aria-label="Plano de Vendas" style="margin:0 0 34px">
       <div class="page-heading" style="margin:0 0 14px">
         <div>
@@ -134,6 +149,24 @@
       </div>
     </section>
 
+    </section>
+
+    <section id="secaoMercado" class="editora-secao" hidden aria-label="Painel de Mercado">
+      <div class="page-heading" style="margin:0 0 14px">
+        <div>
+          <div class="eyebrow">Estatísticas e tendências</div>
+          <h2 style="margin:0;color:#1e3027;font-family:Georgia,serif;font-size:25px;font-weight:400">Painel de Mercado</h2>
+          <p class="lead">Panorama do mercado editorial brasileiro, com destaque para livros cristãos e católicos.</p>
+        </div>
+      </div>
+      <div class="editora-paper">
+        <h3 style="margin-top:0;color:#293a30;font-family:Georgia,serif;font-weight:400">Painel estatístico em preparação</h3>
+        <p class="editora-content">Esta seção reunirá indicadores do mercado editorial, livros impressos, e-books, audiolivros, mercado religioso, editoras cristãs e segmentos católicos.</p>
+        <p class="editora-meta">Os indicadores serão apresentados com ano de referência, fonte e data de atualização. Nenhum número será exibido como estatística confirmada sem fonte identificável.</p>
+      </div>
+    </section>
+
+    <section id="secaoConteudo" class="editora-secao" hidden aria-label="Conteúdo Editorial">
     <div class="editora-actions">
       <button id="editoraEditarBtn" class="editora-btn primary" type="button" onclick="iniciarEdicaoEditora()" hidden>Editar conteúdo</button>
       <span id="editoraAtualizacao" class="editora-meta">Carregando conteúdo…</span>
@@ -164,10 +197,29 @@
       </div>
       <p class="editora-meta">As alterações serão publicadas imediatamente para todos os usuários da Centralce. Somente a conta da Hospedaria pode publicar.</p>
     </div>
+    </section>
   </div>
 </section>
 
 <script>
+  function selecionarSecaoEditora(secao) {
+    const secoes = {
+      catalogo: "secaoCatalogo",
+      vendas: "secaoVendas",
+      mercado: "secaoMercado",
+      conteudo: "secaoConteudo"
+    };
+    Object.keys(secoes).forEach(function(chave) {
+      document.getElementById(secoes[chave]).hidden = chave !== secao;
+    });
+    document.querySelectorAll("#editoraView .editora-nav-btn").forEach(function(botao) {
+      const ativo = botao.dataset.secao === secao;
+      botao.classList.toggle("active", ativo);
+      if (ativo) botao.setAttribute("aria-current", "page");
+      else botao.removeAttribute("aria-current");
+    });
+  }
+
   let editoraHtmlAtual = "";
   let editoraPodeEditar = false;
   let editoraCarregando = false;
