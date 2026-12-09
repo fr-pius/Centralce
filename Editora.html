@@ -46,6 +46,41 @@
   #editoraView .catalogo-field input,#editoraView .catalogo-field textarea{width:100%;padding:10px 11px;border:1px solid #d7dce3;border-radius:8px;background:#fff;font:inherit;font-size:13px}
   #editoraView .catalogo-field textarea{min-height:82px;resize:vertical}
   #editoraView .catalogo-status{min-height:20px;margin-top:8px;color:#64748b;font-size:12px}
+
+  #editoraView .mercado-switch{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 20px}
+  #editoraView .mercado-switch button{border:1px solid #d8e0da;border-radius:999px;padding:10px 17px;background:#fff;color:#425348;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+  #editoraView .mercado-switch button[aria-pressed="true"]{background:#315b48;border-color:#315b48;color:#fff}
+  #editoraView .mercado-intro{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  #editoraView .mercado-year{font-size:11px;color:#66766b;background:#f1f5f1;border-radius:999px;padding:6px 10px}
+  #editoraView .mercado-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+  #editoraView .mercado-kpi{border:1px solid #e1e7e2;border-radius:14px;padding:17px;background:linear-gradient(145deg,#fff,#f8faf8);min-width:0}
+  #editoraView .mercado-kpi strong{display:block;font-family:Georgia,serif;font-size:clamp(22px,3vw,30px);font-weight:400;color:#263d30;line-height:1.15}
+  #editoraView .mercado-kpi span{display:block;margin-top:7px;color:#66756a;font-size:11px;line-height:1.45}
+  #editoraView .mercado-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+  #editoraView .mercado-card{padding:19px;border:1px solid #e1e7e2;border-radius:14px;background:#fff;min-width:0}
+  #editoraView .mercado-card h3{margin:0 0 5px;color:#293a30;font:400 19px Georgia,serif}
+  #editoraView .mercado-sub{margin:0 0 16px;color:#78847b;font-size:11px;line-height:1.5}
+  #editoraView .mercado-bar-list{display:grid;gap:13px}
+  #editoraView .mercado-bar-head{display:flex;justify-content:space-between;gap:8px;color:#4a594e;font-size:12px;margin-bottom:5px}
+  #editoraView .mercado-track{height:9px;border-radius:20px;background:#edf1ed;overflow:hidden}
+  #editoraView .mercado-fill{height:100%;border-radius:20px;background:#547b62}
+  #editoraView .mercado-fill.alt{background:#a58b55}
+  #editoraView .mercado-compare{display:grid;gap:12px}
+  #editoraView .mercado-compare-row{display:grid;grid-template-columns:112px 1fr 1fr;gap:8px;align-items:center;font-size:11px;color:#58665c}
+  #editoraView .mercado-compare-row .track{height:9px;background:#edf1ed;border-radius:20px;overflow:hidden}
+  #editoraView .mercado-compare-row .track i{display:block;height:100%;border-radius:20px;background:#9ba99d}
+  #editoraView .mercado-compare-row .track i.current{background:#547b62}
+  #editoraView .mercado-legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px;color:#758078;font-size:10px}
+  #editoraView .mercado-legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#9ba99d;margin-right:5px}
+  #editoraView .mercado-legend span:last-child:before{background:#547b62}
+  #editoraView .mercado-note{padding:13px 15px;border-radius:10px;background:#f5f7f5;color:#5e6c62;font-size:11px;line-height:1.6;margin-top:14px}
+  #editoraView .mercado-sources{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  #editoraView .mercado-sources a{font-size:11px;color:#315b48;font-weight:650;text-decoration:none}
+  #editoraView .mercado-sources a:hover{text-decoration:underline}
+  #editoraView .mercado-hidden{display:none!important}
+  @media(max-width:760px){#editoraView .mercado-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#editoraView .mercado-grid{grid-template-columns:1fr}}
+  @media(max-width:430px){#editoraView .mercado-compare-row{grid-template-columns:85px 1fr 1fr}}
+
   @media(max-width:650px){#editoraView .catalogo-grid{grid-template-columns:1fr}#editoraView .catalogo-field.full{grid-column:auto}#editoraView .livro-card{padding:17px}}
 
   @media(max-width:650px){#editoraView .editora-paper{padding:20px}#editoraView .editora-writing{padding:16px}}
@@ -159,11 +194,131 @@
           <p class="lead">Panorama do mercado editorial brasileiro, com destaque para livros cristãos e católicos.</p>
         </div>
       </div>
-      <div class="editora-paper">
-        <h3 style="margin-top:0;color:#293a30;font-family:Georgia,serif;font-weight:400">Painel estatístico em preparação</h3>
-        <p class="editora-content">O painel terá duas visualizações alternáveis: Mercado de Livros e Livros Religiosos. Reunirá rankings, faturamento, exemplares vendidos, evolução histórica, editoras, canais de venda e formatos impressos e digitais.</p>
-        <p class="editora-meta">Os indicadores serão apresentados com ano de referência, fonte, metodologia e data de atualização. Nenhum número será exibido como estatística confirmada sem fonte identificável.</p>
+      <div class="mercado-intro">
+        <div>
+          <div class="eyebrow">Ano-base mais recente disponível</div>
+          <h3 id="mercadoTituloAtivo" style="margin:0;color:#293a30;font:400 24px Georgia,serif">Mercado de Livros</h3>
+          <p id="mercadoDescricaoAtiva" class="editora-content" style="font-size:13px;margin:5px 0 0">Panorama das vendas de livros impressos ao mercado brasileiro.</p>
+        </div>
+        <span class="mercado-year">Impresso · 2025</span>
       </div>
+      <div class="mercado-switch" role="group" aria-label="Alternar visão do mercado">
+        <button type="button" id="mercadoBtnGeral" aria-pressed="true" onclick="alternarPainelMercado('geral')">Mercado de Livros</button>
+        <button type="button" id="mercadoBtnReligioso" aria-pressed="false" onclick="alternarPainelMercado('religioso')">Livros Religiosos</button>
+      </div>
+
+      <div id="mercadoVisaoGeral">
+        <div class="mercado-kpis">
+          <div class="mercado-kpi"><strong>185,1 mi</strong><span>Exemplares impressos vendidos ao mercado em 2025</span></div>
+          <div class="mercado-kpi"><strong>R$ 4,513 bi</strong><span>Faturamento das editoras com livros impressos</span></div>
+          <div class="mercado-kpi"><strong>+6,5%</strong><span>Variação no volume de exemplares sobre 2024</span></div>
+          <div class="mercado-kpi"><strong>+3,3%</strong><span>Crescimento real do faturamento sobre 2024</span></div>
+        </div>
+        <div class="mercado-grid">
+          <article class="mercado-card">
+            <h3>Vendas por gênero editorial</h3>
+            <p class="mercado-sub">Participação no total de exemplares vendidos ao mercado · 2025</p>
+            <div class="mercado-bar-list">
+              <div><div class="mercado-bar-head"><span>Obras Gerais</span><b>48%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:48%"></div></div></div>
+              <div><div class="mercado-bar-head"><span>Religiosos</span><b>30%</b></div><div class="mercado-track"><div class="mercado-fill alt" style="width:30%"></div></div></div>
+              <div><div class="mercado-bar-head"><span>Didáticos</span><b>16%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:16%"></div></div></div>
+              <div><div class="mercado-bar-head"><span>CTP</span><b>6%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:6%"></div></div></div>
+            </div>
+            <div class="mercado-note">A categoria “Religiosos” representa cerca de três em cada dez exemplares impressos vendidos pelas editoras ao mercado.</div>
+          </article>
+          <article class="mercado-card">
+            <h3>Faturamento por canal de distribuição</h3>
+            <p class="mercado-sub">Participação no faturamento das editoras · 2025</p>
+            <div class="mercado-bar-list">
+              <div><div class="mercado-bar-head"><span>Livrarias virtuais</span><b>31,7%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:31.7%"></div></div></div>
+              <div><div class="mercado-bar-head"><span>Livrarias físicas</span><b>28,9%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:28.9%"></div></div></div>
+              <div><div class="mercado-bar-head"><span>Distribuidores</span><b>17,2%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:17.2%"></div></div></div>
+              <div><div class="mercado-bar-head"><span>Sites/editoras e marketplaces</span><b>8,2%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:8.2%"></div></div></div>
+              <div><div class="mercado-bar-head"><span>Escolas e colégios</span><b>7,2%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:7.2%"></div></div></div>
+              <div><div class="mercado-bar-head"><span>Igrejas e templos</span><b>3,0%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:3%"></div></div></div>
+            </div>
+            <div class="mercado-note">Os percentuais são do mercado editorial total, não exclusivamente dos livros religiosos.</div>
+          </article>
+        </div>
+        <article class="mercado-card">
+          <h3>Evolução das vendas impressas</h3>
+          <p class="mercado-sub">Comparação 2024–2025 · vendas ao mercado</p>
+          <div class="mercado-legend"><span>2024</span><span>2025</span></div>
+          <div class="mercado-compare">
+            <div class="mercado-compare-row"><b>Exemplares</b><div class="track"><i style="width:93.9%"></i></div><div class="track"><i class="current" style="width:100%"></i></div></div>
+            <div class="mercado-compare-row"><b>Faturamento</b><div class="track"><i style="width:92.9%"></i></div><div class="track"><i class="current" style="width:100%"></i></div></div>
+          </div>
+          <div class="mercado-note">Exemplares: 173,8 milhões em 2024 e 185,1 milhões em 2025. Faturamento: R$ 4,191 bilhões e R$ 4,513 bilhões, respectivamente. O gráfico compara índices relativos, não valores monetários com volumes.</div>
+        </article>
+        <div class="mercado-grid">
+          <article class="mercado-card">
+            <h3>Conteúdo digital</h3>
+            <p class="mercado-sub">Último levantamento disponível consultado · ano-base 2024</p>
+            <div class="mercado-kpis" style="grid-template-columns:1fr 1fr;margin:0">
+              <div class="mercado-kpi"><strong>R$ 412,5 mi</strong><span>Faturamento digital total</span></div>
+              <div class="mercado-kpi"><strong>12,2 mi</strong><span>Unidades vendidas à la carte</span></div>
+            </div>
+            <div class="mercado-note">O faturamento digital inclui unidades à la carte e outras categorias, como assinaturas e bibliotecas virtuais. Ano-base diferente do painel impresso.</div>
+          </article>
+          <article class="mercado-card">
+            <h3>Ranking de mais vendidos</h3>
+            <p class="mercado-sub">Lista Nielsen-PublishNews · ano de 2025</p>
+            <p style="font-size:13px;line-height:1.65;color:#536258">A lista anual geral está disponível na fonte, mas os dez primeiros títulos ainda precisam ser transcritos e validados com seus dados bibliográficos antes de integrar este infográfico. Não exibiremos uma seleção incompleta como ranking definitivo.</p>
+            <div class="mercado-sources"><a href="https://www.publishnews.com.br/ranking/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Abrir ranking anual de 2025 ↗</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div id="mercadoVisaoReligiosa" class="mercado-hidden">
+        <div class="mercado-kpis">
+          <div class="mercado-kpi"><strong>50,706 mi</strong><span>Exemplares religiosos vendidos ao mercado em 2025</span></div>
+          <div class="mercado-kpi"><strong>R$ 697 mi</strong><span>Faturamento do gênero editorial Religioso</span></div>
+          <div class="mercado-kpi"><strong>30%</strong><span>Participação nos exemplares impressos vendidos</span></div>
+          <div class="mercado-kpi"><strong>+2,4%</strong><span>Crescimento real do faturamento sobre 2024</span></div>
+        </div>
+        <div class="mercado-grid">
+          <article class="mercado-card">
+            <h3>Volume vendido</h3>
+            <p class="mercado-sub">Gênero editorial Religioso · milhões de exemplares</p>
+            <div class="mercado-compare">
+              <div class="mercado-compare-row"><b>2024</b><div class="track"><i style="width:100%"></i></div><strong>51,323</strong></div>
+              <div class="mercado-compare-row"><b>2025</b><div class="track"><i class="current" style="width:98.8%"></i></div><strong>50,706</strong></div>
+            </div>
+            <div class="mercado-note">O volume recuou 1,2%, embora o faturamento tenha crescido.</div>
+          </article>
+          <article class="mercado-card">
+            <h3>Faturamento</h3>
+            <p class="mercado-sub">Gênero editorial Religioso · milhões de reais</p>
+            <div class="mercado-compare">
+              <div class="mercado-compare-row"><b>2024</b><div class="track"><i style="width:93.5%"></i></div><strong>R$ 652 mi</strong></div>
+              <div class="mercado-compare-row"><b>2025</b><div class="track"><i class="current" style="width:100%"></i></div><strong>R$ 697 mi</strong></div>
+            </div>
+            <div class="mercado-note">Crescimento nominal de 6,9%; crescimento real de 2,4% após descontada a inflação.</div>
+          </article>
+        </div>
+        <div class="mercado-grid">
+          <article class="mercado-card">
+            <h3>O que os números dizem</h3>
+            <p style="font-size:13px;line-height:1.7;color:#536258">O gênero Religioso manteve uma participação expressiva no mercado impresso brasileiro. Em 2025, as editoras venderam pouco mais de 50,7 milhões de exemplares dessa categoria ao mercado, com faturamento de R$ 697 milhões. O faturamento cresceu em termos reais, mesmo com pequena redução no volume de exemplares.</p>
+          </article>
+          <article class="mercado-card">
+            <h3>Editoras classificadas como religiosas</h3>
+            <p class="mercado-sub">Universo estatístico distinto do gênero editorial acima</p>
+            <div class="mercado-kpis" style="grid-template-columns:1fr 1fr;margin:0">
+              <div class="mercado-kpi"><strong>5.621</strong><span>Títulos produzidos em 2025</span></div>
+              <div class="mercado-kpi"><strong>R$ 781,7 mi</strong><span>Faturamento de vendas ao mercado</span></div>
+            </div>
+            <div class="mercado-note">Este quadro considera o conjunto das editoras classificadas como religiosas, independentemente do gênero de cada título. Não deve ser confundido com o gênero Religioso, nem somado a ele.</div>
+          </article>
+        </div>
+        <article class="mercado-card">
+          <h3>Ranking de livros religiosos</h3>
+          <p class="mercado-sub">Lista de títulos mais vendidos · 2025</p>
+          <p style="font-size:13px;line-height:1.65;color:#536258">A categoria oficial permite medir o desempenho agregado do gênero, mas não fornece neste relatório um ranking nacional de títulos. O ranking será acrescentado depois de cruzarmos as listas Nielsen-PublishNews e validarmos cada título classificado como religioso. Até lá, o painel não apresentará números de vendas por título sem comprovação.</p>
+          <div class="mercado-sources"><a href="https://www.publishnews.com.br/ranking/anual/0/2025/0/0" target="_blank" rel="noopener noreferrer">Consultar lista anual Nielsen-PublishNews ↗</a></div>
+        </article>
+      </div>
+      <div class="mercado-note"><strong>Leitura metodológica:</strong> os indicadores impressos referem-se às vendas das editoras ao mercado, não às compras governamentais. A categoria editorial “Religioso” é diferente do conjunto de editoras classificadas como religiosas. Os dados digitais disponíveis nesta etapa são do ano-base 2024 e aparecem identificados separadamente.</div>
 
       <section class="editora-paper" aria-labelledby="fontesMercadoTitulo" style="margin-top:18px">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
@@ -282,6 +437,18 @@
       if (ativo) botao.setAttribute("aria-current", "page");
       else botao.removeAttribute("aria-current");
     });
+  }
+
+  function alternarPainelMercado(visao) {
+    const geral = visao === "geral";
+    document.getElementById("mercadoVisaoGeral").classList.toggle("mercado-hidden", !geral);
+    document.getElementById("mercadoVisaoReligiosa").classList.toggle("mercado-hidden", geral);
+    document.getElementById("mercadoBtnGeral").setAttribute("aria-pressed", geral ? "true" : "false");
+    document.getElementById("mercadoBtnReligioso").setAttribute("aria-pressed", geral ? "false" : "true");
+    document.getElementById("mercadoTituloAtivo").textContent = geral ? "Mercado de Livros" : "Livros Religiosos";
+    document.getElementById("mercadoDescricaoAtiva").textContent = geral
+      ? "Panorama das vendas de livros impressos ao mercado brasileiro."
+      : "Recorte do gênero editorial Religioso, conforme a classificação oficial da pesquisa.";
   }
 
   let editoraHtmlAtual = "";
