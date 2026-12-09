@@ -465,6 +465,31 @@
     #editoraView #secaoMercado .mercado-index-global{position:static;width:auto;margin-top:14px}
   }
 
+
+  /* Contraste reforçado nos textos corridos dos cartões escuros */
+  #editoraView #secaoMercado .mercado-dashboard .mercado-card p,
+  #editoraView #secaoMercado .mercado-dashboard .mercado-card p[style]{
+    color:#c5d2c9!important;
+  }
+  #editoraView #secaoMercado .mercado-dashboard .mercado-card .mercado-sub{
+    color:#aebfb3!important;
+  }
+  #editoraView #secaoMercado .mercado-dashboard .mercado-card .mercado-note{
+    color:#d0ddd4!important;
+  }
+  #editoraView #secaoMercado .mercado-dashboard .mercado-compare-row{
+    grid-template-columns:95px minmax(0,1fr) auto;
+    color:#c7d4cb;
+  }
+  #editoraView #secaoMercado .mercado-dashboard .mercado-compare-row span{color:#b9c9be}
+  #editoraView #secaoMercado .mercado-dashboard .mercado-compare-row strong{color:#e5eee8;font-variant-numeric:tabular-nums}
+  #editoraView #secaoMercado .mercado-dashboard .mercado-bar-head{color:#c7d4cb}
+  #editoraView #secaoMercado .mercado-dashboard .mercado-sources a{color:#a8d5b4}
+  #editoraView #secaoMercado .mercado-dashboard .mercado-grid[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:760px){
+    #editoraView #secaoMercado .mercado-dashboard .mercado-grid[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr}
+  }
+
 </style>
 
 <section id="editoraView" class="module-view" aria-label="Módulo Editora">
@@ -696,31 +721,84 @@
 
 </section>
 <section class="mercado-slide" data-nav-key="desempenho" data-slide-title="Desempenho e editoras" aria-hidden="true" hidden>
-<div class="mercado-slide-heading"><span>02 / DESEMPENHO</span><h3>Desempenho e editoras</h3><p>O que mudou no segmento e como interpretar as classificações.</p></div>
-        <div class="mercado-grid">
-          <article class="mercado-card">
-            <h3>O que os números dizem</h3>
-            <p style="font-size:13px;line-height:1.7;color:#536258">O gênero Religioso manteve uma participação expressiva no mercado impresso brasileiro. Em 2025, as editoras venderam pouco mais de 50,7 milhões de exemplares dessa categoria ao mercado, com faturamento de R$ 697 milhões. O faturamento cresceu em termos reais, mesmo com pequena redução no volume de exemplares.</p>
-          </article>
-          <article class="mercado-card">
-            <h3>Editoras classificadas como religiosas</h3>
-            <p class="mercado-sub">Universo estatístico distinto do gênero editorial acima</p>
-            <div class="mercado-kpis" style="grid-template-columns:1fr 1fr;margin:0">
-              <div class="mercado-kpi"><strong>5.621</strong><span>Títulos produzidos em 2025</span></div>
-              <div class="mercado-kpi"><strong>R$ 781,7 mi</strong><span>Faturamento de vendas ao mercado</span></div>
-            </div>
-            <div class="mercado-note">Este quadro considera o conjunto das editoras classificadas como religiosas, independentemente do gênero de cada título. Não deve ser confundido com o gênero Religioso, nem somado a ele.</div>
-          </article>
-        </div>
-
+<div class="mercado-slide-heading"><span>02 / DESEMPENHO</span><h3>Desempenho e editoras</h3><p>Vendas do gênero Religioso e desempenho do conjunto de editoras religiosas.</p></div>
+<div class="mercado-grid">
+  <article class="mercado-card">
+    <h3>Gênero editorial Religioso</h3>
+    <p class="mercado-sub">Vendas ao mercado · livros impressos · comparação 2024–2025</p>
+    <div class="mercado-kpis" style="grid-template-columns:1fr 1fr;margin:0 0 8px">
+      <div class="mercado-kpi"><strong>50,706 mi</strong><span>Exemplares vendidos em 2025</span></div>
+      <div class="mercado-kpi"><strong>R$ 697 mi</strong><span>Faturamento em 2025</span></div>
+    </div>
+    <div class="mercado-compare">
+      <div class="mercado-compare-row"><b>Exemplares</b><span>51,323 mi → 50,706 mi</span><strong>−1,2%</strong></div>
+      <div class="mercado-compare-row"><b>Faturamento</b><span>R$ 652 mi → R$ 697 mi</span><strong>+6,9%</strong></div>
+    </div>
+    <div class="mercado-note">Mesmo com menor volume vendido, o faturamento avançou 6,9% em termos nominais e 2,4% em termos reais. É o terceiro ano consecutivo de crescimento real do subsetor.</div>
+  </article>
+  <article class="mercado-card">
+    <h3>Editoras classificadas como religiosas</h3>
+    <p class="mercado-sub">Conjunto de empresas editoriais; não é uma classificação de todos os títulos</p>
+    <div class="mercado-kpis" style="grid-template-columns:1fr 1fr;margin:0 0 8px">
+      <div class="mercado-kpi"><strong>5.621</strong><span>Títulos produzidos · +3,5%</span></div>
+      <div class="mercado-kpi"><strong>56,784 mi</strong><span>Exemplares produzidos · +5,2%</span></div>
+      <div class="mercado-kpi"><strong>55,031 mi</strong><span>Exemplares vendidos ao mercado · +3,2%</span></div>
+      <div class="mercado-kpi"><strong>R$ 781,7 mi</strong><span>Faturamento ao mercado · +6,7%</span></div>
+    </div>
+    <div class="mercado-note">O crescimento real das vendas ao mercado foi de 2,4%. O preço médio nominal passou de R$ 13,70 para R$ 14,20 (+3,4%). Não some estes valores aos do gênero Religioso: são recortes estatísticos diferentes.</div>
+  </article>
+  <article class="mercado-card" style="grid-column:1/-1">
+    <h3>De onde vem o faturamento das editoras religiosas?</h3>
+    <p class="mercado-sub">Participação de cada canal no faturamento · 2024 e 2025</p>
+    <div class="mercado-grid" style="grid-template-columns:1fr 1fr;gap:8px 20px;margin:0">
+      <div class="mercado-bar-list" style="gap:7px">
+        <div><div class="mercado-bar-head"><span>Livrarias</span><b>31,4% → 33,1%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:33.1%"></div></div></div>
+        <div><div class="mercado-bar-head"><span>Distribuidores</span><b>20,7% → 21,3%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:21.3%"></div></div></div>
+        <div><div class="mercado-bar-head"><span>Livrarias exclusivamente virtuais</span><b>15,9% → 18,6%</b></div><div class="mercado-track"><div class="mercado-fill" style="width:18.6%"></div></div></div>
+      </div>
+      <div class="mercado-bar-list" style="gap:7px">
+        <div><div class="mercado-bar-head"><span>Igrejas e templos</span><b>15,8% → 14,2%</b></div><div class="mercado-track"><div class="mercado-fill alt" style="width:14.2%"></div></div></div>
+        <div><div class="mercado-bar-head"><span>Site/marketplace da editora</span><b>8,5% → 7,0%</b></div><div class="mercado-track"><div class="mercado-fill alt" style="width:7%"></div></div></div>
+        <div><div class="mercado-bar-head"><span>Outros</span><b>7,7% → 5,8%</b></div><div class="mercado-track"><div class="mercado-fill alt" style="width:5.8%"></div></div></div>
+      </div>
+    </div>
+    <div class="mercado-note">As livrarias foram o maior canal de faturamento em 2025. Os percentuais indicam participação no faturamento das editoras religiosas, não a participação dos livros religiosos em cada canal.</div>
+  </article>
+</div>
+<div class="mercado-sources"><a href="https://cbl.org.br/wp-content/uploads/2026/05/Producao_e_Vendas_anobase_2025_imprensa-1.pdf#page=9" target="_blank" rel="noopener noreferrer">Gênero Religioso · relatório, p. 9 ↗</a><a href="https://cbl.org.br/wp-content/uploads/2026/05/Producao_e_Vendas_anobase_2025_imprensa-1.pdf#page=19" target="_blank" rel="noopener noreferrer">Editoras religiosas · p. 19 ↗</a><a href="https://cbl.org.br/wp-content/uploads/2026/05/Producao_e_Vendas_anobase_2025_imprensa-1.pdf#page=20" target="_blank" rel="noopener noreferrer">Canais de distribuição · p. 20 ↗</a></div>
 </section>
 <section class="mercado-slide" data-nav-key="digital" data-slide-title="Conteúdo digital" aria-hidden="true" hidden>
-<div class="mercado-slide-heading"><span>03 / FORMATOS</span><h3>Conteúdo digital</h3><p>Dados disponíveis e limites de desagregação para o segmento religioso.</p></div>
+<div class="mercado-slide-heading"><span>03 / FORMATOS DIGITAIS</span><h3>Conteúdo digital</h3><p>O mercado digital cresce, mas a pesquisa ainda não separa os resultados do gênero Religioso.</p></div>
+<div class="mercado-grid">
+  <article class="mercado-card">
+    <h3>Dimensão do mercado digital</h3>
+    <p class="mercado-sub">Indicadores mais recentes divulgados pela CBL e pelo SNEL · ano-base 2025</p>
+    <div class="mercado-kpis" style="grid-template-columns:1fr 1fr;margin:0 0 8px">
+      <div class="mercado-kpi"><strong>+10%</strong><span>Variação nominal do faturamento digital</span></div>
+      <div class="mercado-kpi"><strong>+5,5%</strong><span>Crescimento real do faturamento</span></div>
+      <div class="mercado-kpi"><strong>R$ 225 mi</strong><span>Faturamento de bibliotecas digitais · +24%</span></div>
+      <div class="mercado-kpi"><strong>9%</strong><span>Participação do digital no faturamento editorial total</span></div>
+    </div>
+    <div class="mercado-note">As assinaturas cresceram 40% em 2025; dentro delas, as assinaturas de e-books avançaram 63%. São indicadores do mercado digital total, não especificamente de livros religiosos.</div>
+  </article>
+  <article class="mercado-card">
+    <h3>O que sabemos sobre os formatos?</h3>
+    <p class="mercado-sub">Detalhamento da pesquisa digital · ano-base 2024</p>
+    <div class="mercado-kpis" style="grid-template-columns:1fr 1fr;margin:0 0 8px">
+      <div class="mercado-kpi"><strong>R$ 412,5 mi</strong><span>Faturamento digital total em 2024</span></div>
+      <div class="mercado-kpi"><strong>12,2 mi</strong><span>Unidades vendidas à la carte</span></div>
+      <div class="mercado-kpi"><strong>R$ 171 mi</strong><span>Faturamento à la carte</span></div>
+      <div class="mercado-kpi"><strong>R$ 241,9 mi</strong><span>Outras categorias: assinaturas, bibliotecas, plataformas e cursos</span></div>
+    </div>
+    <div class="mercado-note">Em 2024, 91% do acervo digital era composto por e-books e 9% por audiolivros. Nas unidades vendidas à la carte, 94% eram e-books e 6% áudios.</div>
+  </article>
+</div>
 <article class="mercado-card">
-  <h3>Dados digitais por gênero editorial</h3>
-  <p style="font-size:13px;line-height:1.7;color:#536258">O levantamento digital disponível nesta pesquisa apresenta os resultados agregados do mercado editorial, mas não oferece, nesta etapa, uma abertura específica e comparável para o gênero Religioso.</p>
-  <div class="mercado-note">Para evitar uma comparação indevida, os indicadores digitais gerais permanecem no painel “Mercado de Livros”, identificados com o ano-base 2024. Este slide será atualizado quando houver dados específicos do segmento religioso.</div>
+  <h3>O que ainda falta descobrir sobre livros religiosos digitais?</h3>
+  <p style="font-size:13px;line-height:1.7">Os relatórios públicos consultados apresentam o faturamento digital agregado e recortes por modalidade, mas não publicam uma série comparável de vendas digitais específica para o gênero editorial Religioso. Por isso, não é correto atribuir ao segmento religioso os 9% de participação do digital ou os crescimentos das bibliotecas e assinaturas.</p>
+  <div class="mercado-note">Próximo passo da pesquisa: localizar dados de editoras religiosas sobre e-books, audiolivros, plataformas de assinatura e bibliotecas digitais. Até que haja uma fonte comparável, este painel mantém separados os dados gerais do mercado e o que efetivamente se sabe sobre o segmento religioso.</div>
 </article>
+<div class="mercado-sources"><a href="https://www.cbl.org.br/2026/05/setor-editorial-avanca-em-2025-com-crescimento-nas-vendas-ao-mercado-e-fortalecimento-das-livrarias/" target="_blank" rel="noopener noreferrer">CBL · resultados digitais 2025 ↗</a><a href="https://cbl.org.br/wp-content/uploads/2026/02/RELATORIO-DE-GESTAO-2025-2026-web-1.pdf#page=68" target="_blank" rel="noopener noreferrer">Pesquisa digital · ano-base 2024 ↗</a></div>
 </section>
 <section class="mercado-slide" data-nav-key="ranking" data-slide-title="Ranking religioso" aria-hidden="true" hidden>
 <div class="mercado-slide-heading"><span>03 / TÍTULOS MAIS VENDIDOS</span><h3>Ranking de livros religiosos · 2025</h3><p>Seleção de títulos de conteúdo religioso identificados nas listas anuais Nielsen-PublishNews.</p></div>
