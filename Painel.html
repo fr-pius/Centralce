@@ -238,6 +238,9 @@
       <button class="nav-button" data-view="lumen" onclick="abrirModulo('lumen')">
         <span class="nav-icon">✥</span><span class="nav-text">Lumen</span>
       </button>
+      <button class="nav-button" data-view="bmm" onclick="abrirModulo('bmm')">
+        <span class="nav-icon">▧</span><span class="nav-text">BMM</span>
+      </button>
       <button class="nav-button" data-view="editora" onclick="abrirModulo('editora')">
         <span class="nav-icon">✎</span><span class="nav-text">Editora</span>
       </button>
@@ -310,6 +313,11 @@
             <strong>Lumen</strong>
             <small>Portal da Paróquia e serviços destinados à comunidade paroquial.</small>
           </button>
+          <button class="module-card" onclick="abrirModulo('bmm')">
+            <span class="module-top"><span class="module-icon">▧</span><span class="module-state">Disponível</span></span>
+            <strong>BMM</strong>
+            <small>Biblioteca de Modelos do Mosteiro — catálogo e ferramentas de criação.</small>
+          </button>
           <button class="module-card" onclick="abrirModulo('editora')">
             <span class="module-top"><span class="module-icon">✎</span><span class="module-state">Disponível</span></span>
             <strong>Editora</strong>
@@ -360,6 +368,20 @@
             class="alces-frame"
             title="Lumen — Portal da Paróquia"
             src="https://script.google.com/macros/s/AKfycbwDbDhDbMqtwCGZZGJGdVqnPjFJRnvIh6TGaLx2-swbXa4O65plRk5ZyZX9UJ_HBgU9/exec"
+            loading="eager"
+            allow="clipboard-read; clipboard-write"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="bmmView" class="module-view" aria-label="Biblioteca de Modelos do Mosteiro">
+        <div class="alces-frame-wrap">
+          <iframe
+            id="bmmFrame"
+            class="alces-frame"
+            title="BMM — Biblioteca de Modelos do Mosteiro"
+            src="https://fr-pius.github.io/BMM/"
             loading="eager"
             allow="clipboard-read; clipboard-write"
             referrerpolicy="strict-origin-when-cross-origin"
@@ -440,6 +462,7 @@
     document.getElementById("feedbackView").classList.remove("visible");
     document.getElementById("alcesView").classList.remove("visible");
     document.getElementById("lumenView").classList.remove("visible");
+    document.getElementById("bmmView").classList.remove("visible");
     document.getElementById("editoraView").classList.remove("visible");
     document.getElementById("placeholderView").classList.remove("visible");
   }
@@ -453,7 +476,7 @@
   }
 
   function abrirModulo(nome) {
-    document.querySelector(".workspace").classList.toggle("alces-mode", nome === "alces" || nome === "lumen");
+    document.querySelector(".workspace").classList.toggle("alces-mode", nome === "alces" || nome === "lumen" || nome === "bmm");
     ocultarViews();
     document.getElementById("breadcrumb").textContent =
       nome === "feedback" ? "Feedback" : (modulos[nome]?.titulo || "Módulo");
@@ -475,6 +498,11 @@
 
     if (nome === "lumen") {
       document.getElementById("lumenView").classList.add("visible");
+      return;
+    }
+
+    if (nome === "bmm") {
+      document.getElementById("bmmView").classList.add("visible");
       return;
     }
 
