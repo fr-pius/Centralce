@@ -19,7 +19,25 @@ function doGet(e) {
   // O módulo é servido separadamente para ser incorporado
   // na área de trabalho da interface principal.
   if (modulo === "kidszone") {
-    exigirAcessoKidsZone_();
+    try {
+      exigirAcessoKidsZone_();
+    } catch (erro) {
+      const mensagem = String(erro && erro.message ? erro.message : "Acesso não autorizado.")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return HtmlService.createHtmlOutput(
+        '<!doctype html><html lang="pt-BR"><meta charset="utf-8">' +
+        '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+        '<body style="margin:0;padding:40px 22px;background:#0b131c;color:#e5f1f5;font:14px system-ui,sans-serif">' +
+        '<main style="max-width:620px;margin:8vh auto;padding:28px;border:1px solid #294354;border-radius:12px;background:#111f2b">' +
+        '<p style="color:#71d7ef;letter-spacing:2px;font-size:11px">CENTRALCE · KIDS ZONE</p>' +
+        '<h1 style="font-size:22px;font-weight:500">Não foi possível abrir o módulo</h1>' +
+        '<p style="line-height:1.7;color:#b7c9d2">' + mensagem + '</p>' +
+        '<p style="font-size:12px;color:#91aab8">Confirme que está conectado à conta institucional autorizada da Hospedaria.</p>' +
+        '</main></body></html>'
+      ).setTitle("Acesso ao Kids Zone")
+       .addMetaTag("viewport", "width=device-width, initial-scale=1")
+       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+    }
     return HtmlService.createHtmlOutputFromFile("KidsZone")
       .setTitle("Kids Zone · Centralce")
       .addMetaTag("viewport", "width=device-width, initial-scale=1")
