@@ -18,6 +18,14 @@ function doGet(e) {
 
   // O módulo é servido separadamente para ser incorporado
   // na área de trabalho da interface principal.
+  if (modulo === "kidszone") {
+    exigirAcessoKidsZone_();
+    return HtmlService.createHtmlOutputFromFile("KidsZone")
+      .setTitle("Kids Zone · Centralce")
+      .addMetaTag("viewport", "width=device-width, initial-scale=1")
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  }
+
   if (modulo === "feedback") {
     return HtmlService
       .createHtmlOutputFromFile("Feedback")
@@ -483,4 +491,119 @@ function excluirLivroCatalogo(idInformado) {
   } finally {
     lock.releaseLock();
   }
+}
+
+
+/* =========================================================
+ * KIDS ZONE — fichas e acompanhamento individual
+ * Acesso integral exclusivo da conta da Hospedaria.
+ * ========================================================= */
+const KIDS_ZONE_CONFIG = {
+  EMAIL_AUTORIZADO: "hospedaria@mosteirodasantacruz.org.br",
+  ABA_CRIANCAS: "Kids_Criancas",
+  ABA_REGISTROS: "Kids_Registros",
+  NOMES_INICIAIS: [
+    "Ir. Luís Otávio",
+    "Ir. José Miguel Martins",
+    "Ir. Tomás",
+    "Ir. Rafael",
+    "Ir. José Miguel Rocha",
+    "Ir. Augusto",
+    "Ir. José Antônio",
+    "Ir. Gabriel",
+    "Ir. Guilherme",
+    "Ir. Bento",
+    "Ir. Inaćio",
+    "Ir. Pedro"
+  ],
+  TIPOS: ["progresso","desenvolvimento","acontecimento","preferencia","aprendizado","experiencia","figurinha"]
+};
+
+function exigirAcessoKidsZone_() {
+  const email = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase();
+  if (!email || email !== KIDS_ZONE_CONFIG.EMAIL_AUTORIZADO) {
+    throw new Error("Acesso negado. O Kids Zone está disponível exclusivamente para a conta autorizada da Hospedaria.");
+  }
+  return email;
+}
+
+function obterAbaKidsZone_(nome, cabecalhos) {
+  const planilha = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let aba = planilha.getSheetByName(nome);
+  if (!aba) {
+    aba = planilha.insertSheet(nome);
+    aba.getRange(1,1,1,cabecalhos.length).setValues([cabecalhos]);
+    aba.setFrozenRows(1);
+  } else {
+    const atuais = aba.getRange(1,1,1,cabecalhos.length).getValues()[0];
+    if (atuais.some((v,i)=>String(v||"")!==cabecalhos[i])) {
+      throw new Error("A estrutura da aba "+nome+" foi alterada. Verifique os cabeçalhos antes de continuar.");
+    }
+  }
+  return aba;
+}
+
+function inicializarKidsZone_() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const criancas = obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_CRIANCAS, ["ID","Ordem","Nome","Criada em","Criada por","Ativa"]);
+    obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_REGISTROS, ["ID","Criança ID","Tipo","Data","Título","Descrição","Quantidade","Criado em","Criado por"]);
+    if (criancas.getLastRow() < 2) {
+      const linhas = KIDS_ZONE_CONFIG.NOMES_INICIAIS.map((nome,i)=>[Utilities.getUuid(),i+1,nome,new Date(),KIDS_ZONE_CONFIG.EMAIL_AUTORIZADO,true]);
+      criancas.getRange(2,1,linhas.length,6).setValues(linhas);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function kidsZoneObterDados() {
+  exigirAcessoKidsZone_();
+  inicializarKidsZone_();
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const aCriancas = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_CRIANCAS);
+  const aRegistros = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_REGISTROS);
+  const rowsC = aCriancas.getLastRow()>1 ? aCriancas.getRange(2,1,aCriancas.getLastRow()-1,6).getValues() : [];
+  const rowsR = aRegistros.getLastRow()>1 ? aRegistros.getRange(2,1,aRegistros.getLastRow()-1,9).getValues() : [];
+  const criancas = rowsC.filter(r=>r[0] && r[5]!==false).map(r=>({id:String(r[0]),ordem:Number(r[1]),nome:String(r[2])})).sort((a,b)=>a.ordem-b.ordem);
+  const registros = rowsR.filter(r=>r[0]).map(r=>({
+    id:String(r[0]),criancaId:String(r[1]),tipo:String(r[2]),
+    dataISO:r[3] instanceof Date ? Utilities.formatDate(r[3],Session.getScriptTimeZone(),"yyyy-MM-dd") : String(r[3]||""),
+    data:r[3] instanceof Date ? Utilities.formatDate(r[3],Session.getScriptTimeZone(),"dd/MM/yyyy") : String(r[3]||""),
+    titulo:String(r[4]||""),descricao:String(r[5]||""),quantidade:Number(r[6]||1),
+    criadoEm:r[7] instanceof Date ? r[7].toISOString() : String(r[7]||""),
+    autor:String(r[8]||"Hospedaria")
+  }));
+  return {criancas:criancas,registros:registros};
+}
+
+function kidsZoneSalvarRegistro(informado) {
+  const email = exigirAcessoKidsZone_();
+  inicializarKidsZone_();
+  const d = informado || {};
+  const criancaId = String(d.criancaId||"").trim();
+  const tipo = String(d.tipo||"").trim();
+  const titulo = String(d.titulo||"").trim().slice(0,140);
+  const descricao = String(d.descricao||"").trim().slice(0,4000);
+  const dataTexto = String(d.data||"").trim();
+  const quantidade = tipo==="figurinha" ? Number(d.quantidade||1) : 1;
+  if (!criancaId || !KIDS_ZONE_CONFIG.TIPOS.includes(tipo) || !titulo) throw new Error("Dados obrigatórios inválidos.");
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dataTexto)) throw new Error("Informe uma data válida.");
+  if (tipo==="figurinha" && (!Number.isInteger(quantidade) || quantidade<1 || quantidade>500)) throw new Error("A quantidade de figurinhas deve ser de 1 a 500.");
+  const partes=dataTexto.split("-").map(Number);
+  const data=new Date(partes[0],partes[1]-1,partes[2],12,0,0);
+  if (isNaN(data.getTime()) || data.getFullYear()!==partes[0] || data.getMonth()!==partes[1]-1 || data.getDate()!==partes[2]) throw new Error("Data inválida.");
+  const ss=SpreadsheetApp.openById(SPREADSHEET_ID);
+  const aC=ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_CRIANCAS);
+  const ids=aC.getLastRow()>1?aC.getRange(2,1,aC.getLastRow()-1,1).getValues().flat().map(String):[];
+  if (!ids.includes(criancaId)) throw new Error("Criança não encontrada.");
+  const lock=LockService.getScriptLock();lock.waitLock(15000);
+  try {
+    const aba=ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_REGISTROS);
+    const id=Utilities.getUuid();
+    aba.appendRow([id,criancaId,tipo,data,titulo,descricao,quantidade,new Date(),email]);
+    SpreadsheetApp.flush();
+    return {ok:true,id:id};
+  } finally { lock.releaseLock(); }
 }
