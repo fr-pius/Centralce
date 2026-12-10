@@ -245,9 +245,11 @@
       <button class="nav-button" data-view="bmm" onclick="abrirModulo('bmm')">
         <span class="nav-icon">▧</span><span class="nav-text">BMM</span>
       </button>
+      <? if (kidsZonePodeAcessar) { ?>
       <button class="nav-button" data-view="kidszone" onclick="abrirModulo('kidszone')">
         <span class="nav-icon">◇</span><span class="nav-text">Kids Zone</span><span class="nav-tag">12</span>
       </button>
+      <? } ?>
       <button class="nav-button" data-view="editora" onclick="abrirModulo('editora')">
         <span class="nav-icon">✎</span><span class="nav-text">Editora</span>
       </button>
