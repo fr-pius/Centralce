@@ -50,8 +50,15 @@
     .brand { display: flex; align-items: center; gap: 12px; padding: 2px 10px 28px; }
     .brand-mark {
       width: 40px; height: 40px; display: grid; place-items: center;
+      padding: 5px; overflow: hidden;
       border: 1px solid rgba(196,166,106,.6); border-radius: 13px;
-      color: var(--gold); font-family: Georgia, serif; font-size: 25px;
+    }
+    .alce-mark { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .brand-mark .alce-mark { filter: brightness(0) saturate(100%) invert(77%) sepia(23%) saturate(620%) hue-rotate(4deg) brightness(91%) contrast(86%); }
+    .welcome:after {
+      content: ""; position: absolute; right: 18px; top: -32px; width: 245px; height: 245px;
+      opacity: .13; background: url("https://raw.githubusercontent.com/fr-pius/BMM/main/logo_alce.svg") center / contain no-repeat;
+      filter: brightness(0) invert(1); pointer-events: none;
     }
     .brand-name { font-family: Georgia, serif; font-size: 21px; letter-spacing: .3px; }
     .brand-alce, .welcome-alce { color: var(--gold); }
@@ -67,7 +74,8 @@
     }
     .nav-button:hover { background: rgba(255,255,255,.07); color: #fff; }
     .nav-button.active { color: #fff; background: var(--forest-3); border-color: rgba(255,255,255,.08); }
-    .nav-icon { width: 21px; text-align: center; color: #c7b17e; font-size: 17px; }
+    .nav-icon { width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center; text-align: center; color: #c7b17e; font-size: 17px; }
+    .nav-icon .alce-mark { width: 19px; height: 19px; filter: brightness(0) saturate(100%) invert(77%) sepia(23%) saturate(620%) hue-rotate(4deg) brightness(91%) contrast(86%); }
     .nav-text { flex: 1; font-size: 13px; font-weight: 550; }
     .nav-tag { color: #a8b8ac; font-size: 9px; }
     .sidebar-spacer { flex: 1; }
@@ -113,12 +121,13 @@
       border-radius: 15px; color: #f5f6ef; background: linear-gradient(112deg, #173b31 0%, #285342 72%, #365d48 100%);
       box-shadow: var(--shadow);
     }
-    .welcome:after { content: "✥"; position: absolute; right: 36px; top: -43px; color: rgba(221,205,161,.13); font-family: Georgia, serif; font-size: 220px; line-height: 1; }
+    
     .welcome-copy { position: relative; z-index: 1; max-width: 590px; }
     .welcome-kicker { color: #d4c08f; font-size: 10px; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; }
     .welcome h2 { margin: 10px 0 8px; font-family: Georgia, serif; font-size: clamp(22px, 3vw, 29px); font-weight: 400; }
     .welcome p { max-width: 510px; margin: 0; color: #d1ded4; font-size: 12px; line-height: 1.7; }
-    .welcome-seal { position: relative; z-index: 1; width: 86px; height: 86px; flex: 0 0 86px; display: grid; place-items: center; border: 1px solid rgba(220,199,145,.45); border-radius: 50%; color: #d7c18d; font-family: Georgia, serif; font-size: 47px; }
+    .welcome-seal { position: relative; z-index: 1; width: 86px; height: 86px; flex: 0 0 86px; display: grid; place-items: center; padding: 13px; border: 1px solid rgba(220,199,145,.45); border-radius: 50%; }
+    .welcome-seal .alce-mark { filter: brightness(0) saturate(100%) invert(83%) sepia(16%) saturate(568%) hue-rotate(5deg) brightness(93%) contrast(87%); }
 
     .section-title { margin: 0 0 13px; color: #34483c; font-family: Georgia, serif; font-size: 18px; font-weight: 400; }
     .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
@@ -132,7 +141,8 @@
     .module-card:disabled { cursor: default; opacity: .76; }
     .module-card:disabled:hover { transform: none; box-shadow: none; }
     .module-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .module-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--forest-2); background: var(--surface-soft); font-size: 17px; }
+    .module-icon { width: 36px; height: 36px; display: grid; place-items: center; padding: 8px; border-radius: 10px; color: var(--forest-2); background: var(--surface-soft); font-size: 17px; }
+    .module-icon .alce-mark { filter: brightness(0) saturate(100%) invert(24%) sepia(16%) saturate(836%) hue-rotate(95deg) brightness(91%) contrast(88%); }
     .module-state { color: #7b8c7f; font-size: 9px; }
     .module-card strong { margin-top: 15px; color: #293a30; font-size: 13px; font-weight: 650; }
     .module-card small { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
@@ -169,7 +179,7 @@
       .sidebar { position: relative; z-index: 5; height: auto; min-height: 0; padding: 12px 13px 10px; }
       .brand { padding-left: 47px; }
       .brand { padding: 0 5px 11px; }
-      .brand-mark { width: 34px; height: 34px; font-size: 21px; }
+      .brand-mark { width: 34px; height: 34px; padding: 4px; }
       .brand-name { font-size: 18px; }
       .brand-sub { font-size: 8px; }
       .nav-label, .sidebar-note, .sidebar-footer, .sidebar-spacer { display: none; }
@@ -182,7 +192,7 @@
       .content { padding: 23px 15px; }
       .page-heading { align-items: flex-start; flex-direction: column; gap: 7px; margin-bottom: 19px; }
       .welcome { min-height: 165px; padding: 23px 21px; }
-      .welcome-seal { width: 56px; height: 56px; flex-basis: 56px; font-size: 31px; }
+      .welcome-seal { width: 56px; height: 56px; flex-basis: 56px; padding: 9px; }
       .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
       .module-card { min-height: 132px; padding: 13px; }
       .module-card strong { margin-top: 12px; }
@@ -268,7 +278,7 @@
   >☰</button>
   <aside class="sidebar" id="centralceSidebar">
     <div class="brand">
-      <div class="brand-mark">✥</div>
+      <div class="brand-mark"><img class="alce-mark" src="https://raw.githubusercontent.com/fr-pius/BMM/main/logo_alce.svg" alt=""></div>
       <div>
         <div class="brand-name">Centr<span class="brand-alce">alce</span></div>
         <div class="brand-sub">Mosteiro da Santa Cruz</div>
@@ -293,7 +303,7 @@
         <span class="nav-icon">♧</span><span class="nav-text">ALCEs</span>
       </button>
       <button class="nav-button" data-view="lumen" onclick="abrirModulo('lumen')">
-        <span class="nav-icon">✥</span><span class="nav-text">Lumen</span>
+        <span class="nav-icon"><img class="alce-mark" src="https://raw.githubusercontent.com/fr-pius/BMM/main/logo_alce.svg" alt=""></span><span class="nav-text">Lumen</span>
       </button>
       <button class="nav-button" data-view="bmm" onclick="abrirModulo('bmm')">
         <span class="nav-icon">▧</span><span class="nav-text">BMM</span>
@@ -345,7 +355,7 @@
             <h2>Bem-vindo à Centr<span class="welcome-alce">alce</span></h2>
             <p>Uma interface comum para reunir os módulos administrativos, mantendo cada serviço organizado e independente.</p>
           </div>
-          <div class="welcome-seal" aria-hidden="true">✥</div>
+          <div class="welcome-seal" aria-hidden="true"><img class="alce-mark" src="https://raw.githubusercontent.com/fr-pius/BMM/main/logo_alce.svg" alt=""></div>
         </section>
 
         <h2 class="section-title">Módulos</h2>
@@ -371,7 +381,7 @@
             <small>Entrada para os assistentes e serviços especializados.</small>
           </button>
           <button class="module-card" onclick="abrirModulo('lumen')">
-            <span class="module-top"><span class="module-icon">✥</span><span class="module-state">Disponível</span></span>
+            <span class="module-top"><span class="module-icon"><img class="alce-mark" src="https://raw.githubusercontent.com/fr-pius/BMM/main/logo_alce.svg" alt=""></span><span class="module-state">Disponível</span></span>
             <strong>Lumen</strong>
             <small>Portal da Paróquia e serviços destinados à comunidade paroquial.</small>
           </button>
@@ -468,7 +478,7 @@
           <button class="back-button" onclick="abrirInicio()">← Visão geral</button>
         </div>
         <div class="placeholder">
-          <div class="placeholder-icon" id="placeholderIcon">✥</div>
+          <div class="placeholder-icon" id="placeholderIcon"><img class="alce-mark" src="https://raw.githubusercontent.com/fr-pius/BMM/main/logo_alce.svg" alt=""></div>
           <h2>Este módulo está em preparação</h2>
           <p id="placeholderDescription">A estrutura da Centralce já reserva este espaço. A integração será adicionada quando o serviço estiver pronto, sem alterar a navegação principal.</p>
           <span class="placeholder-label">Ainda não conectado</span>
