@@ -245,6 +245,9 @@
       <button class="nav-button" data-view="bmm" onclick="abrirModulo('bmm')">
         <span class="nav-icon">▧</span><span class="nav-text">BMM</span>
       </button>
+      <button class="nav-button" data-view="kidszone" onclick="abrirModulo('kidszone')">
+        <span class="nav-icon">◇</span><span class="nav-text">Kids Zone</span><span class="nav-tag">12</span>
+      </button>
       <button class="nav-button" data-view="editora" onclick="abrirModulo('editora')">
         <span class="nav-icon">✎</span><span class="nav-text">Editora</span>
       </button>
@@ -409,6 +412,12 @@
           <span class="placeholder-label">Ainda não conectado</span>
         </div>
       </section>
+      <section id="kidszoneView" class="module-view">
+        <div class="module-frame-wrap">
+          <iframe id="kidszoneFrame" class="module-frame" title="Kids Zone" loading="lazy"
+            allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </section>
       <div id="editoraHost" hidden aria-hidden="true">
         <?!= include('Editora'); ?>
       </div>
@@ -441,6 +450,7 @@
   };
 
   let feedbackCarregado = false;
+  let kidsZoneCarregado = false;
 
 
 
@@ -466,6 +476,7 @@
   function ocultarViews() {
     document.getElementById("inicioView").style.display = "none";
     document.getElementById("feedbackView").classList.remove("visible");
+    document.getElementById("kidszoneView").classList.remove("visible");
     document.getElementById("alcesView").classList.remove("visible");
     document.getElementById("lumenView").classList.remove("visible");
     document.getElementById("bmmView").classList.remove("visible");
@@ -485,7 +496,7 @@
   }
 
   function abrirModulo(nome) {
-    document.querySelector(".workspace").classList.toggle("alces-mode", nome === "alces" || nome === "lumen" || nome === "bmm");
+    document.querySelector(".workspace").classList.toggle("alces-mode", nome === "alces" || nome === "lumen" || nome === "bmm" || nome === "kidszone");
     ocultarViews();
     document.getElementById("breadcrumb").textContent =
       nome === "feedback" ? "Feedback" : (modulos[nome]?.titulo || "Módulo");
@@ -512,6 +523,15 @@
 
     if (nome === "bmm") {
       document.getElementById("bmmView").classList.add("visible");
+      return;
+    }
+
+    if (nome === "kidszone") {
+      document.getElementById("kidszoneView").classList.add("visible");
+      if (!kidsZoneCarregado) {
+        document.getElementById("kidszoneFrame").src = "?module=kidszone&embedded=1";
+        kidsZoneCarregado = true;
+      }
       return;
     }
 
