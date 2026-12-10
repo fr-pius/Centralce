@@ -327,6 +327,13 @@
             <strong>BMM</strong>
             <small>Biblioteca de Modelos do Mosteiro — catálogo e ferramentas de criação.</small>
           </button>
+          <? if (kidsZonePodeAcessar) { ?>
+          <button class="module-card" onclick="abrirModulo('kidszone')">
+            <span class="module-top"><span class="module-icon">◇</span><span class="module-state">Disponível</span></span>
+            <strong>Kids Zone</strong>
+            <small>Fichas individuais e acompanhamento do desenvolvimento das crianças.</small>
+          </button>
+          <? } ?>
           <button class="module-card" onclick="abrirModulo('editora')">
             <span class="module-top"><span class="module-icon">✎</span><span class="module-state">Disponível</span></span>
             <strong>Editora</strong>
