@@ -199,6 +199,57 @@
       .module-grid { grid-template-columns: 1fr; }
       .welcome-seal { display: none; }
     }
+
+    /* Estrutura de tela: a navegação e o conteúdo possuem rolagens independentes. */
+    @media (min-width: 721px) {
+      html, body {
+        height: 100%;
+        min-height: 0;
+      }
+      .app {
+        height: 100vh;
+        min-height: 0;
+        overflow: hidden;
+        align-items: stretch;
+      }
+      .sidebar {
+        height: 100vh;
+        min-height: 0;
+        max-height: 100vh;
+        overflow: hidden;
+        flex: 0 0 256px;
+      }
+      .nav {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        align-content: start;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(220,235,225,.35) transparent;
+        padding-right: 3px;
+      }
+      .nav::-webkit-scrollbar { width: 6px; }
+      .nav::-webkit-scrollbar-thumb {
+        background: rgba(220,235,225,.35);
+        border-radius: 8px;
+      }
+      .sidebar-spacer { display: none; }
+      .sidebar-note, .sidebar-footer { flex: 0 0 auto; }
+      .workspace {
+        height: 100vh;
+        min-height: 0;
+        max-height: 100vh;
+        overflow: hidden;
+      }
+      .content {
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+    }
   </style>
 </head>
 <body>
