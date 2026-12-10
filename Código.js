@@ -54,7 +54,7 @@ function doGet(e) {
 
   const template = HtmlService.createTemplateFromFile("Painel");
   template.webAppUrl = ScriptApp.getService().getUrl();
-  template.kidsZonePodeAcessar = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase() === "hospedaria@mosteirodasantacruz.org.br";
+  template.kidsZonePodeAcessar = KIDS_ZONE_CONFIG.EMAILS_AUTORIZADOS.includes(String(Session.getActiveUser().getEmail() || "").trim().toLowerCase());
   return template.evaluate()
     .setTitle("Centralce · Mosteiro da Santa Cruz")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
@@ -519,6 +519,10 @@ function excluirLivroCatalogo(idInformado) {
  * ========================================================= */
 const KIDS_ZONE_CONFIG = {
   EMAIL_AUTORIZADO: "hospedaria@mosteirodasantacruz.org.br",
+  EMAILS_AUTORIZADOS: [
+    "hospedaria@mosteirodasantacruz.org.br",
+    "irgeraldomaria@gmail.com"
+  ],
   ABA_CRIANCAS: "Kids_Criancas",
   ABA_REGISTROS: "Kids_Registros",
   NOMES_INICIAIS: [
@@ -540,8 +544,8 @@ const KIDS_ZONE_CONFIG = {
 
 function exigirAcessoKidsZone_() {
   const email = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase();
-  if (!email || email !== KIDS_ZONE_CONFIG.EMAIL_AUTORIZADO) {
-    throw new Error("Acesso negado. O Kids Zone está disponível exclusivamente para a conta autorizada da Hospedaria.");
+  if (!email || !KIDS_ZONE_CONFIG.EMAILS_AUTORIZADOS.includes(email)) {
+    throw new Error("Acesso negado. Esta conta não está autorizada a utilizar o Kids Zone.");
   }
   return email;
 }
