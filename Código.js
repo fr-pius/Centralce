@@ -53,6 +53,7 @@ function doGet(e) {
   }
 
   const template = HtmlService.createTemplateFromFile("Painel");
+  template.webAppUrl = ScriptApp.getService().getUrl();
   template.kidsZonePodeAcessar = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase() === "hospedaria@mosteirodasantacruz.org.br";
   return template.evaluate()
     .setTitle("Centralce · Mosteiro da Santa Cruz")
