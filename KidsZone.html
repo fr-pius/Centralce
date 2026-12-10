@@ -133,6 +133,39 @@ header:after{content:"";position:absolute;bottom:-1px;left:0;width:min(46%,420px
 @media(max-width:850px){.header-hud{width:min(390px,48%)}.profile-top{grid-template-columns:minmax(0,1fr) minmax(190px,34%)}}
 @media(max-width:620px){header{align-items:flex-start;flex-direction:column}.header-hud{width:100%;justify-items:stretch}.header-hud .status{justify-self:start}.profile-top{grid-template-columns:1fr;gap:12px}.profile-hud{width:100%;border-left:0;border-top:1px solid rgba(86,197,211,.65)}.profile-top:after{right:75px;top:30%;width:130px;height:130px;opacity:.35}}
 @media(prefers-reduced-motion:no-preference){.header-readouts{animation:terminalGlow 7s ease-in-out infinite alternate}@keyframes terminalGlow{from{box-shadow:0 0 8px #26a9bd08}to{box-shadow:0 0 17px #26a9bd20}}}
+
+/* Movimento sutil dos elementos holográficos */
+@media(prefers-reduced-motion:no-preference){
+ .profile-top:after{
+   animation:radarRotation 18s linear infinite,radarPulse 5.5s ease-in-out infinite alternate;
+   transform-origin:center;
+ }
+ header:before{
+   content:"";position:absolute;z-index:2;left:0;bottom:-1px;
+   width:72px;height:2px;pointer-events:none;
+   background:linear-gradient(90deg,transparent,#8cf3ff 35%,#fff 50%,#8cf3ff 65%,transparent);
+   box-shadow:0 0 8px rgba(113,215,239,.95),0 0 18px rgba(67,204,224,.6);
+   animation:headerSignal 4.8s ease-in-out infinite;
+ }
+ @keyframes radarRotation{
+   from{transform:translate(50%,-50%) rotate(0deg)}
+   to{transform:translate(50%,-50%) rotate(360deg)}
+ }
+ @keyframes radarPulse{
+   from{filter:brightness(.82);opacity:.72}
+   to{filter:brightness(1.28);opacity:1}
+ }
+ @keyframes headerSignal{
+   0%,8%{left:0;opacity:0}
+   18%{opacity:1}
+   82%{opacity:1}
+   94%,100%{left:calc(min(46%,420px) - 72px);opacity:0}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .profile-top:after,header:before{animation:none!important}
+}
+
 </style>
 </head>
 <body>
