@@ -34,9 +34,9 @@ function doGet(e) {
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   }
 
-  return HtmlService
-    .createTemplateFromFile("Painel")
-    .evaluate()
+  const template = HtmlService.createTemplateFromFile("Painel");
+  template.kidsZonePodeAcessar = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase() === "hospedaria@mosteirodasantacruz.org.br";
+  return template.evaluate()
     .setTitle("Centralce · Mosteiro da Santa Cruz")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
@@ -589,7 +589,7 @@ function kidsZoneSalvarRegistro(informado) {
   const dataTexto = String(d.data||"").trim();
   const quantidade = tipo==="figurinha" ? Number(d.quantidade||1) : 1;
   if (!criancaId || !KIDS_ZONE_CONFIG.TIPOS.includes(tipo) || !titulo) throw new Error("Dados obrigatórios inválidos.");
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dataTexto)) throw new Error("Informe uma data válida.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dataTexto)) throw new Error("Informe uma data válida.");
   if (tipo==="figurinha" && (!Number.isInteger(quantidade) || quantidade<1 || quantidade>500)) throw new Error("A quantidade de figurinhas deve ser de 1 a 500.");
   const partes=dataTexto.split("-").map(Number);
   const data=new Date(partes[0],partes[1]-1,partes[2],12,0,0);
