@@ -488,6 +488,7 @@
 </div>
 
 <script>
+  const centralceWebAppUrl = <?!= JSON.stringify(webAppUrl) ?>;
   const modulos = {
     correio: {
       titulo: "Correio",
@@ -591,7 +592,7 @@
     if (nome === "kidszone") {
       document.getElementById("kidszoneView").classList.add("visible");
       if (!kidsZoneCarregado) {
-        document.getElementById("kidszoneFrame").src = "?module=kidszone&embedded=1";
+        document.getElementById("kidszoneFrame").src = centralceWebAppUrl + "?module=kidszone&embedded=1";
         kidsZoneCarregado = true;
       }
       return;
