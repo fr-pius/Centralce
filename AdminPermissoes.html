@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_top">
+<title>Permissões · Centralce</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#24332a;background:#f4f6f3}
+*{box-sizing:border-box}body{margin:0;padding:28px}main{max-width:1050px;margin:auto}
+h1{font:400 29px Georgia,serif;margin:0 0 8px;color:#173b31}.intro{color:#718076;font-size:13px;line-height:1.6;margin:0 0 24px}
+.tabs{display:flex;gap:8px;border-bottom:1px solid #dce5dc;margin-bottom:20px}
+.tabs button{border:0;background:transparent;padding:12px 16px;color:#65756a;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.active{color:#173b31;border-color:#b99b5c;font-weight:650}
+.panel{background:white;border:1px solid #e1e8e1;border-radius:12px;padding:20px;box-shadow:0 4px 18px #173b310b}
+h2{font:400 20px Georgia,serif;margin:0 0 6px}.hint{font-size:12px;color:#7b887e;margin:0 0 18px}
+form{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;gap:12px;align-items:end;margin-bottom:20px}
+label{display:block;font-size:11px;color:#718076;margin-bottom:6px}input,select{width:100%;padding:10px;border:1px solid #d5ded5;border-radius:7px;background:white;color:#24332a;font:13px inherit}
+.check{display:flex;align-items:center;gap:7px;font-size:12px;white-space:nowrap;padding:10px 0}.check input{width:auto}
+button.action{padding:10px 15px;border:0;border-radius:7px;background:#21483b;color:white;cursor:pointer;font-size:12px}button.action.secondary{background:#edf2ed;color:#294737}button.action.danger{background:#f7eeee;color:#9a4141}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:12px 9px;border-top:1px solid #edf0eb}th{color:#7a887d;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td.center,th.center{text-align:center}.email{overflow-wrap:anywhere}.protected{color:#8c7548;font-size:10px}.message{min-height:20px;font-size:12px;color:#65756a;margin:8px 0}.empty{padding:24px;text-align:center;color:#879188;font-size:12px}
+@media(max-width:700px){body{padding:16px}form{grid-template-columns:1fr 1fr}.email-field{grid-column:1/-1}table{font-size:11px}th,td{padding:9px 5px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Gerenciamento de permissões</h1>
+<p class="intro">As permissões são independentes por módulo. Visualizar permite consultar os dados; editar permite também registrar, alterar ou publicar. A autorização é conferida novamente no servidor.</p>
+<div class="tabs" role="tablist">
+<button class="active" type="button" data-module="kidszone" onclick="selecionarModulo('kidszone')">Kids Zone</button>
+<button type="button" data-module="editora" onclick="selecionarModulo('editora')">Editora</button>
+</div>
+<section class="panel">
+<h2 id="tituloModulo">Kids Zone</h2>
+<p class="hint" id="descricaoModulo">Acesso às fichas e registros da Kids Zone.</p>
+<form id="formPermissao" onsubmit="salvar(event)">
+<div class="email-field"><label for="email">Conta Google</label><input id="email" type="email" required placeholder="usuario@exemplo.com"></div>
+<label class="check"><input id="visualizar" type="checkbox" checked> Visualizar</label>
+<label class="check"><input id="editar" type="checkbox"> Editar</label>
+<button class="action" type="submit">Salvar acesso</button>
+</form>
+<div class="message" id="mensagem" aria-live="polite"></div>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>E-mail</th><th class="center">Visualizar</th><th class="center">Editar</th><th>Ação</th></tr></thead>
+<tbody id="lista"><tr><td colspan="4" class="empty">Carregando permissões…</td></tr></tbody>
+</table></div>
+</section>
+</main>
+<script>
+let moduloAtual="kidszone", permissoes=[];
+function selecionarModulo(modulo){
+ moduloAtual=modulo;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.module===modulo));
+ document.getElementById("tituloModulo").textContent=modulo==="kidszone"?"Kids Zone":"Editora";
+ document.getElementById("descricaoModulo").textContent=modulo==="kidszone"?"Acesso às fichas, registros e áreas da Kids Zone.":"Consulta ao catálogo e aos conteúdos editoriais; edição e publicação são permissões separadas.";
+ document.getElementById("email").value="";
+ document.getElementById("visualizar").checked=true;
+ document.getElementById("editar").checked=false;
+ carregar();
+}
+function carregar(){
+ const tbody=document.getElementById("lista");
+ tbody.innerHTML='<tr><td colspan="4" class="empty">Consultando…</td></tr>';
+ google.script.run.withSuccessHandler(dados=>{
+  permissoes=dados.filter(p=>p.modulo===moduloAtual);
+  renderizar();
+ }).withFailureHandler(erro=>{tbody.innerHTML='<tr><td colspan="4" class="empty">Falha: '+esc(erro.message)+'</td></tr>';})
+ .listarPermissoesCentralce();
+}
+function renderizar(){
+ const tbody=document.getElementById("lista");tbody.innerHTML="";
+ if(!permissoes.length){tbody.innerHTML='<tr><td colspan="4" class="empty">Nenhuma permissão cadastrada.</td></tr>';return;}
+ permissoes.forEach(p=>{
+  const tr=document.createElement("tr");
+  const tdEmail=document.createElement("td");tdEmail.className="email";tdEmail.textContent=p.global?"Todos os usuários da Centralce":p.email;
+  if(p.global){const small=document.createElement("div");small.className="protected";small.textContent="Regra geral de visualização";tdEmail.appendChild(small);}
+  const tdV=document.createElement("td");tdV.className="center";tdV.textContent=p.visualizar?"Sim":"—";
+  const tdE=document.createElement("td");tdE.className="center";tdE.textContent=p.editar?"Sim":"—";
+  const tdA=document.createElement("td");
+  if(p.global||p.email.toLowerCase()==="hospedaria@mosteirodasantacruz.org.br"){tdA.textContent="Protegido";tdA.className="protected";}
+  else{const b=document.createElement("button");b.className="action danger";b.textContent="Revogar";b.onclick=()=>revogar(p.email);tdA.appendChild(b);}
+  tr.append(tdEmail,tdV,tdE,tdA);tbody.appendChild(tr);
+ });
+}
+function salvar(ev){
+ ev.preventDefault();const email=document.getElementById("email").value.trim().toLowerCase();
+ const visualizar=document.getElementById("visualizar").checked,editar=document.getElementById("editar").checked;
+ if(editar&&!visualizar){document.getElementById("mensagem").textContent="Para editar, a conta também precisa poder visualizar.";return;}
+ mensagem("Salvando permissão…");
+ google.script.run.withSuccessHandler(()=>{mensagem("Permissão salva.");document.getElementById("email").value="";carregar();})
+ .withFailureHandler(e=>mensagem(e.message))
+ .salvarPermissaoCentralce(moduloAtual,email,visualizar,editar);
+}
+function revogar(email){
+ if(!confirm("Revogar o acesso de "+email+" ao módulo "+(moduloAtual==="kidszone"?"Kids Zone":"Editora")+"?"))return;
+ mensagem("Revogando…");
+ google.script.run.withSuccessHandler(()=>{mensagem("Acesso revogado.");carregar();})
+ .withFailureHandler(e=>mensagem(e.message))
+ .revogarPermissaoCentralce(moduloAtual,email);
+}
+function mensagem(t){document.getElementById("mensagem").textContent=t;}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("editar").addEventListener("change",e=>{if(e.target.checked)document.getElementById("visualizar").checked=true;});
+carregar();
+</script>
+</body>
+</html>
