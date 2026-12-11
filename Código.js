@@ -586,9 +586,10 @@ function obterAbaPermissoesCentralce_() {
     aba.setFrozenRows(1);
   }
   if (aba.getLastRow() < 2) {
-    aba.getRange(2, 1, 3, 4).setValues([
+    aba.getRange(2, 1, 4, 4).setValues([
       ["kidszone", CENTRALCE_PERMISSOES.ADMIN, true, true],
       ["kidszone", "irgeraldomaria@gmail.com", true, false],
+      ["editora", CENTRALCE_PERMISSOES.ADMIN, true, true],
       ["editora", "*", true, false]
     ]);
   }
