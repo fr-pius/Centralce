@@ -809,6 +809,40 @@ function kidsZoneSalvarRegistro(informado) {
 }
 
 
+
+function kidsZoneAtualizarRegistro(idInformado, informado) {
+  exigirPermissaoCentralce_("kidszone", "editar");
+  inicializarKidsZone_();
+  const id = String(idInformado || "").trim(), d = informado || {};
+  const tipo = String(d.tipo || "").trim();
+  const titulo = String(d.titulo || "").trim().slice(0,140);
+  const descricao = String(d.descricao || "").trim().slice(0,4000);
+  const dataTexto = String(d.data || "").trim();
+  if (!id || !["leitura","experiencia"].includes(tipo) || !titulo) throw new Error("Dados obrigatórios inválidos.");
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dataTexto)) throw new Error("Informe uma data válida.");
+  const partes = dataTexto.split("-").map(Number);
+  const data = new Date(partes[0],partes[1]-1,partes[2],12,0,0);
+  if (isNaN(data.getTime()) || data.getFullYear()!==partes[0] || data.getMonth()!==partes[1]-1 || data.getDate()!==partes[2]) throw new Error("Data inválida.");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const aba = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(KIDS_ZONE_CONFIG.ABA_REGISTROS);
+    const last = aba.getLastRow();
+    if (last < 2) throw new Error("Registro não encontrado.");
+    const ids = aba.getRange(2,1,last-1,1).getValues().flat().map(String);
+    const index = ids.indexOf(id);
+    if (index < 0) throw new Error("Registro não encontrado.");
+    const row = index + 2;
+    const atual = aba.getRange(row,1,1,9).getValues()[0];
+    if (!["leitura","experiencia"].includes(String(atual[2]))) throw new Error("Este registro não pode ser editado por esta lista.");
+    aba.getRange(row,3,1,4).setValues([[tipo,data,titulo,descricao]]);
+    SpreadsheetApp.flush();
+    return {ok:true,id:id};
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function kidsZoneSalvarHorario(criancaIdInformado, diaInformado, ativo) {
   exigirPermissaoCentralce_("kidszone", "editar");
   const criancaId = String(criancaIdInformado || "").trim();
