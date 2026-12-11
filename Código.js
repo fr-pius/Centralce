@@ -539,7 +539,17 @@ const KIDS_ZONE_CONFIG = {
     "Ir. Inaćio",
     "Ir. Pedro"
   ],
-  TIPOS: ["progresso","desenvolvimento","acontecimento","preferencia","aprendizado","experiencia","figurinha"]
+  TIPOS: ["progresso","desenvolvimento","acontecimento","preferencia","aprendizado","experiencia","figurinha"],
+  ABA_CONFIG: "Kids_Config",
+  AREAS_PADRAO: {
+    progresso: "Progressos",
+    desenvolvimento: "Desenvolvimento",
+    acontecimento: "Acontecimentos",
+    preferencia: "Preferências",
+    aprendizado: "Aprendizados",
+    experiencia: "Experiências",
+    figurinha: "Figurinhas"
+  }
 };
 
 function exigirAcessoKidsZone_() {
@@ -581,6 +591,61 @@ function inicializarKidsZone_() {
   }
 }
 
+function obterAreasKidsZone_() {
+  const aba = obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_CONFIG, ["Identificador", "Nome"]);
+  const ultima = aba.getLastRow();
+  const atuais = ultima > 1 ? aba.getRange(2, 1, ultima - 1, 2).getValues() : [];
+  const mapa = {};
+  atuais.forEach(linha => {
+    const chave = String(linha[0] || "");
+    if (Object.prototype.hasOwnProperty.call(KIDS_ZONE_CONFIG.AREAS_PADRAO, chave)) {
+      mapa[chave] = String(linha[1] || "").trim();
+    }
+  });
+  const faltantes = Object.keys(KIDS_ZONE_CONFIG.AREAS_PADRAO)
+    .filter(chave => !Object.prototype.hasOwnProperty.call(mapa, chave));
+  if (faltantes.length) {
+    const novas = faltantes.map(chave => [chave, KIDS_ZONE_CONFIG.AREAS_PADRAO[chave]]);
+    aba.getRange(aba.getLastRow() + 1, 1, novas.length, 2).setValues(novas);
+    novas.forEach(linha => mapa[linha[0]] = linha[1]);
+  }
+  Object.keys(KIDS_ZONE_CONFIG.AREAS_PADRAO).forEach(chave => {
+    if (!mapa[chave]) mapa[chave] = KIDS_ZONE_CONFIG.AREAS_PADRAO[chave];
+  });
+  return mapa;
+}
+
+function kidsZoneSalvarAreas(informadas) {
+  exigirAcessoKidsZone_();
+  const entrada = informadas || {};
+  const chaves = Object.keys(KIDS_ZONE_CONFIG.AREAS_PADRAO);
+  const areas = {};
+  chaves.forEach(chave => {
+    const nome = String(entrada[chave] || "").trim();
+    if (!nome || nome.length > 45) {
+      throw new Error("Cada área precisa ter um nome entre 1 e 45 caracteres.");
+    }
+    areas[chave] = nome;
+  });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const aba = obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_CONFIG, ["Identificador", "Nome"]);
+    const ultima = aba.getLastRow();
+    const linhas = ultima > 1 ? aba.getRange(2, 1, ultima - 1, 2).getValues() : [];
+    const indices = {};
+    linhas.forEach((linha, i) => indices[String(linha[0] || "")] = i + 2);
+    chaves.forEach(chave => {
+      if (indices[chave]) aba.getRange(indices[chave], 2).setValue(areas[chave]);
+      else aba.appendRow([chave, areas[chave]]);
+    });
+    SpreadsheetApp.flush();
+    return {ok: true, areas: areas};
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function kidsZoneObterDados() {
   exigirAcessoKidsZone_();
   inicializarKidsZone_();
@@ -598,7 +663,7 @@ function kidsZoneObterDados() {
     criadoEm:r[7] instanceof Date ? r[7].toISOString() : String(r[7]||""),
     autor:String(r[8]||"Hospedaria")
   }));
-  return {criancas:criancas,registros:registros};
+  return {criancas:criancas,registros:registros,areas:obterAreasKidsZone_()};
 }
 
 function kidsZoneSalvarRegistro(informado) {
