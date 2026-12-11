@@ -450,7 +450,16 @@
       </section>
 
       <section id="nexusView" class="module-view" aria-label="Nexus">
-        <div class="alces-frame-wrap" id="nexusFrameHost"></div>
+        <div class="alces-frame-wrap">
+          <iframe
+            id="nexusFrame"
+            class="alces-frame"
+            title="Nexus — Hospedaria"
+            src="https://script.google.com/macros/s/AKfycbwWTR1nEPrEHvjxFgkRZh3fGpdgltIHOvshwMxiN6teeqqDJ1VRhqYJe3oFRonDZ_E/exec"
+            loading="lazy"
+            allow="clipboard-read; clipboard-write"
+          ></iframe>
+        </div>
       </section>
 
       <section id="feedbackView" class="module-view" aria-label="Módulo Feedback">
@@ -630,15 +639,6 @@
     marcarNavegacao(nome);
 
     if (nome === "nexus") {
-      const frame = document.getElementById("alcesFrame");
-      const host = document.getElementById("nexusFrameHost");
-      if (frame.parentElement !== host) {
-        host.appendChild(frame);
-      }
-      if (frame.dataset.destino !== "nexus") {
-        frame.src = "https://fr-pius.github.io/Alce/?abrir=nexus&v=20261208-2";
-        frame.dataset.destino = "nexus";
-      }
       document.getElementById("nexusView").classList.add("visible");
       return;
     }
@@ -653,13 +653,6 @@
     }
 
     if (nome === "alces") {
-      const frame = document.getElementById("alcesFrame");
-      const host = document.getElementById("alcesFrameHost");
-      if (frame.parentElement !== host) host.appendChild(frame);
-      if (frame.dataset.destino === "nexus") {
-        frame.src = "https://fr-pius.github.io/Alce/?v=20261208-2";
-        frame.dataset.destino = "portalce";
-      }
       document.getElementById("alcesView").classList.add("visible");
       return;
     }
