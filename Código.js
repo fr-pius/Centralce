@@ -44,6 +44,18 @@ function doGet(e) {
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   }
 
+  if (modulo === "administracao") {
+    try {
+      exigirAdminCentralce_();
+      return HtmlService.createHtmlOutputFromFile("AdminPermissoes")
+        .setTitle("Permissões · Centralce")
+        .addMetaTag("viewport", "width=device-width, initial-scale=1")
+        .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+    } catch (erro) {
+      return HtmlService.createHtmlOutput("<p style='font:16px system-ui;padding:30px'>Acesso restrito à Hospedaria.</p>");
+    }
+  }
+
   if (modulo === "feedback") {
     return HtmlService
       .createHtmlOutputFromFile("Feedback")
@@ -54,7 +66,7 @@ function doGet(e) {
 
   const template = HtmlService.createTemplateFromFile("Painel");
   template.webAppUrl = ScriptApp.getService().getUrl();
-  template.kidsZonePodeAcessar = KIDS_ZONE_CONFIG.EMAILS_AUTORIZADOS.includes(String(Session.getActiveUser().getEmail() || "").trim().toLowerCase());
+  template.kidsZonePodeAcessar = temPermissaoCentralce_("kidszone", "visualizar");
   return template.evaluate()
     .setTitle("Centralce · Mosteiro da Santa Cruz")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
@@ -193,8 +205,8 @@ function exigirPermissaoEditora_() {
     throw new Error("Não foi possível identificar sua conta Google. Entre com a conta institucional autorizada.");
   }
 
-  if (email !== EDITORA_CONFIG.EMAIL_EDITOR) {
-    throw new Error("Acesso negado. Somente a conta da Hospedaria pode editar e publicar conteúdos.");
+  if (!temPermissaoCentralce_("editora", "editar", email)) {
+    throw new Error("Acesso negado. Sua conta possui somente permissão de visualização na Editora.");
   }
 
   return email;
@@ -210,9 +222,7 @@ function obterDadosEditora() {
     ? aba.getRange(2, 1, 1, 4).getValues()[0]
     : [EDITORA_CONFIG.CONTEUDO_INICIAL, "", "Sistema", 1];
 
-  const email = String(Session.getActiveUser().getEmail() || "")
-    .trim()
-    .toLowerCase();
+  const email = exigirPermissaoCentralce_("editora", "visualizar");
 
   return {
     html: sanitizarHtmlEditora_(String(linha[0] || EDITORA_CONFIG.CONTEUDO_INICIAL)),
@@ -221,7 +231,7 @@ function obterDadosEditora() {
       : "",
     atualizadoPor: String(linha[2] || "Sistema"),
     versao: Number(linha[3] || 1),
-    podeEditar: email === EDITORA_CONFIG.EMAIL_EDITOR
+    podeEditar: temPermissaoCentralce_("editora", "editar", email)
   };
 }
 
@@ -519,10 +529,6 @@ function excluirLivroCatalogo(idInformado) {
  * ========================================================= */
 const KIDS_ZONE_CONFIG = {
   EMAIL_AUTORIZADO: "hospedaria@mosteirodasantacruz.org.br",
-  EMAILS_AUTORIZADOS: [
-    "hospedaria@mosteirodasantacruz.org.br",
-    "irgeraldomaria@gmail.com"
-  ],
   ABA_CRIANCAS: "Kids_Criancas",
   ABA_REGISTROS: "Kids_Registros",
   NOMES_INICIAIS: [
@@ -552,12 +558,111 @@ const KIDS_ZONE_CONFIG = {
   }
 };
 
-function exigirAcessoKidsZone_() {
-  const email = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase();
-  if (!email || !KIDS_ZONE_CONFIG.EMAILS_AUTORIZADOS.includes(email)) {
-    throw new Error("Acesso negado. Esta conta não está autorizada a utilizar o Kids Zone.");
+const CENTRALCE_PERMISSOES = {
+  ABA: "Centralce_Permissoes",
+  ADMIN: "hospedaria@mosteirodasantacruz.org.br",
+  MODULOS: ["kidszone", "editora"]
+};
+
+function emailCentralce_() {
+  return String(Session.getActiveUser().getEmail() || "").trim().toLowerCase();
+}
+
+function exigirAdminCentralce_() {
+  const email = emailCentralce_();
+  if (!email || email !== CENTRALCE_PERMISSOES.ADMIN) {
+    throw new Error("Acesso negado. Somente a Hospedaria pode administrar as permissões da Centralce.");
   }
   return email;
+}
+
+function obterAbaPermissoesCentralce_() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let aba = ss.getSheetByName(CENTRALCE_PERMISSOES.ABA);
+  if (!aba) {
+    aba = ss.insertSheet(CENTRALCE_PERMISSOES.ABA);
+    aba.getRange(1, 1, 1, 4).setValues([["Módulo", "E-mail", "Visualizar", "Editar"]]);
+    aba.setFrozenRows(1);
+  }
+  if (aba.getLastRow() < 2) {
+    aba.getRange(2, 1, 3, 4).setValues([
+      ["kidszone", CENTRALCE_PERMISSOES.ADMIN, true, true],
+      ["kidszone", "irgeraldomaria@gmail.com", true, false],
+      ["editora", "*", true, false]
+    ]);
+  }
+  return aba;
+}
+
+function listarPermissoesCentralce() {
+  exigirAdminCentralce_();
+  const aba = obterAbaPermissoesCentralce_();
+  const linhas = aba.getLastRow() > 1 ? aba.getRange(2, 1, aba.getLastRow() - 1, 4).getValues() : [];
+  return linhas.filter(l => l[0] && l[1]).map(l => ({
+    modulo: String(l[0]), email: String(l[1]),
+    visualizar: l[2] === true, editar: l[3] === true,
+    global: String(l[1]) === "*"
+  }));
+}
+
+function salvarPermissaoCentralce(modulo, emailInformado, visualizar, editar) {
+  exigirAdminCentralce_();
+  const m = String(modulo || "").trim().toLowerCase();
+  const email = String(emailInformado || "").trim().toLowerCase();
+  if (!CENTRALCE_PERMISSOES.MODULOS.includes(m)) throw new Error("Módulo inválido.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Informe um endereço de e-mail válido.");
+  if (email === "*" || (email === CENTRALCE_PERMISSOES.ADMIN && (visualizar !== true || editar !== true))) {
+    throw new Error("As permissões administrativas da Hospedaria não podem ser removidas ou reduzidas.");
+  }
+  if (editar === true && visualizar !== true) throw new Error("A permissão de edição exige também permissão de visualização.");
+  const aba = obterAbaPermissoesCentralce_();
+  const dados = aba.getLastRow() > 1 ? aba.getRange(2, 1, aba.getLastRow() - 1, 4).getValues() : [];
+  const indice = dados.findIndex(l => String(l[0]).toLowerCase() === m && String(l[1]).trim().toLowerCase() === email);
+  const linha = [m, email, visualizar === true, editar === true];
+  if (indice >= 0) aba.getRange(indice + 2, 1, 1, 4).setValues([linha]);
+  else aba.appendRow(linha);
+  SpreadsheetApp.flush();
+  return {ok: true};
+}
+
+function revogarPermissaoCentralce(modulo, emailInformado) {
+  exigirAdminCentralce_();
+  const m = String(modulo || "").trim().toLowerCase();
+  const email = String(emailInformado || "").trim().toLowerCase();
+  if (!CENTRALCE_PERMISSOES.MODULOS.includes(m)) throw new Error("Módulo inválido.");
+  if (email === "*" || email === CENTRALCE_PERMISSOES.ADMIN) throw new Error("Esta permissão protegida não pode ser revogada.");
+  const aba = obterAbaPermissoesCentralce_();
+  const dados = aba.getLastRow() > 1 ? aba.getRange(2, 1, aba.getLastRow() - 1, 4).getValues() : [];
+  const indice = dados.findIndex(l => String(l[0]).toLowerCase() === m && String(l[1]).trim().toLowerCase() === email);
+  if (indice < 0) throw new Error("Permissão não encontrada.");
+  aba.deleteRow(indice + 2);
+  return {ok: true};
+}
+
+function temPermissaoCentralce_(modulo, nivel, email) {
+  const conta = String(email || emailCentralce_()).trim().toLowerCase();
+  if (!conta) return false;
+  if (conta === CENTRALCE_PERMISSOES.ADMIN) return true;
+  const aba = obterAbaPermissoesCentralce_();
+  const dados = aba.getLastRow() > 1 ? aba.getRange(2, 1, aba.getLastRow() - 1, 4).getValues() : [];
+  const coluna = nivel === "editar" ? 3 : 2;
+  return dados.some(l => String(l[0]).toLowerCase() === modulo &&
+    (String(l[1]).trim().toLowerCase() === conta || String(l[1]).trim() === "*") &&
+    l[coluna] === true);
+}
+
+function exigirPermissaoCentralce_(modulo, nivel) {
+  const email = emailCentralce_();
+  if (!email || !temPermissaoCentralce_(modulo, nivel, email)) {
+    throw new Error(nivel === "editar"
+      ? "Acesso negado. Sua conta possui somente permissão de visualização neste módulo."
+      : "Acesso negado. Sua conta não está autorizada a visualizar este módulo.");
+  }
+  return email;
+}
+
+function exigirAcessoKidsZone_() {
+  return exigirPermissaoCentralce_("kidszone", "visualizar");
 }
 
 function obterAbaKidsZone_(nome, cabecalhos) {
@@ -616,7 +721,7 @@ function obterAreasKidsZone_() {
 }
 
 function kidsZoneSalvarAreas(informadas) {
-  exigirAcessoKidsZone_();
+  exigirPermissaoCentralce_("kidszone", "editar");
   const entrada = informadas || {};
   const chaves = Object.keys(KIDS_ZONE_CONFIG.AREAS_PADRAO);
   const areas = {};
@@ -667,7 +772,7 @@ function kidsZoneObterDados() {
 }
 
 function kidsZoneSalvarRegistro(informado) {
-  const email = exigirAcessoKidsZone_();
+  const email = exigirPermissaoCentralce_("kidszone", "editar");
   inicializarKidsZone_();
   const d = informado || {};
   const criancaId = String(d.criancaId||"").trim();
