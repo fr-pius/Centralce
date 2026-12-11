@@ -546,7 +546,8 @@ const KIDS_ZONE_CONFIG = {
     "Ir. Inaćio",
     "Ir. Pedro"
   ],
-  TIPOS: ["progresso","desenvolvimento","acontecimento","preferencia","aprendizado","experiencia","figurinha"],
+  TIPOS: ["progresso","desenvolvimento","acontecimento","preferencia","aprendizado","experiencia","figurinha","frequencia","leitura","anotacao"],
+  ABA_HORARIOS: "Kids_Horarios",
   ABA_CONFIG: "Kids_Config",
   AREAS_PADRAO: {
     progresso: "Progressos",
@@ -689,6 +690,7 @@ function inicializarKidsZone_() {
   try {
     const criancas = obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_CRIANCAS, ["ID","Ordem","Nome","Criada em","Criada por","Ativa"]);
     obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_REGISTROS, ["ID","Criança ID","Tipo","Data","Título","Descrição","Quantidade","Criado em","Criado por"]);
+    obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_HORARIOS, ["Criança ID","Dia da semana","Atualizado em","Atualizado por"]);
     if (criancas.getLastRow() < 2) {
       const linhas = KIDS_ZONE_CONFIG.NOMES_INICIAIS.map((nome,i)=>[Utilities.getUuid(),i+1,nome,new Date(),KIDS_ZONE_CONFIG.EMAIL_AUTORIZADO,true]);
       criancas.getRange(2,1,linhas.length,6).setValues(linhas);
@@ -759,6 +761,8 @@ function kidsZoneObterDados() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const aCriancas = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_CRIANCAS);
   const aRegistros = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_REGISTROS);
+  const aHorarios = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_HORARIOS);
+  const rowsH = aHorarios && aHorarios.getLastRow()>1 ? aHorarios.getRange(2,1,aHorarios.getLastRow()-1,4).getValues() : [];
   const rowsC = aCriancas.getLastRow()>1 ? aCriancas.getRange(2,1,aCriancas.getLastRow()-1,6).getValues() : [];
   const rowsR = aRegistros.getLastRow()>1 ? aRegistros.getRange(2,1,aRegistros.getLastRow()-1,9).getValues() : [];
   const criancas = rowsC.filter(r=>r[0] && r[5]!==false).map(r=>({id:String(r[0]),ordem:Number(r[1]),nome:String(r[2])})).sort((a,b)=>a.ordem-b.ordem);
@@ -770,7 +774,8 @@ function kidsZoneObterDados() {
     criadoEm:r[7] instanceof Date ? r[7].toISOString() : String(r[7]||""),
     autor:String(r[8]||"Hospedaria")
   }));
-  return {criancas:criancas,registros:registros,areas:obterAreasKidsZone_(),podeEditar:temPermissaoCentralce_("kidszone","editar")};
+  const horarios = rowsH.filter(r=>r[0] && r[1]).map(r=>({criancaId:String(r[0]),dia:String(r[1])}));
+  return {criancas:criancas,registros:registros,horarios:horarios,areas:obterAreasKidsZone_(),podeEditar:temPermissaoCentralce_("kidszone","editar")};
 }
 
 function kidsZoneSalvarRegistro(informado) {
@@ -801,4 +806,31 @@ function kidsZoneSalvarRegistro(informado) {
     SpreadsheetApp.flush();
     return {ok:true,id:id};
   } finally { lock.releaseLock(); }
+}
+
+
+function kidsZoneSalvarHorario(criancaIdInformado, diaInformado, ativo) {
+  exigirPermissaoCentralce_("kidszone", "editar");
+  const criancaId = String(criancaIdInformado || "").trim();
+  const dia = String(diaInformado || "").trim();
+  const dias = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+  if (!criancaId || !dias.includes(dia)) throw new Error("Criança ou dia da semana inválido.");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    inicializarKidsZone_();
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const abaCriancas = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_CRIANCAS);
+    const ids = abaCriancas.getLastRow()>1 ? abaCriancas.getRange(2,1,abaCriancas.getLastRow()-1,1).getValues().flat().map(String) : [];
+    if (!ids.includes(criancaId)) throw new Error("Criança não encontrada.");
+    const aba = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_HORARIOS);
+    const linhas = aba.getLastRow()>1 ? aba.getRange(2,1,aba.getLastRow()-1,4).getValues() : [];
+    const indice = linhas.findIndex(r=>String(r[0])===criancaId && String(r[1])===dia);
+    if (ativo === true && indice < 0) aba.appendRow([criancaId,dia,new Date(),emailCentralce_()]);
+    if (ativo !== true && indice >= 0) aba.deleteRow(indice+2);
+    SpreadsheetApp.flush();
+    return {ok:true};
+  } finally {
+    lock.releaseLock();
+  }
 }
