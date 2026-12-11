@@ -343,9 +343,11 @@
       <button class="nav-button" data-view="editora" onclick="abrirModulo('editora')">
         <span class="nav-icon">✎</span><span class="nav-text">Editora</span>
       </button>
+      <? if (administrador) { ?>
       <button class="nav-button" data-view="administracao" onclick="abrirModulo('administracao')">
         <span class="nav-icon">⚙</span><span class="nav-text">Administração</span>
       </button>
+      <? } ?>
     </nav>
 
     <div class="sidebar-spacer"></div>
@@ -511,6 +513,15 @@
           <span class="placeholder-label">Ainda não conectado</span>
         </div>
       </section>
+      <section id="administracaoView" class="module-view" aria-label="Administração de permissões">
+        <div class="module-toolbar">
+          <div><div class="eyebrow">Configurações</div><h1 style="margin:0;font:400 25px Georgia,serif">Permissões dos módulos</h1></div>
+          <button class="back-button" onclick="abrirInicio()">← Visão geral</button>
+        </div>
+        <div class="module-frame-wrap" style="height:calc(100vh - 190px);min-height:560px">
+          <iframe id="administracaoFrame" class="module-frame" title="Gerenciamento de permissões" loading="lazy"></iframe>
+        </div>
+      </section>
       <section id="kidszoneView" class="module-view" aria-label="Kids Zone">
         <div class="alces-frame-wrap">
           <iframe id="kidszoneFrame" class="alces-frame" title="Kids Zone" loading="lazy"
@@ -577,6 +588,7 @@
     document.getElementById("inicioView").style.display = "none";
     document.getElementById("feedbackView").classList.remove("visible");
     document.getElementById("kidszoneView").classList.remove("visible");
+    document.getElementById("administracaoView").classList.remove("visible");
     document.getElementById("alcesView").classList.remove("visible");
     document.getElementById("lumenView").classList.remove("visible");
     document.getElementById("bmmView").classList.remove("visible");
@@ -623,6 +635,13 @@
 
     if (nome === "bmm") {
       document.getElementById("bmmView").classList.add("visible");
+      return;
+    }
+
+    if (nome === "administracao") {
+      document.getElementById("administracaoView").classList.add("visible");
+      const frame = document.getElementById("administracaoFrame");
+      if (!frame.src || frame.src === "about:blank") frame.src = centralceWebAppUrl + "?module=administracao&embedded=1";
       return;
     }
 
