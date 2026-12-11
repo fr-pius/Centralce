@@ -815,10 +815,10 @@ function kidsZoneSalvarHorario(criancaIdInformado, diaInformado, ativo) {
   const dia = String(diaInformado || "").trim();
   const dias = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
   if (!criancaId || !dias.includes(dia)) throw new Error("Criança ou dia da semana inválido.");
+  inicializarKidsZone_();
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    inicializarKidsZone_();
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const abaCriancas = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_CRIANCAS);
     const ids = abaCriancas.getLastRow()>1 ? abaCriancas.getRange(2,1,abaCriancas.getLastRow()-1,1).getValues().flat().map(String) : [];
