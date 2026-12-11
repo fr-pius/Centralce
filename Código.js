@@ -769,7 +769,7 @@ function kidsZoneObterDados() {
     criadoEm:r[7] instanceof Date ? r[7].toISOString() : String(r[7]||""),
     autor:String(r[8]||"Hospedaria")
   }));
-  return {criancas:criancas,registros:registros,areas:obterAreasKidsZone_()};
+  return {criancas:criancas,registros:registros,areas:obterAreasKidsZone_(),podeEditar:temPermissaoCentralce_("kidszone","editar")};
 }
 
 function kidsZoneSalvarRegistro(informado) {
