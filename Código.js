@@ -67,6 +67,7 @@ function doGet(e) {
   const template = HtmlService.createTemplateFromFile("Painel");
   template.webAppUrl = ScriptApp.getService().getUrl();
   template.kidsZonePodeAcessar = temPermissaoCentralce_("kidszone", "visualizar");
+  template.administrador = emailCentralce_() === CENTRALCE_PERMISSOES.ADMIN;
   return template.evaluate()
     .setTitle("Centralce · Mosteiro da Santa Cruz")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
