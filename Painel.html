@@ -451,7 +451,7 @@
 
       <section id="nexusView" class="module-view" aria-label="Nexus">
         <div class="alces-frame-wrap">
-          <iframe id="nexusFrame" class="alces-frame" title="Nexus — Sistema da Hospedaria" src="https://script.google.com/a/macros/mosteirodasantacruz.org.br/s/AKfycbwWTR1nEPrEHvjxFgkRZh3fGpdgltIHOvshwMxiN6teeqqDJ1VRhqYJe3oFRonDZ_E/exec" loading="eager" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <iframe id="nexusFrame" class="alces-frame" title="Nexus — Sistema da Hospedaria" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
         </div>
       </section>
 
@@ -632,6 +632,11 @@
     marcarNavegacao(nome);
 
     if (nome === "nexus") {
+      const frame = document.getElementById("nexusFrame");
+      if (!frame.dataset.carregado) {
+        frame.src = "https://script.google.com/a/macros/mosteirodasantacruz.org.br/s/AKfycbwWTR1nEPrEHvjxFgkRZh3fGpdgltIHOvshwMxiN6teeqqDJ1VRhqYJe3oFRonDZ_E/exec";
+        frame.dataset.carregado = "true";
+      }
       document.getElementById("nexusView").classList.add("visible");
       return;
     }
