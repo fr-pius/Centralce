@@ -120,7 +120,8 @@
     .workspace.alces-mode #alcesView.visible,
     .workspace.alces-mode #lumenView.visible,
     .workspace.alces-mode #bmmView.visible,
-    .workspace.alces-mode #kidszoneView.visible {
+    .workspace.alces-mode #kidszoneView.visible,
+    .workspace.alces-mode #nexusView.visible {
       display: block; height: 100%; min-height: 0; margin: 0; padding: 0;
     }
     .topbar {
@@ -231,7 +232,8 @@
       .workspace.alces-mode #alcesView,
       .workspace.alces-mode #lumenView,
       .workspace.alces-mode #bmmView,
-      .workspace.alces-mode #kidszoneView { height: 100%; }
+      .workspace.alces-mode #kidszoneView,
+      .workspace.alces-mode #nexusView { height: 100%; }
       .system-status { display: none; }
     }
     @media (max-width: 390px) {
@@ -447,6 +449,10 @@
         </div>
       </section>
 
+      <section id="nexusView" class="module-view" aria-label="Nexus">
+        <div class="alces-frame-wrap" id="nexusFrameHost"></div>
+      </section>
+
       <section id="feedbackView" class="module-view" aria-label="Módulo Feedback">
         <div class="page-heading">
           <div>
@@ -465,7 +471,7 @@
       </section>
 
       <section id="alcesView" class="module-view" aria-label="Módulo ALCEs">
-        <div class="alces-frame-wrap">
+        <div class="alces-frame-wrap" id="alcesFrameHost">
           <iframe
             id="alcesFrame"
             class="alces-frame"
@@ -595,6 +601,7 @@
   function ocultarViews() {
     document.getElementById("inicioView").style.display = "none";
     document.getElementById("feedbackView").classList.remove("visible");
+    document.getElementById("nexusView").classList.remove("visible");
     document.getElementById("kidszoneView").classList.remove("visible");
     document.getElementById("administracaoView").classList.remove("visible");
     document.getElementById("alcesView").classList.remove("visible");
@@ -624,11 +631,15 @@
 
     if (nome === "nexus") {
       const frame = document.getElementById("alcesFrame");
+      const host = document.getElementById("nexusFrameHost");
+      if (frame.parentElement !== host) {
+        host.appendChild(frame);
+      }
       if (frame.dataset.destino !== "nexus") {
         frame.src = "https://script.google.com/a/macros/mosteirodasantacruz.org.br/s/AKfycbwWTR1nEPrEHvjxFgkRZh3fGpdgltIHOvshwMxiN6teeqqDJ1VRhqYJe3oFRonDZ_E/exec";
         frame.dataset.destino = "nexus";
       }
-      document.getElementById("alcesView").classList.add("visible");
+      document.getElementById("nexusView").classList.add("visible");
       return;
     }
 
@@ -643,6 +654,8 @@
 
     if (nome === "alces") {
       const frame = document.getElementById("alcesFrame");
+      const host = document.getElementById("alcesFrameHost");
+      if (frame.parentElement !== host) host.appendChild(frame);
       if (frame.dataset.destino === "nexus") {
         frame.src = "https://fr-pius.github.io/Alce/?v=20261208-2";
         frame.dataset.destino = "portalce";
