@@ -284,7 +284,7 @@ function recordsOf(type){return data.registros.filter(r=>r.tipo===type).sort((a,
 function childName(id){const c=data.criancas.find(x=>x.id===id);return c?c.nome:"Criança"}
 function recordRows(records,emptyText){
  if(!records.length)return '<div class="data-empty">'+emptyText+'</div>';
- return '<div class="data-list">'+records.slice(0,8).map(r=>'<article class="data-row"><div class="data-row-main"><b>'+escapeHtml(r.titulo||"Registro")+'</b>'+(data.podeEditar&&["leitura","experiencia"].includes(r.tipo)?'<div class="data-row-actions"><button type="button" onclick="editRecord(\''+r.id+'\')">Editar</button><button type="button" class="delete" onclick="deleteRecord(\''+r.id+'\')">Excluir</button></div>':'')+'</div><small>'+escapeHtml(childName(r.criancaId))+' · '+escapeHtml(r.data||"")+'</small>'+(r.descricao?'<p>'+escapeHtml(r.descricao)+'</p>':'')+'</article>').join("")+'</div>';
+ return '<div class="data-list">'+records.slice(0,8).map(r=>'<article class="data-row"><div class="data-row-main"><b>'+escapeHtml(r.titulo||"Registro")+'</b>'+(data.podeEditar&&["leitura","experiencia"].includes(r.tipo)?'<div class="data-row-actions"><button type="button" onclick="editRecord(\''+r.id+'\')">Editar</button></div>':'')+'</div><small>'+escapeHtml(childName(r.criancaId))+' · '+escapeHtml(r.data||"")+'</small>'+(r.descricao?'<p>'+escapeHtml(r.descricao)+'</p>':'')+'</article>').join("")+'</div>';
 }
 function renderOverview(){
  const books=recordsOf("leitura"),activities=recordsOf("experiencia"),scheduled=data.horarios||[];
