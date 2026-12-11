@@ -317,6 +317,20 @@
       <button class="nav-button active" data-view="inicio" onclick="abrirInicio()">
         <span class="nav-icon">⌂</span><span class="nav-text">Visão geral</span>
       </button>
+      <button class="nav-button" data-view="bmm" onclick="abrirModulo('bmm')">
+        <span class="nav-icon">▧</span><span class="nav-text">BMM</span>
+      </button>
+      <button class="nav-button" data-view="lumen" onclick="abrirModulo('lumen')">
+        <span class="nav-icon"><img class="alce-mark" src="https://raw.githubusercontent.com/fr-pius/BMM/main/logo_alce.svg" alt=""></span><span class="nav-text">Lumen</span>
+      </button>
+      <button class="nav-button" data-view="editora" onclick="abrirModulo('editora')">
+        <span class="nav-icon">✎</span><span class="nav-text">Editora</span>
+      </button>
+      <? if (kidsZonePodeAcessar) { ?>
+      <button class="nav-button" data-view="kidszone" onclick="abrirModulo('kidszone')">
+        <span class="nav-icon">◇</span><span class="nav-text">Kids Zone</span><span class="nav-tag">12</span>
+      </button>
+      <? } ?>
       <button class="nav-button" data-view="feedback" onclick="abrirModulo('feedback')">
         <span class="nav-icon">▤</span><span class="nav-text">Feedback</span><span class="nav-tag">01</span>
       </button>
@@ -328,20 +342,6 @@
       </button>
       <button class="nav-button" data-view="alces" onclick="abrirModulo('alces')">
         <span class="nav-icon">♧</span><span class="nav-text">ALCEs</span>
-      </button>
-      <button class="nav-button" data-view="lumen" onclick="abrirModulo('lumen')">
-        <span class="nav-icon"><img class="alce-mark" src="https://raw.githubusercontent.com/fr-pius/BMM/main/logo_alce.svg" alt=""></span><span class="nav-text">Lumen</span>
-      </button>
-      <button class="nav-button" data-view="bmm" onclick="abrirModulo('bmm')">
-        <span class="nav-icon">▧</span><span class="nav-text">BMM</span>
-      </button>
-      <? if (kidsZonePodeAcessar) { ?>
-      <button class="nav-button" data-view="kidszone" onclick="abrirModulo('kidszone')">
-        <span class="nav-icon">◇</span><span class="nav-text">Kids Zone</span><span class="nav-tag">12</span>
-      </button>
-      <? } ?>
-      <button class="nav-button" data-view="editora" onclick="abrirModulo('editora')">
-        <span class="nav-icon">✎</span><span class="nav-text">Editora</span>
       </button>
       <? if (administrador) { ?>
       <button class="nav-button" data-view="administracao" onclick="abrirModulo('administracao')">
