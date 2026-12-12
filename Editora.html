@@ -505,6 +505,97 @@
 #editoraView #secaoMercado .mercado-trend-grid .mercado-note{color:#d0ddd4!important}
 @media(max-width:760px){#editoraView #secaoMercado .mercado-trend-grid .mercado-trend-insight{grid-template-columns:1fr}}
 
+
+  /* Correção definitiva do fluxo dos slides do Painel de Mercado.
+     O conteúdo deixa de ser comprimido dentro de uma altura fixa: cada slide
+     ocupa a altura real dos seus cartões e a rolagem fica no painel/tela cheia. */
+  #editoraView #secaoMercado .mercado-dashboard{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    display:block!important;
+    box-sizing:border-box;
+    padding-right:258px!important;
+  }
+  #editoraView #secaoMercado #mercadoVisaoGeralPainel,
+  #editoraView #secaoMercado #mercadoVisaoReligiosaPainel{
+    display:block;
+    flex:none;
+    min-height:0;
+    overflow:visible!important;
+  }
+  #editoraView #secaoMercado .mercado-presentation,
+  #editoraView #secaoMercado .mercado-stage,
+  #editoraView #secaoMercado .mercado-slides{
+    display:block!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  #editoraView #secaoMercado .mercado-slide{
+    display:none;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    animation:none;
+  }
+  #editoraView #secaoMercado .mercado-slide.is-active{
+    display:block!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  #editoraView #secaoMercado .mercado-slide[hidden]{display:none!important}
+  #editoraView #secaoMercado .mercado-slide>.mercado-card,
+  #editoraView #secaoMercado .mercado-slide>.mercado-grid{
+    flex:none!important;
+    min-height:0!important;
+  }
+  #editoraView #secaoMercado .mercado-ranking-card{
+    display:block!important;
+    min-height:0!important;
+  }
+  #editoraView #secaoMercado .mercado-controls{
+    margin-top:18px!important;
+  }
+  #editoraView #secaoMercado .mercado-index-global{
+    position:absolute;
+    top:145px;
+    right:0;
+    width:218px;
+  }
+  #editoraView #secaoMercado .mercado-dashboard:fullscreen{
+    width:100vw;
+    height:100vh!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:clamp(14px,2vw,28px) 258px 28px clamp(14px,2vw,28px)!important;
+    box-sizing:border-box;
+  }
+  #editoraView #secaoMercado .mercado-dashboard:fullscreen .mercado-index-global{
+    top:145px;
+    right:20px;
+  }
+  @media(max-width:760px){
+    #editoraView #secaoMercado .mercado-dashboard{
+      padding-right:20px!important;
+    }
+    #editoraView #secaoMercado .mercado-index-global{
+      position:static;
+      width:auto;
+      margin-top:14px;
+    }
+    #editoraView #secaoMercado .mercado-dashboard:fullscreen{
+      padding:16px!important;
+    }
+    #editoraView #secaoMercado .mercado-dashboard:fullscreen .mercado-index-global{
+      right:auto;
+    }
+  }
+
 </style>
 
 <section id="editoraView" class="module-view" aria-label="Módulo Editora">
