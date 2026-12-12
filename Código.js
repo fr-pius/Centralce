@@ -691,6 +691,7 @@ function inicializarKidsZone_() {
     const criancas = obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_CRIANCAS, ["ID","Ordem","Nome","Criada em","Criada por","Ativa"]);
     obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_REGISTROS, ["ID","Criança ID","Tipo","Data","Título","Descrição","Quantidade","Criado em","Criado por"]);
     obterAbaKidsZone_(KIDS_ZONE_CONFIG.ABA_HORARIOS, ["Criança ID","Dia da semana","Atualizado em","Atualizado por"]);
+    obterAbaKidsZone_("Kids_Cronograma", ["ID","Ordem","Horário","Evento","Descrição","Atualizado em","Atualizado por"]);
     if (criancas.getLastRow() < 2) {
       const linhas = KIDS_ZONE_CONFIG.NOMES_INICIAIS.map((nome,i)=>[Utilities.getUuid(),i+1,nome,new Date(),KIDS_ZONE_CONFIG.EMAIL_AUTORIZADO,true]);
       criancas.getRange(2,1,linhas.length,6).setValues(linhas);
@@ -762,7 +763,9 @@ function kidsZoneObterDados() {
   const aCriancas = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_CRIANCAS);
   const aRegistros = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_REGISTROS);
   const aHorarios = ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_HORARIOS);
+  const aCronograma = ss.getSheetByName("Kids_Cronograma");
   const rowsH = aHorarios && aHorarios.getLastRow()>1 ? aHorarios.getRange(2,1,aHorarios.getLastRow()-1,4).getValues() : [];
+  const rowsS = aCronograma && aCronograma.getLastRow()>1 ? aCronograma.getRange(2,1,aCronograma.getLastRow()-1,7).getValues() : [];
   const rowsC = aCriancas.getLastRow()>1 ? aCriancas.getRange(2,1,aCriancas.getLastRow()-1,6).getValues() : [];
   const rowsR = aRegistros.getLastRow()>1 ? aRegistros.getRange(2,1,aRegistros.getLastRow()-1,9).getValues() : [];
   const criancas = rowsC.filter(r=>r[0] && r[5]!==false).map(r=>({id:String(r[0]),ordem:Number(r[1]),nome:String(r[2])})).sort((a,b)=>a.ordem-b.ordem);
@@ -775,7 +778,8 @@ function kidsZoneObterDados() {
     autor:String(r[8]||"Hospedaria")
   }));
   const horarios = rowsH.filter(r=>r[0] && r[1]).map(r=>({criancaId:String(r[0]),dia:String(r[1])}));
-  return {criancas:criancas,registros:registros,horarios:horarios,areas:obterAreasKidsZone_(),podeEditar:temPermissaoCentralce_("kidszone","editar")};
+  const cronograma = rowsS.filter(r=>r[0]).map(r=>({id:String(r[0]),ordem:Number(r[1]||1),horario:String(r[2]||""),titulo:String(r[3]||""),descricao:String(r[4]||"")})).sort((a,b)=>a.ordem-b.ordem||a.horario.localeCompare(b.horario));
+  return {criancas:criancas,registros:registros,horarios:horarios,cronograma:cronograma,areas:obterAreasKidsZone_(),podeEditar:temPermissaoCentralce_("kidszone","editar")};
 }
 
 function kidsZoneSalvarRegistro(informado) {
@@ -869,4 +873,82 @@ function kidsZoneSalvarHorario(criancaIdInformado, diaInformado, ativo) {
   } finally {
     lock.releaseLock();
   }
+}
+
+
+function kidsZoneExcluirAnotacao(idInformado, criancaIdInformado) {
+  exigirPermissaoCentralce_("kidszone", "editar");
+  const id = String(idInformado || "").trim();
+  const criancaId = String(criancaIdInformado || "").trim();
+  if (!id || !criancaId) throw new Error("Anotação ou criança inválida.");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const aba = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(KIDS_ZONE_CONFIG.ABA_REGISTROS);
+    if (!aba || aba.getLastRow() < 2) throw new Error("Anotação não encontrada.");
+    const linhas = aba.getRange(2,1,aba.getLastRow()-1,3).getValues();
+    const indice = linhas.findIndex(r => String(r[0]) === id && String(r[1]) === criancaId && String(r[2]) === "anotacao");
+    if (indice < 0) throw new Error("Anotação não encontrada ou não pertence a esta ficha.");
+    aba.deleteRow(indice + 2);
+    SpreadsheetApp.flush();
+    return {ok:true};
+  } finally { lock.releaseLock(); }
+}
+
+function kidsZoneSalvarEventoCronograma(informado) {
+  exigirPermissaoCentralce_("kidszone", "editar");
+  const d = informado || {};
+  const idInformado = String(d.id || "").trim();
+  const ordem = Number(d.ordem);
+  const horario = String(d.horario || "").trim();
+  const titulo = String(d.titulo || "").trim().slice(0,140);
+  const descricao = String(d.descricao || "").trim().slice(0,1000);
+  if (!Number.isInteger(ordem) || ordem < 1 || ordem > 99) throw new Error("A ordem deve ser um número inteiro entre 1 e 99.");
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(horario)) throw new Error("Informe um horário válido.");
+  if (!titulo) throw new Error("Informe o nome do evento.");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const aba = obterAbaKidsZone_("Kids_Cronograma", ["ID","Ordem","Horário","Evento","Descrição","Atualizado em","Atualizado por"]);
+    const ultima = aba.getLastRow();
+    const linhas = ultima > 1 ? aba.getRange(2,1,ultima-1,7).getValues() : [];
+    let linha = -1;
+    if (idInformado) {
+      const indice = linhas.findIndex(r => String(r[0]) === idInformado);
+      if (indice < 0) throw new Error("Evento não encontrado. Atualize o cronograma.");
+      linha = indice + 2;
+    }
+    const id = idInformado || Utilities.getUuid();
+    const valores = [id,ordem,horario,titulo,descricao,new Date(),emailCentralce_()];
+    if (linha > 0) aba.getRange(linha,1,1,7).setValues([valores]);
+    else aba.appendRow(valores);
+    SpreadsheetApp.flush();
+    return {ok:true,id:id};
+  } finally { lock.releaseLock(); }
+}
+
+function kidsZoneListarCronograma() {
+  exigirAcessoKidsZone_();
+  const aba = obterAbaKidsZone_("Kids_Cronograma", ["ID","Ordem","Horário","Evento","Descrição","Atualizado em","Atualizado por"]);
+  const linhas = aba.getLastRow() > 1 ? aba.getRange(2,1,aba.getLastRow()-1,7).getValues() : [];
+  const cronograma = linhas.filter(r=>r[0]).map(r=>({id:String(r[0]),ordem:Number(r[1]||1),horario:String(r[2]||""),titulo:String(r[3]||""),descricao:String(r[4]||"")})).sort((a,b)=>a.ordem-b.ordem||a.horario.localeCompare(b.horario));
+  return {cronograma:cronograma};
+}
+
+function kidsZoneExcluirEventoCronograma(idInformado) {
+  exigirPermissaoCentralce_("kidszone", "editar");
+  const id = String(idInformado || "").trim();
+  if (!id) throw new Error("Identificador do evento inválido.");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const aba = obterAbaKidsZone_("Kids_Cronograma", ["ID","Ordem","Horário","Evento","Descrição","Atualizado em","Atualizado por"]);
+    if (aba.getLastRow() < 2) throw new Error("Evento não encontrado.");
+    const ids = aba.getRange(2,1,aba.getLastRow()-1,1).getValues().flat().map(String);
+    const indice = ids.indexOf(id);
+    if (indice < 0) throw new Error("Evento não encontrado.");
+    aba.deleteRow(indice+2);
+    SpreadsheetApp.flush();
+    return {ok:true};
+  } finally { lock.releaseLock(); }
 }
