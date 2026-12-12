@@ -546,7 +546,7 @@ const KIDS_ZONE_CONFIG = {
     "Ir. Inaćio",
     "Ir. Pedro"
   ],
-  TIPOS: ["progresso","desenvolvimento","acontecimento","preferencia","aprendizado","experiencia","figurinha","frequencia","leitura","anotacao"],
+  TIPOS: ["progresso","desenvolvimento","acontecimento","preferencia","aprendizado","experiencia","figurinha","frequencia","leitura","livro_disponivel","anotacao"],
   ABA_HORARIOS: "Kids_Horarios",
   ABA_CONFIG: "Kids_Config",
   AREAS_PADRAO: {
@@ -788,7 +788,7 @@ function kidsZoneSalvarRegistro(informado) {
   const descricao = String(d.descricao||"").trim().slice(0,4000);
   const dataTexto = String(d.data||"").trim();
   const quantidade = tipo==="figurinha" ? Number(d.quantidade||1) : 1;
-  if (!criancaId || !KIDS_ZONE_CONFIG.TIPOS.includes(tipo) || !titulo) throw new Error("Dados obrigatórios inválidos.");
+  if ((tipo!=="livro_disponivel" && !criancaId) || !KIDS_ZONE_CONFIG.TIPOS.includes(tipo) || !titulo) throw new Error("Dados obrigatórios inválidos.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dataTexto)) throw new Error("Informe uma data válida.");
   if (tipo==="figurinha" && (!Number.isInteger(quantidade) || quantidade<1 || quantidade>500)) throw new Error("A quantidade de figurinhas deve ser de 1 a 500.");
   const partes=dataTexto.split("-").map(Number);
@@ -797,7 +797,8 @@ function kidsZoneSalvarRegistro(informado) {
   const ss=SpreadsheetApp.openById(SPREADSHEET_ID);
   const aC=ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_CRIANCAS);
   const ids=aC.getLastRow()>1?aC.getRange(2,1,aC.getLastRow()-1,1).getValues().flat().map(String):[];
-  if (!ids.includes(criancaId)) throw new Error("Criança não encontrada.");
+  if (criancaId && !ids.includes(criancaId)) throw new Error("Criança não encontrada.");
+  if (tipo==="livro_disponivel" && criancaId) throw new Error("Livros do acervo geral não podem ser vinculados a uma criança.");
   const lock=LockService.getScriptLock();lock.waitLock(15000);
   try {
     const aba=ss.getSheetByName(KIDS_ZONE_CONFIG.ABA_REGISTROS);
@@ -818,7 +819,7 @@ function kidsZoneAtualizarRegistro(idInformado, informado) {
   const titulo = String(d.titulo || "").trim().slice(0,140);
   const descricao = String(d.descricao || "").trim().slice(0,4000);
   const dataTexto = String(d.data || "").trim();
-  if (!id || !["leitura","experiencia"].includes(tipo) || !titulo) throw new Error("Dados obrigatórios inválidos.");
+  if (!id || !["leitura","experiencia","livro_disponivel"].includes(tipo) || !titulo) throw new Error("Dados obrigatórios inválidos.");
   if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dataTexto)) throw new Error("Informe uma data válida.");
   const partes = dataTexto.split("-").map(Number);
   const data = new Date(partes[0],partes[1]-1,partes[2],12,0,0);
@@ -834,7 +835,8 @@ function kidsZoneAtualizarRegistro(idInformado, informado) {
     if (index < 0) throw new Error("Registro não encontrado.");
     const row = index + 2;
     const atual = aba.getRange(row,1,1,9).getValues()[0];
-    if (!["leitura","experiencia"].includes(String(atual[2]))) throw new Error("Este registro não pode ser editado por esta lista.");
+    if (!["leitura","experiencia","livro_disponivel"].includes(String(atual[2])) || (String(atual[2])==="livro_disponivel" && String(atual[1]||""))) throw new Error("Este registro não pode ser editado por esta lista.");
+    if ((tipo==="livro_disponivel") !== (String(atual[1]||"")==="")) throw new Error("Não é possível alterar o vínculo deste registro.");
     aba.getRange(row,3,1,4).setValues([[tipo,data,titulo,descricao]]);
     SpreadsheetApp.flush();
     return {ok:true,id:id};
