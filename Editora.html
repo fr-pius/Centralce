@@ -633,7 +633,7 @@
             <input id="livroAutor" maxlength="200" placeholder="Nome do autor">
           </div>
           <div class="catalogo-field full">
-            <label for="livroPdf">Link para o PDF</label>
+            <label for="livroPdf">Link para PDF de domínio público (opcional)</label>
             <input id="livroPdf" type="url" maxlength="2000" placeholder="https://…">
           </div>
           <div class="catalogo-field full">
@@ -1460,18 +1460,12 @@
       const autor = document.createElement("p");
       autor.className = "livro-autor";
       autor.textContent = "Por " + livro.autor;
-      const link = document.createElement("a");
-      link.className = "livro-link";
-      link.href = livro.pdf;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Abrir PDF ↗";
-      const dominioPublico = document.createElement("span");
-      dominioPublico.className = "livro-autor";
-      dominioPublico.style.display = "block";
-      dominioPublico.style.margin = "10px 0 5px";
-      dominioPublico.textContent = "PDF de domínio público";
-      card.append(titulo, autor);
+      const ordem = document.createElement("span");
+      ordem.className = "livro-autor";
+      ordem.style.display = "block";
+      ordem.style.margin = "0 0 5px";
+      ordem.textContent = "Posição " + (livro.ordem || "—");
+      card.append(ordem, titulo, autor);
 
       if (livro.informacoes) {
         const info = document.createElement("p");
@@ -1479,8 +1473,25 @@
         info.textContent = livro.informacoes;
         card.appendChild(info);
       }
-      card.append(dominioPublico);
-      card.appendChild(link);
+      if (livro.pdf) {
+        const dominioPublico = document.createElement("span");
+        dominioPublico.className = "livro-autor";
+        dominioPublico.style.display = "block";
+        dominioPublico.style.margin = "10px 0 5px";
+        dominioPublico.textContent = "PDF de domínio público";
+        const link = document.createElement("a");
+        link.className = "livro-link";
+        link.href = livro.pdf;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Abrir PDF ↗";
+        card.append(dominioPublico, link);
+      } else {
+        const pendente = document.createElement("p");
+        pendente.className = "livro-info";
+        pendente.textContent = "PDF ainda não cadastrado.";
+        card.appendChild(pendente);
+      }
 
       if (catalogoLivrosPodeEditar) {
         const acoes = document.createElement("div");
@@ -1543,7 +1554,8 @@
       titulo: document.getElementById("livroTitulo").value,
       autor: document.getElementById("livroAutor").value,
       pdf: document.getElementById("livroPdf").value,
-      informacoes: document.getElementById("livroInformacoes").value
+      informacoes: document.getElementById("livroInformacoes").value,
+      ordem: (catalogoLivrosDados.find(function(item) { return item.id === catalogoLivroEditandoId; }) || {}).ordem || 0
     };
     botao.disabled = true;
     status.textContent = "Salvando…";
