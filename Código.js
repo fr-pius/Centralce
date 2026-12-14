@@ -418,8 +418,83 @@ function salvarPlanoVendas(htmlInformado) {
 
 const CATALOGO_LIVROS_CONFIG = {
   ABA: "Catalogo_Livros",
-  CABECALHOS: ["ID", "Título", "Autor", "Link do PDF", "Informações adicionais", "Atualizado em", "Atualizado por"]
+  CABECALHOS: ["ID", "Título", "Autor", "Link do PDF", "Informações adicionais", "Atualizado em", "Atualizado por", "Ordem"]
 };
+
+const RANKING_INICIAL_EDITORA = [
+  ["Vida de São Bento", "São Gregório Magno"],
+  ["O Segredo de Maria", "São Luís Maria Grignion de Montfort"],
+  ["Via-Sacra", "Santo Afonso Maria de Ligório"],
+  ["Setenário em Honra de São José", "Santo Afonso Maria de Ligório"],
+  ["Novena ao Sagrado Coração de Jesus", "Santo Afonso Maria de Ligório"],
+  ["Novena ao Menino Jesus de Praga", "Tradição carmelita"],
+  ["Nove Dias Consagrados a Maria Auxiliadora", "São João Bosco"],
+  ["Novena ao Divino Espírito Santo", "Santo Afonso Maria de Ligório"],
+  ["O Divino Amor", "Santo Afonso Maria de Ligório"],
+  ["Ditos de Luz e Amor", "São João da Cruz"],
+  ["Tratado da Conformidade com a Vontade de Deus", "Santo Afonso Maria de Ligório"],
+  ["Socorro aos Defuntos", "Santo Antônio Maria Claret"],
+  ["Novena ao Espírito Santo", "Tradição devocional católica"],
+  ["O Amor da Sabedoria Eterna", "São Luís Maria Grignion de Montfort"],
+  ["Exclamações da Alma a Deus", "Santa Teresa de Jesus"],
+  ["Tratado do Purgatório", "Santa Catarina de Gênova"],
+  ["O Grande Meio da Oração", "Santo Afonso Maria de Ligório"],
+  ["As Orações", "Santa Catarina de Sena"],
+  ["Cautelas", "São João da Cruz"],
+  ["Tratado da Oração e da Meditação", "São Pedro de Alcântara"],
+  ["Tratado da Vida Espiritual", "São Vicente Ferrer"],
+  ["Os Sete Dons do Espírito Santo", "São Boaventura"],
+  ["De Diligendo Deo (O Amor de Deus)", "São Bernardo de Claraval"],
+  ["Visitas ao Santíssimo Sacramento e a Maria Santíssima", "Santo Afonso Maria de Ligório"],
+  ["Autobiografia", "Santa Margarida Maria Alacoque"],
+  ["Os Verdadeiros Colóquios Espirituais", "São Francisco de Sales"],
+  ["Não Morro... Entro na Vida — Últimos Colóquios", "Santa Teresinha do Menino Jesus"],
+  ["Recreações Piedosas", "Santa Teresinha do Menino Jesus"],
+  ["Sermões para o Advento e o Natal", "São Francisco de Sales"],
+  ["Cartas Completas", "Santa Teresinha do Menino Jesus"]
+];
+
+function garantirRankingInicialCatalogo_(aba) {
+  const ultima = aba.getLastRow();
+  const dados = ultima >= 2 ? aba.getRange(2, 1, ultima - 1, 8).getValues() : [];
+  const existentes = new Map();
+  dados.forEach((linha, indice) => {
+    const titulo = String(linha[1] || "").trim().toLocaleLowerCase("pt-BR");
+    if (titulo) existentes.set(titulo, { linha: indice + 2, dados: linha });
+  });
+
+  RANKING_INICIAL_EDITORA.forEach((item, indice) => {
+    const chave = item[0].toLocaleLowerCase("pt-BR");
+    const encontrado = existentes.get(chave);
+    const ordem = indice + 1;
+    if (encontrado) {
+      aba.getRange(encontrado.linha, 8).setValue(ordem);
+    } else {
+      aba.appendRow([Utilities.getUuid(), item[0], item[1], "", "", new Date(), "Sistema", ordem]);
+    }
+  });
+
+  // O Tratado da Verdadeira Devoção já existente permanece no catálogo, agora em 31º.
+  const dadosAtualizados = aba.getLastRow() >= 2
+    ? aba.getRange(2, 1, aba.getLastRow() - 1, 8).getValues() : [];
+  dadosAtualizados.forEach((linha, indice) => {
+    const titulo = String(linha[1] || "").trim().toLocaleLowerCase("pt-BR");
+    if (titulo === "tratado da verdadeira devoção à santíssima virgem") {
+      aba.getRange(indice + 2, 8).setValue(31);
+    }
+  });
+
+  // Registros que já existiam além do Tratado são preservados depois do ranking.
+  let proximaOrdem = 32;
+  dadosAtualizados.forEach((linha, indice) => {
+    const titulo = String(linha[1] || "").trim().toLocaleLowerCase("pt-BR");
+    if (!titulo) return;
+    const pertenceAoRanking = RANKING_INICIAL_EDITORA.some(item => item[0].toLocaleLowerCase("pt-BR") === titulo);
+    if (!pertenceAoRanking && titulo !== "tratado da verdadeira devoção à santíssima virgem" && !Number(linha[7])) {
+      aba.getRange(indice + 2, 8).setValue(proximaOrdem++);
+    }
+  });
+}
 
 function obterAbaCatalogoLivros_() {
   const planilha = SpreadsheetApp.openById(SPREADSHEET_ID);
@@ -431,21 +506,23 @@ function obterAbaCatalogoLivros_() {
     aba.setFrozenRows(1);
   } else {
     const atual = aba.getRange(1, 1, 1, CATALOGO_LIVROS_CONFIG.CABECALHOS.length).getValues()[0];
-    if (atual.some((v, i) => String(v || "") !== CATALOGO_LIVROS_CONFIG.CABECALHOS[i])) {
-      aba.getRange(1, 1, 1, CATALOGO_LIVROS_CONFIG.CABECALHOS.length)
-        .setValues([CATALOGO_LIVROS_CONFIG.CABECALHOS]);
-    }
+    CATALOGO_LIVROS_CONFIG.CABECALHOS.forEach((cabecalho, indice) => {
+      if (String(atual[indice] || "") !== cabecalho) {
+        aba.getRange(1, indice + 1).setValue(cabecalho);
+      }
+    });
   }
   return aba;
 }
 
 function obterCatalogoLivros() {
   const aba = obterAbaCatalogoLivros_();
+  garantirRankingInicialCatalogo_(aba);
   if (aba.getLastRow() < 2) {
     return { livros: [], podeEditar: String(Session.getActiveUser().getEmail() || "").trim().toLowerCase() === EDITORA_CONFIG.EMAIL_EDITOR };
   }
 
-  const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 7).getValues();
+  const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 8).getValues();
   const livros = linhas.filter(l => String(l[0] || "").trim()).map(l => ({
     id: String(l[0]),
     titulo: String(l[1] || ""),
@@ -454,8 +531,9 @@ function obterCatalogoLivros() {
     informacoes: String(l[4] || ""),
     atualizadoEm: l[5] instanceof Date
       ? Utilities.formatDate(l[5], Session.getScriptTimeZone(), "dd/MM/yyyy")
-      : ""
-  })).sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+      : "",
+    ordem: Number(l[7]) || 999999
+  })).sort((a, b) => a.ordem - b.ordem || a.titulo.localeCompare(b.titulo, "pt-BR"));
 
   const email = String(Session.getActiveUser().getEmail() || "").trim().toLowerCase();
   return { livros: livros, podeEditar: email === EDITORA_CONFIG.EMAIL_EDITOR };
@@ -472,14 +550,14 @@ function salvarLivroCatalogo(livroInformado) {
 
   if (!titulo) throw new Error("Informe o título do livro.");
   if (!autor) throw new Error("Informe o autor.");
-  if (!pdf || !/^https?:\/\//i.test(pdf)) throw new Error("Informe um link válido iniciado por http:// ou https://.");
+  if (pdf && !/^https?:\/\//i.test(pdf)) throw new Error("Informe um link válido iniciado por http:// ou https://.");
 
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     const aba = obterAbaCatalogoLivros_();
     const ultima = aba.getLastRow();
-    const dados = ultima >= 2 ? aba.getRange(2, 1, ultima - 1, 7).getValues() : [];
+    const dados = ultima >= 2 ? aba.getRange(2, 1, ultima - 1, 8).getValues() : [];
     let linhaDestino = -1;
 
     if (idInformado) {
@@ -489,11 +567,13 @@ function salvarLivroCatalogo(livroInformado) {
     }
 
     const id = idInformado || Utilities.getUuid();
-    const valores = [[id, titulo, autor, pdf, informacoes, new Date(), email]];
+    const linhaAtual = linhaDestino > 0 ? dados[linhaDestino - 2] : null;
+    const ordem = Number(livro.ordem) || (linhaAtual ? Number(linhaAtual[7]) || 999999 : Math.max(0, ...dados.map(l => Number(l[7]) || 0)) + 1);
+    const valores = [[id, titulo, autor, pdf, informacoes, new Date(), email, ordem]];
     if (linhaDestino > 0) {
-      aba.getRange(linhaDestino, 1, 1, 7).setValues(valores);
+      aba.getRange(linhaDestino, 1, 1, 8).setValues(valores);
     } else {
-      aba.getRange(aba.getLastRow() + 1, 1, 1, 7).setValues(valores);
+      aba.getRange(aba.getLastRow() + 1, 1, 1, 8).setValues(valores);
     }
     SpreadsheetApp.flush();
     return { ok: true, id: id };
