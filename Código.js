@@ -418,7 +418,7 @@ function salvarPlanoVendas(htmlInformado) {
 
 const CATALOGO_LIVROS_CONFIG = {
   ABA: "Catalogo_Livros",
-  CABECALHOS: ["ID", "Título", "Autor", "Link do PDF", "Informações adicionais", "Atualizado em", "Atualizado por", "Ordem"]
+  CABECALHOS: ["ID", "Título", "Autor", "Link do PDF principal", "Informações adicionais", "Atualizado em", "Atualizado por", "Ordem", "Link do PDF secundário"]
 };
 
 const RANKING_INICIAL_EDITORA = [
@@ -522,12 +522,13 @@ function obterCatalogoLivros() {
     return { livros: [], podeEditar: String(Session.getActiveUser().getEmail() || "").trim().toLowerCase() === EDITORA_CONFIG.EMAIL_EDITOR };
   }
 
-  const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 8).getValues();
+  const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 9).getValues();
   const livros = linhas.filter(l => String(l[0] || "").trim()).map(l => ({
     id: String(l[0]),
     titulo: String(l[1] || ""),
     autor: String(l[2] || ""),
     pdf: String(l[3] || ""),
+    pdfSecundario: String(l[8] || ""),
     informacoes: String(l[4] || ""),
     atualizadoEm: l[5] instanceof Date
       ? Utilities.formatDate(l[5], Session.getScriptTimeZone(), "dd/MM/yyyy")
@@ -545,19 +546,21 @@ function salvarLivroCatalogo(livroInformado) {
   const titulo = String(livro.titulo || "").trim().slice(0, 250);
   const autor = String(livro.autor || "").trim().slice(0, 200);
   const pdf = String(livro.pdf || "").trim().slice(0, 2000);
+  const pdfSecundario = String(livro.pdfSecundario || "").trim().slice(0, 2000);
   const informacoes = String(livro.informacoes || "").trim().slice(0, 5000);
   const idInformado = String(livro.id || "").trim();
 
   if (!titulo) throw new Error("Informe o título do livro.");
   if (!autor) throw new Error("Informe o autor.");
-  if (pdf && !/^https?:\/\//i.test(pdf)) throw new Error("Informe um link válido iniciado por http:// ou https://.");
+  if (pdf && !/^https?:\/\//i.test(pdf)) throw new Error("O PDF principal deve ter um link iniciado por http:// ou https://.");
+  if (pdfSecundario && !/^https?:\/\//i.test(pdfSecundario)) throw new Error("O PDF secundário deve ter um link iniciado por http:// ou https://.");
 
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     const aba = obterAbaCatalogoLivros_();
     const ultima = aba.getLastRow();
-    const dados = ultima >= 2 ? aba.getRange(2, 1, ultima - 1, 8).getValues() : [];
+    const dados = ultima >= 2 ? aba.getRange(2, 1, ultima - 1, 9).getValues() : [];
     let linhaDestino = -1;
 
     if (idInformado) {
@@ -569,11 +572,11 @@ function salvarLivroCatalogo(livroInformado) {
     const id = idInformado || Utilities.getUuid();
     const linhaAtual = linhaDestino > 0 ? dados[linhaDestino - 2] : null;
     const ordem = Number(livro.ordem) || (linhaAtual ? Number(linhaAtual[7]) || 999999 : Math.max(0, ...dados.map(l => Number(l[7]) || 0)) + 1);
-    const valores = [[id, titulo, autor, pdf, informacoes, new Date(), email, ordem]];
+    const valores = [[id, titulo, autor, pdf, informacoes, new Date(), email, ordem, pdfSecundario]];
     if (linhaDestino > 0) {
-      aba.getRange(linhaDestino, 1, 1, 8).setValues(valores);
+      aba.getRange(linhaDestino, 1, 1, 9).setValues(valores);
     } else {
-      aba.getRange(aba.getLastRow() + 1, 1, 1, 8).setValues(valores);
+      aba.getRange(aba.getLastRow() + 1, 1, 1, 9).setValues(valores);
     }
     SpreadsheetApp.flush();
     return { ok: true, id: id };
