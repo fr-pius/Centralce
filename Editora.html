@@ -633,8 +633,12 @@
             <input id="livroAutor" maxlength="200" placeholder="Nome do autor">
           </div>
           <div class="catalogo-field full">
-            <label for="livroPdf">Link para PDF de domínio público (opcional)</label>
+            <label for="livroPdf">PDF principal — link de domínio público (opcional)</label>
             <input id="livroPdf" type="url" maxlength="2000" placeholder="https://…">
+          </div>
+          <div class="catalogo-field full">
+            <label for="livroPdfSecundario">PDF secundário — outra edição ou tradução (opcional)</label>
+            <input id="livroPdfSecundario" type="url" maxlength="2000" placeholder="https://…">
           </div>
           <div class="catalogo-field full">
             <label for="livroInformacoes">Informações adicionais</label>
@@ -1473,19 +1477,35 @@
         info.textContent = livro.informacoes;
         card.appendChild(info);
       }
-      if (livro.pdf) {
-        const dominioPublico = document.createElement("span");
-        dominioPublico.className = "livro-autor";
-        dominioPublico.style.display = "block";
-        dominioPublico.style.margin = "10px 0 5px";
-        dominioPublico.textContent = "PDF de domínio público";
-        const link = document.createElement("a");
-        link.className = "livro-link";
-        link.href = livro.pdf;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Abrir PDF ↗";
-        card.append(dominioPublico, link);
+      if (livro.pdf || livro.pdfSecundario) {
+        if (livro.pdf) {
+          const principal = document.createElement("span");
+          principal.className = "livro-autor";
+          principal.style.display = "block";
+          principal.style.margin = "10px 0 5px";
+          principal.textContent = "PDF principal";
+          const linkPrincipal = document.createElement("a");
+          linkPrincipal.className = "livro-link";
+          linkPrincipal.href = livro.pdf;
+          linkPrincipal.target = "_blank";
+          linkPrincipal.rel = "noopener noreferrer";
+          linkPrincipal.textContent = "Abrir PDF principal ↗";
+          card.append(principal, linkPrincipal);
+        }
+        if (livro.pdfSecundario) {
+          const secundario = document.createElement("span");
+          secundario.className = "livro-autor";
+          secundario.style.display = "block";
+          secundario.style.margin = "10px 0 5px";
+          secundario.textContent = "PDF secundário";
+          const linkSecundario = document.createElement("a");
+          linkSecundario.className = "livro-link";
+          linkSecundario.href = livro.pdfSecundario;
+          linkSecundario.target = "_blank";
+          linkSecundario.rel = "noopener noreferrer";
+          linkSecundario.textContent = "Abrir PDF secundário ↗";
+          card.append(secundario, linkSecundario);
+        }
       } else {
         const pendente = document.createElement("p");
         pendente.className = "livro-info";
@@ -1519,6 +1539,7 @@
     document.getElementById("livroTitulo").value = "";
     document.getElementById("livroAutor").value = "";
     document.getElementById("livroPdf").value = "";
+    document.getElementById("livroPdfSecundario").value = "";
     document.getElementById("livroInformacoes").value = "";
     document.getElementById("catalogoFormularioStatus").textContent = "";
     document.getElementById("catalogoFormulario").hidden = false;
@@ -1532,7 +1553,8 @@
     document.getElementById("catalogoFormularioTitulo").textContent = "Editar livro";
     document.getElementById("livroTitulo").value = livro.titulo;
     document.getElementById("livroAutor").value = livro.autor;
-    document.getElementById("livroPdf").value = livro.pdf;
+    document.getElementById("livroPdf").value = livro.pdf || "";
+    document.getElementById("livroPdfSecundario").value = livro.pdfSecundario || "";
     document.getElementById("livroInformacoes").value = livro.informacoes;
     document.getElementById("catalogoFormularioStatus").textContent = "";
     document.getElementById("catalogoFormulario").hidden = false;
@@ -1554,6 +1576,7 @@
       titulo: document.getElementById("livroTitulo").value,
       autor: document.getElementById("livroAutor").value,
       pdf: document.getElementById("livroPdf").value,
+      pdfSecundario: document.getElementById("livroPdfSecundario").value,
       informacoes: document.getElementById("livroInformacoes").value,
       ordem: (catalogoLivrosDados.find(function(item) { return item.id === catalogoLivroEditandoId; }) || {}).ordem || 0
     };
