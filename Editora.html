@@ -31,6 +31,8 @@
   #editoraView .editora-nav-btn.active{border-bottom-color:#315b48;color:#315b48;background:#f5f8f5;font-weight:700}
   #editoraView .editora-secao[hidden]{display:none!important}
   #editoraView #secaoMercado[hidden]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important}
+  #editoraView .catalogo-aviso{margin:0 0 18px;padding:14px 17px;border:1px solid #e5dcc5;border-left:4px solid #a58b55;border-radius:10px;background:#fbf8f0;color:#554b37;font-size:13px;line-height:1.65}
+  #editoraView .catalogo-aviso strong{color:#403722}
   #editoraView .catalogo-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
   #editoraView .catalogo-search{width:min(320px,100%);padding:10px 12px;border:1px solid #d7dce3;border-radius:9px;font:inherit;font-size:13px;background:#fff}
   #editoraView .catalogo-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -617,6 +619,7 @@
         </div>
         <button id="catalogoNovoBtn" class="editora-btn primary" type="button" onclick="novoLivroCatalogo()" hidden>＋ Adicionar livro</button>
       </div>
+      <aside class="catalogo-aviso" role="note" aria-label="Aviso sobre direitos autorais dos PDFs"><strong>Atenção aos direitos autorais:</strong> os PDFs deste catálogo são selecionados tendo em vista o domínio público das obras originais antigas. Isso não significa, porém, que todo o conteúdo de uma edição digital esteja necessariamente livre de direitos autorais. Ao utilizar um PDF como fonte, confira e não incorpore automaticamente notas de rodapé, comentários, introduções, prefácios, traduções modernas, ilustrações, transcrições ou outros materiais acrescentados por editores e colaboradores, pois esses elementos podem ter proteção autoral própria. Priorize o texto original da obra e os elementos cuja situação de direitos autorais esteja devidamente verificada.</aside>
       <div class="catalogo-topo">
         <input id="catalogoBusca" class="catalogo-search" type="search" placeholder="Buscar por título ou autor…" oninput="renderizarCatalogoLivros()">
         <span id="catalogoContagem" class="editora-meta"></span>
