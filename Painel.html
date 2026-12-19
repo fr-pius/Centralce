@@ -590,6 +590,7 @@
 
 <script>
   const centralceWebAppUrl = <?!= JSON.stringify(webAppUrl) ?>;
+  const ordemMenuInicial = <?!= JSON.stringify(ordemMenu) ?>;
   const modulos = {
     correio: {
       titulo: "Correio",
@@ -615,6 +616,7 @@
 
   let feedbackCarregado = false;
   let kidsZoneCarregado = false;
+  aplicarOrdemMenu(ordemMenuInicial);
 
 
 
@@ -631,6 +633,12 @@
     botao.title = oculto ? "Mostrar menu lateral" : "Ocultar menu lateral";
   }
 
+  function aplicarOrdemMenu(ordem) {
+    const nav = document.querySelector(".nav");
+    if (!nav || !Array.isArray(ordem)) return;
+    const botoes = new Map(Array.from(nav.querySelectorAll(".nav-button[data-view]")).map(b => [b.dataset.view,b]));
+    ordem.forEach(id => { const botao = botoes.get(id); if (botao) nav.appendChild(botao); });
+  }
   function marcarNavegacao(view) {
     document.querySelectorAll(".nav-button").forEach(botao => {
       botao.classList.toggle("active", botao.dataset.view === view);
