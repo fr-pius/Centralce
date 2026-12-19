@@ -29,7 +29,15 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;p
 <div class="tabs" role="tablist">
 <button class="active" type="button" data-module="kidszone" onclick="selecionarModulo('kidszone')">Kids Zone</button>
 <button type="button" data-module="editora" onclick="selecionarModulo('editora')">Editora</button>
+<button type="button" data-module="ordem" onclick="selecionarModulo('ordem')">Ordem do menu</button>
 </div>
+<section id="painelOrdem" class="panel" hidden>
+<h2>Ordem global do menu lateral</h2>
+<p class="hint">A ordem definida aqui será compartilhada por todos os usuários da Centralce. Use as setas para reorganizar os módulos e salve ao terminar.</p>
+<div id="listaOrdem" style="display:grid;gap:8px"></div>
+<div class="message" id="mensagemOrdem" aria-live="polite"></div>
+<button class="action" type="button" onclick="salvarOrdem()">Salvar ordem global</button>
+</section>
 <section class="panel">
 <h2 id="tituloModulo">Kids Zone</h2>
 <p class="hint" id="descricaoModulo">Acesso às fichas e registros da Kids Zone.</p>
@@ -50,6 +58,13 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;p
 let moduloAtual="kidszone", permissoes=[];
 function selecionarModulo(modulo){
  moduloAtual=modulo;
+ const painelPermissoes=document.querySelector("main > section.panel:not(#painelOrdem)");
+ const painelOrdem=document.getElementById("painelOrdem");
+ const ehOrdem=modulo==="ordem";
+ painelPermissoes.hidden=ehOrdem;
+ painelOrdem.hidden=!ehOrdem;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.module===modulo));
+ if(ehOrdem){carregarOrdem();return;}
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.module===modulo));
  document.getElementById("tituloModulo").textContent=modulo==="kidszone"?"Kids Zone":"Editora";
  document.getElementById("descricaoModulo").textContent=modulo==="kidszone"?"Acesso às fichas, registros e áreas da Kids Zone.":"Consulta ao catálogo e aos conteúdos editoriais; edição e publicação são permissões separadas.";
@@ -97,6 +112,35 @@ function revogar(email){
  google.script.run.withSuccessHandler(()=>{mensagem("Acesso revogado.");carregar();})
  .withFailureHandler(e=>mensagem(e.message))
  .revogarPermissaoCentralce(moduloAtual,email);
+}
+const nomesOrdem={bmm:"BMM",lumen:"Lumen",editora:"Editora",kidszone:"Kids Zone",nexus:"Nexus",vertex:"Vertex",feedback:"Feedback",correio:"Correio",whatsapp:"WhatsApp",alces:"ALCEs",administracao:"Administração"};
+let ordemAtual=[];
+function carregarOrdem(){
+ const lista=document.getElementById("listaOrdem");lista.innerHTML='<div class="empty">Carregando ordem atual…</div>';
+ google.script.run.withSuccessHandler(ordem=>{ordemAtual=ordem.slice();renderizarOrdem();})
+ .withFailureHandler(e=>document.getElementById("mensagemOrdem").textContent=e.message)
+ .listarOrdemMenuCentralce();
+}
+function renderizarOrdem(){
+ const lista=document.getElementById("listaOrdem");lista.innerHTML="";
+ ordemAtual.forEach((id,i)=>{
+  const linha=document.createElement("div");linha.style.cssText="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e1e8e1;border-radius:8px;background:#fbfcfa";
+  const numero=document.createElement("span");numero.textContent=String(i+1).padStart(2,"0");numero.style.cssText="color:#9a875c;font-size:11px;width:22px";
+  const nome=document.createElement("strong");nome.textContent=nomesOrdem[id]||id;nome.style.cssText="flex:1;font-size:13px;font-weight:550";
+  const cima=document.createElement("button");cima.className="action secondary";cima.type="button";cima.textContent="↑";cima.disabled=i===0;cima.onclick=()=>moverOrdem(i,-1);
+  const baixo=document.createElement("button");baixo.className="action secondary";baixo.type="button";baixo.textContent="↓";baixo.disabled=i===ordemAtual.length-1;baixo.onclick=()=>moverOrdem(i,1);
+  linha.append(numero,nome,cima,baixo);lista.appendChild(linha);
+ });
+}
+function moverOrdem(indice,delta){
+ const destino=indice+delta;if(destino<0||destino>=ordemAtual.length)return;
+ [ordemAtual[indice],ordemAtual[destino]]=[ordemAtual[destino],ordemAtual[indice]];renderizarOrdem();
+}
+function salvarOrdem(){
+ const msg=document.getElementById("mensagemOrdem");msg.textContent="Salvando configuração global…";
+ google.script.run.withSuccessHandler(()=>{msg.textContent="Ordem global salva. Ela será aplicada a todos os usuários ao carregarem ou atualizarem a Centralce.";})
+ .withFailureHandler(e=>msg.textContent=e.message)
+ .salvarOrdemMenuCentralce(ordemAtual);
 }
 function mensagem(t){document.getElementById("mensagem").textContent=t;}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
