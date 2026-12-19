@@ -68,6 +68,7 @@ function doGet(e) {
   template.webAppUrl = ScriptApp.getService().getUrl();
   template.kidsZonePodeAcessar = temPermissaoCentralce_("kidszone", "visualizar");
   template.administrador = emailCentralce_() === CENTRALCE_PERMISSOES.ADMIN;
+  template.ordemMenu = obterOrdemMenuCentralce_();
   return template.evaluate()
     .setTitle("Centralce · Mosteiro da Santa Cruz")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
@@ -649,6 +650,36 @@ const CENTRALCE_PERMISSOES = {
   MODULOS: ["kidszone", "editora"]
 };
 
+/* ORDEM GLOBAL DO MENU LATERAL */
+const CENTRALCE_MENU = {
+  CHAVE: "CENTRALCE_ORDEM_MENU_V1",
+  MODULOS: ["bmm","lumen","editora","kidszone","nexus","vertex","feedback","correio","whatsapp","alces","administracao"]
+};
+
+function obterOrdemMenuCentralce_() {
+  const props = PropertiesService.getScriptProperties();
+  let salva = [];
+  try { salva = JSON.parse(props.getProperty(CENTRALCE_MENU.CHAVE) || "[]"); } catch (e) {}
+  const ordem = salva.filter((id,i) => CENTRALCE_MENU.MODULOS.includes(id) && salva.indexOf(id) === i);
+  CENTRALCE_MENU.MODULOS.forEach(id => { if (!ordem.includes(id)) ordem.push(id); });
+  return ordem;
+}
+
+function listarOrdemMenuCentralce() {
+  exigirAdminCentralce_();
+  return obterOrdemMenuCentralce_();
+}
+
+function salvarOrdemMenuCentralce(ordemInformada) {
+  exigirAdminCentralce_();
+  if (!Array.isArray(ordemInformada)) throw new Error("A ordem enviada é inválida.");
+  const ordem = ordemInformada.map(id => String(id || "").trim().toLowerCase());
+  const esperados = CENTRALCE_MENU.MODULOS.slice().sort();
+  const recebidos = ordem.slice().sort();
+  if (ordem.length !== esperados.length || recebidos.some((id,i) => id !== esperados[i])) throw new Error("A lista precisa conter cada módulo exatamente uma vez.");
+  PropertiesService.getScriptProperties().setProperty(CENTRALCE_MENU.CHAVE, JSON.stringify(ordem));
+  return {ok:true, ordem:ordem};
+}
 function emailCentralce_() {
   return String(Session.getActiveUser().getEmail() || "").trim().toLowerCase();
 }
