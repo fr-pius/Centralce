@@ -335,9 +335,11 @@
         <span class="nav-icon">◇</span><span class="nav-text">Kids Zone</span><span class="nav-tag">12</span>
       </button>
       <? } ?>
+      <? if (administrador) { ?>
       <button class="nav-button" data-view="vertex" onclick="abrirModulo('vertex')">
         <span class="nav-icon">✧</span><span class="nav-text">Vertex</span>
       </button>
+      <? } ?>
       <button class="nav-button" data-view="nexus" onclick="abrirModulo('nexus')">
         <span class="nav-icon">⌂</span><span class="nav-text">Nexus</span>
       </button>
@@ -399,11 +401,13 @@
 
         <h2 class="section-title">Módulos</h2>
         <div class="module-grid">
+          <? if (administrador) { ?>
           <button class="module-card" onclick="abrirModulo('vertex')">
             <span class="module-top"><span class="module-icon">✧</span><span class="module-state">Disponível</span></span>
             <strong>Vertex</strong>
             <small>Organização de projetos, metas semanais, agenda e histórico de atividades.</small>
           </button>
+          <? } ?>
           <button class="module-card" onclick="abrirModulo('nexus')">
             <span class="module-top"><span class="module-icon">⌂</span><span class="module-state">Disponível</span></span>
             <strong>Nexus</strong>
@@ -459,6 +463,7 @@
         </div>
       </section>
 
+      <? if (administrador) { ?>
       <section id="vertexView" class="module-view" aria-label="Vertex">
         <div class="alces-frame-wrap">
           <iframe
@@ -472,6 +477,7 @@
           ></iframe>
         </div>
       </section>
+      <? } ?>
 
       <section id="nexusView" class="module-view" aria-label="Nexus">
         <div class="alces-frame-wrap">
