@@ -29,7 +29,7 @@ jobs:
 
       - name: Configurar autenticação e projeto
         env:
-          CLASPRC_JSON_B64: \${{ secrets.CLASPRC_JSON_B64 }}
+          CLASPRC_JSON_B64: ${{ secrets.CLASPRC_JSON_B64 }}
         run: |
           set -euo pipefail
           test -n "$CLASPRC_JSON_B64" || { echo "O segredo CLASPRC_JSON_B64 não foi configurado."; exit 1; }
@@ -61,7 +61,7 @@ jobs:
 
       - name: Configurar autenticação e projeto
         env:
-          CLASPRC_JSON_B64: \${{ secrets.CLASPRC_JSON_B64 }}
+          CLASPRC_JSON_B64: ${{ secrets.CLASPRC_JSON_B64 }}
         run: |
           set -euo pipefail
           test -n "$CLASPRC_JSON_B64" || { echo "O segredo CLASPRC_JSON_B64 não foi configurado."; exit 1; }
