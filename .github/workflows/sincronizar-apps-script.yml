@@ -1,4 +1,4 @@
-name: Sincronizar Centralce com Apps Script
+name: Sincronizar e publicar Centralce
 
 on:
   push:
@@ -29,13 +29,61 @@ jobs:
 
       - name: Configurar autenticação e projeto
         env:
-          CLASPRC_JSON_B64: ${{ secrets.CLASPRC_JSON_B64 }}
+          CLASPRC_JSON_B64: \${{ secrets.CLASPRC_JSON_B64 }}
         run: |
+          set -euo pipefail
           test -n "$CLASPRC_JSON_B64" || { echo "O segredo CLASPRC_JSON_B64 não foi configurado."; exit 1; }
-          mkdir -p "$HOME"
           printf '%s' "$CLASPRC_JSON_B64" | base64 --decode > "$HOME/.clasprc.json"
           node -e "JSON.parse(require('fs').readFileSync(process.env.HOME+'/.clasprc.json','utf8')); console.log('Credenciais JSON válidas.')"
-          printf '{"scriptId":"1Y5eVLT4bwdY77sF8Cwe59ynwvTxoTc0LLFaSKkJQw_mL7Qp-gCmoAXSu","rootDir":"."}\n' > .clasp.json
+          printf '%s\n' '{"scriptId":"1Y5eVLT4bwdY77sF8Cwe59ynwvTxoTc0LLFaSKkJQw_mL7Qp-gCmoAXSu","rootDir":"."}' > .clasp.json
 
       - name: Enviar código ao Apps Script (sem publicar)
         run: clasp push --force
+
+  publish:
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: centralce-apps-script-publish
+      cancel-in-progress: false
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar clasp
+        run: npm install --global @google/clasp
+
+      - name: Configurar autenticação e projeto
+        env:
+          CLASPRC_JSON_B64: \${{ secrets.CLASPRC_JSON_B64 }}
+        run: |
+          set -euo pipefail
+          test -n "$CLASPRC_JSON_B64" || { echo "O segredo CLASPRC_JSON_B64 não foi configurado."; exit 1; }
+          printf '%s' "$CLASPRC_JSON_B64" | base64 --decode > "$HOME/.clasprc.json"
+          node -e "JSON.parse(require('fs').readFileSync(process.env.HOME+'/.clasprc.json','utf8')); console.log('Credenciais JSON válidas.')"
+          printf '%s\n' '{"scriptId":"1Y5eVLT4bwdY77sF8Cwe59ynwvTxoTc0LLFaSKkJQw_mL7Qp-gCmoAXSu","rootDir":"."}' > .clasp.json
+          node -e "const c=JSON.parse(require('fs').readFileSync('.clasp.json','utf8')); if(c.scriptId!=='1Y5eVLT4bwdY77sF8Cwe59ynwvTxoTc0LLFaSKkJQw_mL7Qp-gCmoAXSu') process.exit(1); console.log('Configuração .clasp.json válida.')"
+
+      - name: Atualizar implantação existente
+        env:
+          DESCRICAO: "Publicação automática após sincronização"
+          DEPLOYMENT_ID: "AKfycbwWTR1nEPrEHvjxFgkRZh3fGpdgltIHOvshwMxiN6teeqqDJ1VRhqYJe3oFRonDZ_E"
+        run: |
+          set -euo pipefail
+          echo "Atualizando implantação existente da Centralce..."
+          RESPOSTA="$(clasp update-deployment "$DEPLOYMENT_ID" --description "$DESCRICAO" 2>&1)" || {
+            printf '%s\n' "$RESPOSTA"
+            exit 1
+          }
+          printf '%s\n' "$RESPOSTA"
+          if printf '%s' "$RESPOSTA" | grep -Eiq '"error'[[:space:]]*:|invalid_grant|invalid_rapt|unauthorized|forbidden'; then
+            echo "A API do Google retornou uma falha; a publicação não será considerada concluída."
+            exit 1
+          fi
+          echo "Atualização da implantação concluída sem erros reportados."
