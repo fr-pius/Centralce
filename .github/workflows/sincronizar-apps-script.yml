@@ -82,7 +82,7 @@ jobs:
             exit 1
           }
           printf '%s\n' "$RESPOSTA"
-          if printf '%s' "$RESPOSTA" | grep -Eiq '"error'[[:space:]]*:|invalid_grant|invalid_rapt|unauthorized|forbidden'; then
+          if printf '%s' "$RESPOSTA" | grep -Eiq '"error"[[:space:]]*:|invalid_grant|invalid_rapt|unauthorized|forbidden'; then
             echo "A API do Google retornou uma falha; a publicação não será considerada concluída."
             exit 1
           fi
